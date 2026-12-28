@@ -1,4 +1,4 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="走马 ZOUMA 0.9  ·  设置" Width="676" Height="628" MinWidth="520" MinHeight="380" WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="13" Foreground="#173149" Background="#F4F7F9" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="走马 ZOUMA 0.10  ·  设置" Width="676" Height="628" MinWidth="520" MinHeight="380" WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="13" Foreground="#173149" Background="#F4F7F9" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
  <!--THEME-->
  <DockPanel Background="#F4F7F9">
   <DockPanel.Resources>
@@ -17,7 +17,7 @@
    <StackPanel Orientation="Horizontal">
     <Button Name="Cad" Content="CAD 入口" Padding="16,6"/>
     <Button Name="Files" Content="文件位置" Padding="16,6" Margin="6,0"/>
-    <Button Name="About" Content="关于走马" Padding="16,6"/>
+    <Button Name="Updates" Content="版本更新" Padding="16,6" Margin="0,0,6,0"/><Button Name="About" Content="关于走马" Padding="16,6"/>
    </StackPanel>
   </Border>
   <Border DockPanel.Dock="Bottom" Background="White" BorderThickness="0,1,0,0" BorderBrush="#DDE5EB" Padding="22,11">
@@ -36,7 +36,7 @@
   <StackPanel Margin="12,0" VerticalAlignment="Center"><TextBlock FontSize="16" FontWeight="SemiBold" Text="CATIA V5"/>
   <StackPanel Orientation="Horizontal" Margin="0,3,0,0"><TextBlock Text="CATScript" FontSize="11" Foreground="#587183"/><TextBlock Text="   /   " Foreground="#A9BAC4"/><TextBlock Name="CatStatus" FontSize="12"/></StackPanel></StackPanel>
  </DockPanel>
- <TextBlock Style="{StaticResource Hint}" Text="在「工具 → 自定义 → 命令 → 宏」中，将 Zouma09.CATScript 拖到工具栏。" Margin="0,12,0,0"/>
+ <TextBlock Style="{StaticResource Hint}" Text="在「工具 → 自定义 → 命令 → 宏」中，将 Zouma010.CATScript 拖到工具栏。" Margin="0,12,0,0"/>
  <TextBlock Style="{StaticResource Hint}" Text="也可以按 Alt + F8 运行该宏。"/>
  <DockPanel Margin="0,10,0,0">
   <Button Name="CatRemove" DockPanel.Dock="Right" Style="{StaticResource Link}" Foreground="#8E4936" Content="移除宏" Margin="10,0,0,0"/>
@@ -56,7 +56,7 @@
   <StackPanel Orientation="Horizontal" Margin="0,3,0,0"><TextBlock Text="VBA  ·  SWP" FontSize="11" Foreground="#587183"/><TextBlock Text="   /   " Foreground="#A9BAC4"/><TextBlock Name="SwStatus" FontSize="12"/></StackPanel></StackPanel>
  </DockPanel>
  <TextBlock Style="{StaticResource Hint}" Text="打开零件或装配，在「工具 → 自定义 → 命令 → 宏」中拖出「新建宏按钮」。" Margin="0,12,0,0"/>
- <TextBlock Style="{StaticResource Hint}" Text="选择 Zouma09.swp，方法选 Zouma091.main，图标选同目录的 BMP。"/>
+ <TextBlock Style="{StaticResource Hint}" Text="选择 Zouma010.swp，方法选 Zouma091.main，图标选同目录的 BMP。"/>
  <DockPanel Margin="0,10,0,0">
   <Button Name="SwRemove" DockPanel.Dock="Right" Style="{StaticResource Link}" Foreground="#8E4936" Content="移除宏" Margin="10,0,0,0"/>
   <Button Name="SwOpen" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="打开目录"/>
@@ -84,6 +84,30 @@
        <TextBlock Name="Profile" Style="{StaticResource Hint}"/>
       </StackPanel>
      </Border>
+    </StackPanel>
+    <StackPanel Name="UpdatesView" Visibility="Collapsed">
+     <Border Style="{StaticResource Sheet}">
+      <StackPanel>
+       <DockPanel><Button Name="CheckUpdate" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="检查更新" Padding="16,8"/>
+        <StackPanel><TextBlock Text="走马 ZOUMA   ·   0.10" Style="{StaticResource Head}"/><TextBlock Style="{StaticResource Hint}" Text="Windows 免安装版   /   GitHub 正式版" Margin="0,5,0,0"/></StackPanel>
+       </DockPanel>
+       <Border Background="#EAF6F4" CornerRadius="5" Padding="12,9" Margin="0,16,0,0">
+        <DockPanel><Button Name="ShowRelease" Content="发行记录" Style="{StaticResource Link}" DockPanel.Dock="Right"/>
+         <TextBlock Name="UpdateState" VerticalAlignment="Center" Foreground="#116A61" Text="点「检查更新」查询最新版本。" TextWrapping="Wrap" Margin="0,0,10,0"/>
+        </DockPanel>
+       </Border>
+      </StackPanel>
+     </Border>
+     <Border Style="{StaticResource Sheet}" Margin="0,12,0,0">
+      <StackPanel>
+       <CheckBox Name="UpdateOpt" Content="启动时检查并提醒我有新版本" FontWeight="SemiBold"/>
+       <TextBlock Style="{StaticResource Hint}" Margin="21,7,0,0" Text="默认开启，可随时关闭。开启后，每 24 小时最多后台检查一次。有新版时在小窗口提示，不会自动下载、安装或替换文件。"/>
+       <Separator Margin="0,14"/>
+       <TextBlock FontWeight="SemiBold" Text="检查时会连接 GitHub"/>
+       <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0" Text="只查询 zhengo/Zouma 的最新正式版，不发送模型、图纸、个人库或账号信息。离线时可继续使用走马。"/>
+      </StackPanel>
+     </Border>
+     <TextBlock Style="{StaticResource Hint}" Margin="12,14,8,0" Text="升级时请下载新版 ZIP 并解压到新目录，保留旧版和已引用的零件。个人库可通过导出、导入库包迁移。"/>
     </StackPanel>
     <StackPanel Name="AboutView" Visibility="Collapsed">
      <Border Style="{StaticResource Sheet}" Background="#E9EFF2">

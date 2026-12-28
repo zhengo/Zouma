@@ -1,12 +1,12 @@
-# SOLIDWORKS 连接与装配教程 · 走马 0.9
+# SOLIDWORKS 连接与装配教程 · 走马 0.10
 
-[下载 Windows 免安装版](https://github.com/zhengo/Zouma/releases/download/v0.9.0/Zouma09.zip)　·　[完整使用说明](使用说明.md)　·　[另一平台教程](CATIA.md)
+[下载 Windows 免安装版](https://github.com/zhengo/Zouma/releases/download/v0.10.0/Zouma010.zip)　·　[完整使用说明](使用说明.md)　·　[另一平台教程](CATIA.md)
 
 第一次使用先做 **第 1 至 3 步**。看到装配树里多出一颗螺钉，就说明连接、生成和插入都已打通。第 4 步是可选的工具栏快捷方式。
 
 ## 1. 准备一个空装配
 
-1. 在 Windows 上确认已安装 .NET Framework 4.8 和 SOLIDWORKS。下载发行附件 `Zouma09.zip`，右键「全部解压」到长期可写的文件夹，例如 `D:\Tools`。打开 `Zouma09`，应同时看到 `Zouma.exe`、`CAD`、`manual` 等。请勿在压缩包内运行。
+1. 在 Windows 上确认已安装 .NET Framework 4.8 和 SOLIDWORKS。下载发行附件 `Zouma010.zip`，右键「全部解压」到长期可写的文件夹，例如 `D:\Tools`。打开 `Zouma010`，应同时看到 `Zouma.exe`、`CAD`、`manual` 等。请勿在压缩包内运行。
 2. 单独启动一个 SOLIDWORKS 会话。先试一下「文件 → 新建 → 零件」，确认有可用的默认零件模板，然后关闭空零件。再用「文件 → 新建 → 装配体」，取消初始插入零部件提示。
 3. 在一个空的测试目录保存为 `ZoumaDemo.SLDASM`。保持它是活动文档。退出草图、装配内零件编辑和只读模式。以后默认把新增的装配引用件存到这个目录。
 
@@ -34,16 +34,16 @@
 
 ![CAD 入口示例](../docs/entry.png)
 
-1. 找到 SOLIDWORKS 区块。点「定位宏文件」。如果显示「生成宏与图标」，点击后检查打开的目录里有 `Zouma09.swp` 和 `Zouma09.bmp`。关闭走马设置。
-2. 保持装配体打开。在 SOLIDWORKS 的「工具 → 宏 → 运行」中选解压目录下的 `CAD\SOLIDWORKS\Zouma09.swp`。走马应切到 SOLIDWORKS 或唤醒现有面板。点「连接文档」检查标题。此步可单独验证 VBA 宏。
+1. 找到 SOLIDWORKS 区块。点「定位宏文件」。如果显示「生成宏与图标」，点击后检查打开的目录里有 `Zouma010.swp` 和 `Zouma010.bmp`。关闭走马设置。
+2. 保持装配体打开。在 SOLIDWORKS 的「工具 → 宏 → 运行」中选解压目录下的 `CAD\SOLIDWORKS\Zouma010.swp`。走马应切到 SOLIDWORKS 或唤醒现有面板。点「连接文档」检查标题。此步可单独验证 VBA 宏。
 3. 在「工具 → 自定义 → 命令」中，左侧类别选「宏」。将「新建宏按钮」拖到希望常用的工具栏，松开鼠标。
 4. 在「自定义宏按钮」对话框按下表设置，确认后退出自定义。
 
 | 字段 | 选择或输入 |
 |---|---|
-| 宏路径 | 解压目录中的 `CAD\SOLIDWORKS\Zouma09.swp` |
-| 方法 | `Zouma091.main`（09 后还有数字 1） |
-| 选择图像 | 同一目录的 `Zouma09.bmp` |
+| 宏路径 | 解压目录中的 `CAD\SOLIDWORKS\Zouma010.swp` |
+| 方法 | `Zouma091.main`（沿用已验证的模块名） |
+| 选择图像 | 同一目录的 `Zouma010.bmp` |
 | 工具提示 | 走马 · 快速装配 |
 
 关闭走马小窗口，再点一次新按钮。面板应打开并显示 SOLIDWORKS。再点一次应唤醒同一面板。请保留完整相对路径，移动后重新绑定。参见 [SOLIDWORKS 宏按钮帮助](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_assigning_macro_toolbar_button.htm)。

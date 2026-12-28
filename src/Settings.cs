@@ -35,7 +35,7 @@ partial class Desk {
   }
   void Message(string text){Tt("Footer").Text=text;Tt("Footer").ToolTip=text;}
   void Tab(string n){
-   foreach(string name in new[]{"Cad","Files","About"}){
+   foreach(string name in new[]{"Cad","Files","Updates","About"}){
     bool active=name==n;
     B(name).Background=Ink(active?"#DDF3EF":"#FFFFFF");
     B(name).Foreground=Ink(active?"#006F64":"#526B80");
@@ -45,7 +45,7 @@ partial class Desk {
    Find<ScrollViewer>("Scroll").ScrollToTop();B("SavePaths").Visibility=n=="Files"?Visibility.Visible:Visibility.Collapsed;
    Message(n=="Cad"?"宏文件只负责启动面板。首次使用需在 CAD 内绑定按钮。":n=="Files"?"更改目录不会移动旧文件或重定向装配。":"若合 RUOHE 出品");
   }
-  foreach(string n in new[]{"Cad","Files","About"})On(n,()=>Tab(n));
+  foreach(string n in new[]{"Cad","Files","Updates","About"})On(n,()=>Tab(n));
   string catDir=null;
   void Info(string key,bool ready,bool conflict,string path){
    var t=Tt(key+"Status");t.Text=conflict?"文件不一致":ready?"宏已就绪":"待配置";
@@ -74,7 +74,7 @@ partial class Desk {
   On("SwMake",()=>{
     if(!SwFiles.Ready(exe)){SwFiles.Change(exe,false);Refresh();}
     Process.Start("explorer.exe","/select,\""+SwFiles.Macro(exe)+"\"");
-    Message("选择 Zouma09.swp，入口为 Zouma091.main。");
+    Message("选择 Zouma010.swp，入口为 Zouma091.main。");
   });
   foreach(string key in new[]{"Cat","Sw"}){
     On(key+"Open",()=>Open(key=="Cat"?catDir:SwFiles.Folder(exe)));
@@ -99,6 +99,6 @@ partial class Desk {
     var msg=data.Beside?"已保存，装配零件跟随总成目录。":"已保存，装配直接引用标准件库。";
     Message(msg);Status(msg);
   });
-  Tab("Cad");Refresh();form.ShowDialog();
+  Updates.Bind(form,profile);Tab("Cad");Refresh();form.ShowDialog();
  }
 }

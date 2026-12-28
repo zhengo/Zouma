@@ -59,7 +59,7 @@ code 为 2 至 44 位大写英文字母数字，首位字母。layers 限 1 至 
    }
  }
  public async Task Login(){
-   await Call("initialize",new{clientInfo=new{name="zouma",title="ZOUMA",version="0.9.0"}}).ConfigureAwait(false);
+   await Call("initialize",new{clientInfo=new{name="zouma",title="ZOUMA",version="0.10.0"}}).ConfigureAwait(false);
    Send(new{method="initialized"});
    var account=M(await Call("account/read",new{refreshToken=false}).ConfigureAwait(false),"account");
    if(!S(account,"type").Equals("chatgpt",StringComparison.OrdinalIgnoreCase))throw new Exception("未检测到 ChatGPT 登录，请在官方 Codex 登录后重试。");

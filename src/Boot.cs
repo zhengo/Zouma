@@ -11,8 +11,9 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-[assembly:System.Reflection.AssemblyVersion("0.9.0.0")]
-[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.9")]
+[assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
+[assembly:System.Reflection.AssemblyVersion("0.10.0.0")]
+[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.10")]
 [assembly:System.Reflection.AssemblyCompany("若合 RUOHE")]
 [assembly:System.Reflection.AssemblyProduct("走马 ZOUMA")]
 class Boot{
@@ -33,6 +34,10 @@ class Boot{
    if(args.Length==2&&args[0]=="--handoff"){
     check=true;dynamic obj=PanelSession.Accept(args[1]);File.WriteAllText("handoff.log",obj.GetExtensionName("test.CATPart"));return 0;
    }
+   if(args.Length==1&&args[0]=="--update-test"){
+    try{File.WriteAllText("update.log",Updates.Latest().GetAwaiter().GetResult().ToString());return 0;}
+    catch(Exception ex){File.WriteAllText("update.log",ex.ToString());return 1;}
+   }
    if(check){Desk.Check();return 0;}
    if(args.Length==1&&args[0]=="--sw")return SWCheck.Run();
    if(args.Length>0&&args[0]=="--live-tests")return Trials.Main(args.Skip(1).ToArray());
@@ -44,17 +49,17 @@ class Boot{
    if(args.Length==1&&args[0]=="--macro"){MacroInstall.Prompt(System.Reflection.Assembly.GetExecutingAssembly().Location);return 0;}
    bool cat=args.Length>0&&(args[0]=="/panel"||args[0]=="/from");
    var channel=PanelChannel.Name;
-   using(var m=new Mutex(false,@"Local\ZoumaDesk09"+System.Security.Principal.WindowsIdentity.GetCurrent().User.Value)){
+   using(var m=new Mutex(false,@"Local\ZoumaDesk010"+System.Security.Principal.WindowsIdentity.GetCurrent().User.Value)){
     bool owns;try{owns=m.WaitOne(0);}catch(AbandonedMutexException){owns=true;}
     if(!owns){PanelChannel.Send(channel,args);return 0;}
     if(cat&&args.Length==3)V5.session=PanelSession.Accept(args[2]);
     Solid.MacroPid=PanelChannel.ProcessId(args);
-    string root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Zouma","Library09");
+    string root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Zouma","Library010");
 
     var app=new Application{ShutdownMode=ShutdownMode.OnMainWindowClose};
     var q=StartPanel(Store.ForApplication(root),args);
     q.window.SourceInitialized+=(sender,e)=>q.Listen(channel);
-    app.Run(q.window);
+    q.EnableReminder();app.Run(q.window);
     m.ReleaseMutex();
    }
    return 0;
@@ -86,7 +91,11 @@ partial class Desk {
   if(specs.Select(s=>s.Key()).Distinct().Count()!=specs.Count)throw new Exception("Names");
   Log(specs.Count+" unique specs / render / roundtrip");
   if(specs.Any(s=>!(s.Volume()>0&&s.Weight()>0)))throw new Exception("Volume");
-  var q=new Quick(db,false);Snap(q.window,"quick.png");var swDoc=new Quick(db,true);Snap(swDoc.window,"solidworks.png");swDoc.Mode(false,false,true);Snap(swDoc.window,"swxyz.png");swDoc.window.Close();q.Mode(false,false,true);Snap(q.window,"xyz.png");q.Mode(true);Snap(q.window,"array.png");
+  var q=new Quick(db,false);Snap(q.window,"quick.png");
+  ((Button)q.window.FindName("UpdateLink")).Content="走马 0.11.0 已发布  ·  查看与下载 ↗";
+  var strip=(Border)q.window.FindName("UpdateStrip");strip.Visibility=Visibility.Visible;
+  Snap(q.window,"notice.png");strip.Visibility=Visibility.Collapsed;
+  var swDoc=new Quick(db,true);Snap(swDoc.window,"solidworks.png");swDoc.Mode(false,false,true);Snap(swDoc.window,"swxyz.png");swDoc.window.Close();q.Mode(false,false,true);Snap(q.window,"xyz.png");q.Mode(true);Snap(q.window,"array.png");
   q.window.Close();q=new Quick(db,false);
   q.Mode(true,true);Snap(q.window,"row.png");
   q.window.Close();q=new Quick(db,false);
@@ -114,6 +123,8 @@ partial class Desk {
   }
   MacroInstall.Check(Path.Combine(root,"macro"));
   SwFiles.Check(Path.Combine(root,"portable"));Log("SWP and toolbar icon / idempotent / conflict guard / removal OK");
+  Updates.Check(Path.Combine(root,"reminder"));Log("opt in/out, cooldown, version order, redirect checks OK");
+  if(File.Exists("Legacy09.v5lib")){if(new Store(Path.Combine(root,"legacy09")).Import("Legacy09.v5lib",m=>true)<1)throw new Exception("legacy 0.9");Log("0.9 package OK");}
   if(File.Exists("Legacy08.v5lib")){if(new Store(Path.Combine(root,"legacy08")).Import("Legacy08.v5lib",m=>true)<1)throw new Exception("0.8 package");Log("0.8 package OK");}
   if(File.Exists("Legacy07.v5lib")){
    int n7=new Store(Path.Combine(root,"legacy07")).Import("Legacy07.v5lib",m=>true);
@@ -194,12 +205,12 @@ partial class Desk {
   d.w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>{
    var owner=d.w.OwnedWindows.Cast<Window>().Single();
    Snap(owner,"settings.png");
-   ((TextBlock)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma09.CATScript";
-   ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma09\CAD\SOLIDWORKS\Zouma09.swp";
+   ((TextBlock)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma010.CATScript";
+   ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma010\CAD\SOLIDWORKS\Zouma010.swp";
    ((TextBlock)owner.FindName("SwStatus")).Text="宏已就绪";
    ((Button)owner.FindName("SwMake")).Content="定位宏文件";
    Snap(owner,"entry.png");
-   foreach(string tab in new[]{"Files","About","Cad"}){
+   foreach(string tab in new[]{"Files","About","Updates","Cad"}){
      ((Button)owner.FindName(tab)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Snap(owner,"settings"+tab+".png");
    }
    owner.Close();
@@ -215,4 +226,5 @@ partial class Desk {
 }
 
 #endif
+
 

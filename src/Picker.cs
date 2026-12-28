@@ -162,7 +162,7 @@ partial class Quick {
   if(!sw&&V5.session!=null)return;
   var sessions=Process.GetProcessesByName(sw?"SLDWORKS":"CNEXT");
   try{
-   if(sessions.Length>1)throw new Exception(sw?"检测到多个 SOLIDWORKS 会话，请仅保留目标会话后重试。":"检测到多个 CATIA 会话，请从目标窗口的 0.6 宏启动。");
+   if(sessions.Length>1)throw new Exception(sw?"检测到多个 SOLIDWORKS 会话，请仅保留目标会话后重试。":"检测到多个 CATIA 会话，请从目标窗口的 0.10 宏启动。");
   }finally{foreach(var p in sessions)p.Dispose();}
  }
 }

@@ -7,8 +7,8 @@ using System.Windows.Forms;
 
 // Generated only on request from the portable client. Do not edit CATSettings or VBA projects.
 static class MacroInstall {
- public const string Name="Zouma09.CATScript";
- const string Title="走马 ZOUMA 0.9  ·  CATIA 入口";
+ public const string Name="Zouma010.CATScript";
+ const string Title="走马 ZOUMA 0.10  ·  CATIA 入口";
  const string Body=@"Language=""VBSCRIPT""
 Sub CATMain()
   Dim exe, docName, sh, proc, q, fs, token, file, started, link, ok, owner, elapsed, stamp
@@ -23,7 +23,7 @@ Sub CATMain()
   token = fs.GetTempName
   file = fs.BuildPath(fs.GetSpecialFolder(2), token & "".zouma"")
   If Err.Number = 0 Then Set proc = sh.Exec(q & exe & q & "" /panel "" & q & docName & q & "" "" & token)
-  If Err.Number <> 0 Then MsgBox Err.Description & vbCrLf & exe, 48, ""Zouma 0.9""
+  If Err.Number <> 0 Then MsgBox Err.Description & vbCrLf & exe, 48, ""Zouma 0.10""
   If Err.Number <> 0 Then Exit Sub
   started = Timer
   stamp = -1
@@ -44,8 +44,8 @@ Sub CATMain()
   Loop
   On Error GoTo 0
 End Sub";
- public static string Profile {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Zouma","Library09");}}
- static string Receipt(string profile){return Path.Combine(profile,"macro09.txt");}
+ public static string Profile {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Zouma","Library010");}}
+ static string Receipt(string profile){return Path.Combine(profile,"macro010.txt");}
  static string[] Record(string profile){
    string record=Receipt(profile);
    if(File.Exists(record)){

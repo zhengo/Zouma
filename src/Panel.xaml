@@ -1,9 +1,13 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="走马 ZOUMA 0.9  ·  快速装配" Width="398" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" SizeToContent="Height" ResizeMode="CanMinimize" Topmost="True" FontFamily="Microsoft YaHei UI" FontSize="12" Foreground="#1B3146" Background="#F5F7FA">
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="走马 ZOUMA 0.10  ·  快速装配" Width="398" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" SizeToContent="Height" ResizeMode="CanMinimize" Topmost="True" FontFamily="Microsoft YaHei UI" FontSize="12" Foreground="#1B3146" Background="#F5F7FA">
  <!--THEME-->
  <DockPanel Background="#F5F7FA">
   <Border DockPanel.Dock="Top" Background="#13283C" Padding="13,9">
    <DockPanel><Button Name="Library" Content="库管理" DockPanel.Dock="Right" VerticalAlignment="Center" Background="#31536B" Foreground="White" Padding="10,5" ToolTip="新增、编辑、AI 建模、导入和导出库件"/><Control Width="36" Height="36" Template="{StaticResource Logo}"/><StackPanel Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Foreground="#FFBF65" FontWeight="SemiBold" Name="AppTitle" Text="走马 ZOUMA    /    快速装配"/><TextBlock Foreground="White" Name="Doc" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/></StackPanel></DockPanel>
   </Border>
+  <Border DockPanel.Dock="Top" Name="UpdateStrip" Visibility="Collapsed" Padding="8,4" Background="#DCF3EF"><DockPanel>
+   <Button Name="UpdateHide" Content="稍后" DockPanel.Dock="Right" Background="Transparent" Foreground="#486777"/>
+   <Button Name="UpdateLink" Background="Transparent" Foreground="#00695E" FontWeight="SemiBold"/>
+  </DockPanel></Border>
   <StackPanel DockPanel.Dock="Bottom" Margin="13,3,13,12">
    <TextBlock Name="Hint" MaxHeight="72" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" Margin="0,0,0,9" LineHeight="18" Foreground="#344E65"/>
    <DockPanel><Button Content="清除定位" Name="Clear" Width="76" ToolTip="清除 CAD 定位、原件、方向与偏移，保留选型"/><Button Content="关闭" Name="Close" DockPanel.Dock="Right" Width="56"/><Button Name="Apply" Style="{StaticResource Primary}" Margin="7,0" Content="插入"/></DockPanel>

@@ -4,9 +4,19 @@
 
 在 CATIA V5 与 SOLIDWORKS 之间切换，用同一个 Windows 小面板选型、预览、定位和阵列。适合需要反复放置标准件、维护常用外采件的机械设计师和设计团队。
 
-**[下载走马 0.9 免安装版](https://github.com/zhengo/Zouma/releases/download/v0.9.0/Zouma09.zip)**　·　[发行记录与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.9.0)　·　[CATIA V5 图文教程](manual/CATIA.md)　·　[SOLIDWORKS 图文教程](manual/SOLIDWORKS.md)
+**[下载走马 0.10 免安装版](https://github.com/zhengo/Zouma/releases/download/v0.10.0/Zouma010.zip)**　·　[发行记录与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.10.0)　·　[CATIA V5 图文教程](manual/CATIA.md)　·　[SOLIDWORKS 图文教程](manual/SOLIDWORKS.md)
 
-> **准备直接使用？** 请下载 Releases 中的 `Zouma09.zip`。GitHub 的 “Code → Download ZIP” 提供源码，需要自己编译。允许个人及企业免费使用，禁止销售软件本身。详见 [许可](LICENSE)。
+> **准备直接使用？** 请下载 Releases 中的 `Zouma010.zip`。GitHub 的 “Code → Download ZIP” 提供源码，需要自己编译。允许个人及企业免费使用，禁止销售软件本身。详见 [许可](LICENSE)。
+
+## 版本提醒与升级
+
+在「设置 → 版本更新」点「检查更新」，或保留默认勾选的启动提醒。自动检查每 24 小时最多一次，仅向 GitHub 查询最新正式版，网络请求包含 IP 和客户端版本，不上传模型、图纸、库或账号。取消勾选后本版会记住选择，不再自动查询。手动检查不受限制。
+
+有新版时小窗口顶部出现提示。点击可进入该版本的 GitHub 发行页，阅读变更后自行决定是否下载 ZIP。选择「稍后」或不下载都可以继续用原版。网络不可用时自动检查静默结束。不会自动安装、执行下载文件、修改 CAD 或覆盖本地数据。
+
+将新版本完整解压到独立目录。需要迁移时，在旧版「库管理」导出 .v5lib，再用新版导入。保留旧程序、已生成的零件和校验记录，按平台教程重新绑定工具栏。各版偏好独立。0.9 用户需要手动下载本次更新。
+
+![版本更新设置](docs/updates.png)
 
 ## 第一次连接
 
@@ -17,7 +27,7 @@
 
 | 你在用哪个平台 | 配置工具栏 | 装配内 | 零件内 |
 |---|---|---|---|
-| [CATIA V5](manual/CATIA.md) | 将 `Zouma09.CATScript` 写入目录宏库，再拖到工具栏 | CATProduct 顶层实例 | CATPart 无链接显式体积，需 GSO |
+| [CATIA V5](manual/CATIA.md) | 将 `Zouma010.CATScript` 写入目录宏库，再拖到工具栏 | CATProduct 顶层实例 | CATPart 无链接显式体积，需 GSO |
 | [SOLIDWORKS](manual/SOLIDWORKS.md) | 使用随包 SWP，方法 `Zouma091.main` | SLDASM 顶层实例 | SLDPRT 独立导入实体 |
 
 两份教程都包含逐步操作、成功标志、按钮绑定和排错。解压后的 `manual` 文件夹也提供离线 HTML 教程。程序和宏未签名，请遵循单位安全策略。
@@ -46,7 +56,7 @@
 
 ## 验证范围
 
-本版通过离线界面、模拟写入、规格、阵列、旧库导入和宏文件测试。SOLIDWORKS 2025 SP1.1 在独立空会话中运行新版 SWP，验证了模块名及启动参数。未在用户工作模型上试写。本版尚未完成两平台端到端的实机插入回归，CATIA R18 兼容性待实测。标准件与宣传插图均用于示意，生产前请按实际标准及供应商资料复核。
+本版通过离线界面、模拟写入、规格、阵列、旧库导入和宏文件测试。本版复用 0.9 的宏内容。0.9 在 SOLIDWORKS 2025 SP1.1 独立空会话中运行 SWP，验证了模块名及启动参数。未在用户工作模型上试写。本版尚未完成两平台端到端的实机插入回归，CATIA R18 兼容性待实测。标准件与宣传插图均用于示意，生产前请按实际标准及供应商资料复核。
 
 ## 本地构建
 
@@ -64,7 +74,7 @@ try {
 ./pack.ps1
 ```
 
-运行 `app/Zouma.exe`。离线检查使用临时目录和模拟宿主。早期库包为本地可选测试数据，未随源码分发。打包脚本只在新目录创建发行包，不覆盖已有版本。SOLIDWORKS 宏源文件为 `src/Zouma09.swb`，同名 SWP 由 SOLIDWORKS 宏编辑器转换。更新时请在隔离目录重新转换并核对方法名。[版本说明](版本说明.md)
+运行 `app/Zouma.exe`。离线检查使用临时目录和模拟宿主。早期库包为本地可选测试数据，未随源码分发。打包脚本只在新目录创建发行包，不覆盖已有版本。SOLIDWORKS 宏源文件为 `src/Zouma010.swb`，同名 SWP 由 SOLIDWORKS 宏编辑器转换。更新时请在隔离目录重新转换并核对方法名。[版本说明](版本说明.md)
 
 ## 使用许可与反馈
 
