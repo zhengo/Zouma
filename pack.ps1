@@ -1,0 +1,29 @@
+$ErrorActionPreference='Stop'
+Set-Location $PSScriptRoot
+$bundle='release/Zouma09'
+$zip='release/Zouma09.zip'
+$source='archive/Zouma09Source.zip'
+foreach($f in @($bundle,$zip,$source)){if(Test-Path -LiteralPath $f){throw "Existing release: $f"}}
+& ./build.ps1
+& ./manuals.ps1
+New-Item -ItemType Directory -Path 'archive',"$bundle/CAD/SOLIDWORKS","$bundle/manual","$bundle/docs" -Force|Out-Null
+Copy-Item app/Zouma.exe,LICENSE,版本说明.md,manual/快速上手.txt $bundle
+Copy-Item src/Zouma09.swp,src/Zouma09.bmp "$bundle/CAD/SOLIDWORKS"
+$guide=@('CATIA','SOLIDWORKS','使用说明','CATIA参考')
+foreach($n in $guide){Copy-Item "manual/$n.html" "$bundle/manual"}
+$images=@('entry','quick','solidworks','xyz','swxyz','array','grid','desk')
+foreach($n in $images){Copy-Item "docs/$n.png" "$bundle/docs"}
+Copy-Item docs/index.html "$bundle/docs"
+Compress-Archive -LiteralPath $bundle -DestinationPath $zip
+$root=$PSScriptRoot
+$inputs=@('README.md','版本说明.md','LICENSE','build.ps1','manuals.ps1','pack.ps1','.gitignore','.gitattributes','manual/快速上手.txt','docs/index.html','brand/README.md','brand/build.py','brand/flange.py')
+$inputs+=$guide|ForEach-Object {"manual/$_.md"}
+$inputs+=$images|ForEach-Object {"docs/$_.png"}
+$inputs+=Get-ChildItem src/*.cs,src/*.xaml,src/Zouma.ico,src/Zouma09.swb,src/Zouma09.swp,src/Zouma09.bmp,brand/*.png,brand/*.svg -File|ForEach-Object {[IO.Path]::GetRelativePath($root,$_.FullName).Replace('\','/')}
+$arc=[IO.Compression.ZipFile]::Open((Join-Path $root $source),[IO.Compression.ZipArchiveMode]::Create)
+try{foreach($f in ($inputs|Sort-Object -Unique)){[IO.Compression.ZipFileExtensions]::CreateEntryFromFile($arc,(Resolve-Path -LiteralPath $f).Path,$f)|Out-Null}}finally{$arc.Dispose()}
+foreach($file in $zip,$source){
+  $sum=(Get-FileHash -LiteralPath $file).Hash.ToLowerInvariant()
+  "$sum  $([IO.Path]::GetFileName($file))"|Set-Content "$file.sha256" -Encoding ascii
+  Get-Content "$file.sha256"
+}

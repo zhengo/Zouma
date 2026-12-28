@@ -1,0 +1,19 @@
+Sub main()
+    On Error GoTo Failed
+    Dim swApp As Object, fs As Object
+    Dim folder As String, exe As String, quote As String
+    Dim job As Double
+    Set swApp = Application.SldWorks
+    Set fs = CreateObject("Scripting.FileSystemObject")
+    folder = fs.GetParentFolderName(swApp.GetCurrentMacroPathName)
+    exe = fs.BuildPath(fs.GetParentFolderName(fs.GetParentFolderName(folder)), "Zouma.exe")
+    If Not fs.FileExists(exe) Then
+        MsgBox "Please keep CAD\SOLIDWORKS with Zouma.exe.", 48, "Zouma 0.9"
+        Exit Sub
+    End If
+    quote = Chr(34)
+    job = Shell(quote & exe & quote & " /swpanel " & CStr(swApp.GetProcessID), 1)
+    Exit Sub
+Failed:
+    MsgBox Err.Description, 48, "Zouma 0.9"
+End Sub

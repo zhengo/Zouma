@@ -1,0 +1,126 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="走马 ZOUMA 0.9  ·  快速装配" Width="398" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" SizeToContent="Height" ResizeMode="CanMinimize" Topmost="True" FontFamily="Microsoft YaHei UI" FontSize="12" Foreground="#1B3146" Background="#F5F7FA">
+ <!--THEME-->
+ <DockPanel Background="#F5F7FA">
+  <Border DockPanel.Dock="Top" Background="#13283C" Padding="13,9">
+   <DockPanel><Button Name="Library" Content="库管理" DockPanel.Dock="Right" VerticalAlignment="Center" Background="#31536B" Foreground="White" Padding="10,5" ToolTip="新增、编辑、AI 建模、导入和导出库件"/><Control Width="36" Height="36" Template="{StaticResource Logo}"/><StackPanel Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Foreground="#FFBF65" FontWeight="SemiBold" Name="AppTitle" Text="走马 ZOUMA    /    快速装配"/><TextBlock Foreground="White" Name="Doc" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/></StackPanel></DockPanel>
+  </Border>
+  <StackPanel DockPanel.Dock="Bottom" Margin="13,3,13,12">
+   <TextBlock Name="Hint" MaxHeight="72" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" Margin="0,0,0,9" LineHeight="18" Foreground="#344E65"/>
+   <DockPanel><Button Content="清除定位" Name="Clear" Width="76" ToolTip="清除 CAD 定位、原件、方向与偏移，保留选型"/><Button Content="关闭" Name="Close" DockPanel.Dock="Right" Width="56"/><Button Name="Apply" Style="{StaticResource Primary}" Margin="7,0" Content="插入"/></DockPanel>
+  </StackPanel>
+  <ScrollViewer Name="Body" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <StackPanel Margin="13,11,13,5">
+    <DockPanel Margin="0,0,0,9">
+     <Button DockPanel.Dock="Right" Name="Settings" Margin="6,0,0,0" Content="设置" ToolTip="CAD 入口、文件位置与关于走马"/>
+     <Button DockPanel.Dock="Right" Name="Connect" Margin="6,0,0,0" Content="连接文档" ToolTip="重新读取当前活动文档，清除旧定位"/>
+     <ComboBox Name="Platform" ToolTip="切换后点「连接文档」。清除原平台定位，保留通用规格。"><ComboBoxItem Content="CATIA V5"/><ComboBoxItem Content="SOLIDWORKS"/></ComboBox>
+    </DockPanel>
+    <UniformGrid Rows="1" Margin="0,0,0,10">
+     <Button Name="PlaceTab" Margin="0,0,4,0" Content="按孔放置"/><Button Name="CoordTab" Margin="0,0,4,0" Content="坐标插入"/>
+     <Button Name="RingTab" Margin="0,0,4,0" Content="圆周阵列"/><Button Name="LineTab" Content="直线阵列"/>
+    </UniformGrid>
+    <StackPanel Name="PlaceSection">
+     <DockPanel Margin="0,0,0,6">
+      <ComboBox Name="Group" Width="113" Margin="0,0,6,0"/>
+      <Grid>
+       <TextBox Name="Search" ToolTip="例如 M8×35、6204、40×40×500，可用 x 代替 ×" MaxLength="120" Padding="7,4,26,4"/>
+       <TextBlock Name="Prompt" IsHitTestVisible="False" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="#526C81" Text="名称、规格或国标"/>
+       <Button Name="ClearSearch" Content="×" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,4,0" Background="Transparent" FontSize="15" Padding="4,0" ToolTip="清空搜索"/>
+      </Grid>
+     </DockPanel>
+     <Grid><ComboBox Name="PartType" MaxDropDownHeight="320"/>
+      <TextBlock Name="Empty" IsHitTestVisible="False" Margin="9,0" Foreground="#526C81" VerticalAlignment="Center" Text="没有匹配的零件"/>
+     </Grid>
+     <StackPanel Name="PartDetails">
+     <Grid Margin="0,7,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="87"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <Border Background="#E3ECF4" CornerRadius="5" Margin="0,0,8,0"><Viewport3D Name="Tiny" Cursor="Hand" ToolTip="拖动旋转 · 滚轮缩放" Height="97" ClipToBounds="True"/></Border>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+       <DockPanel><TextBlock Width="40" VerticalAlignment="Center" Text="规格"/><ComboBox Name="Option"/></DockPanel>
+       <DockPanel Name="LenRow" Margin="0,5,0,0"><TextBlock Width="40" VerticalAlignment="Center" Text="长度" Name="LenLabel"/><TextBlock DockPanel.Dock="Right" Text="mm" Style="{StaticResource line}"/><TextBox Name="Len"/></DockPanel>
+       <DockPanel Margin="0,5,0,0"><TextBlock Width="40" VerticalAlignment="Center" Text="材料"/><ComboBox Name="Material"/></DockPanel>
+      </StackPanel>
+     </Grid>
+     <DockPanel Name="CustomRow" Margin="0,0,0,6"><TextBlock Width="86" Text="自定义材料" VerticalAlignment="Center"/><TextBox Name="Custom"/></DockPanel>
+     <TextBlock Name="Mass" Margin="0,1,0,5" Foreground="#00746A" FontWeight="SemiBold" TextWrapping="Wrap"/>
+     <Expander Header="材料与文件" Margin="0,2,0,6" Name="More">
+      <StackPanel Margin="0,6,0,0">
+       <UniformGrid Columns="2">
+        <StackPanel Margin="0,0,3,0"><TextBlock Text="密度  g/cm³" Margin="0,0,0,4"/><TextBox Name="Rho"/></StackPanel>
+        <StackPanel Margin="3,0,0,0"><TextBlock Text="指定单重  g" Margin="0,0,0,4"/><TextBox Name="FixedMass" ToolTip="留空按简化体积估算，附件请填写厂商单重。"/></StackPanel>
+       </UniformGrid>
+       <TextBlock Name="PartInfo" Style="{StaticResource Hint}" Margin="0,5,0,0"/>
+       <TextBlock Name="FileName" TextWrapping="Wrap" FontFamily="Consolas" Foreground="#24516A" Margin="0,5"/>
+       <UniformGrid Columns="3"><Button Name="Copy" Content="复制文件名"/><Button Name="Folder" Content="打开分类库" Margin="4,0"/><Button Name="Generate" Content="单独生成" ToolTip="生成到分类库，不插入活动文档"/></UniformGrid>
+      </StackPanel>
+     </Expander>
+     </StackPanel>
+     <Separator Margin="0,1,0,2"/>
+     <StackPanel Name="CoordSection">
+      <TextBlock Text="首件原点   /   mm" FontWeight="SemiBold" Margin="0,6"/>
+      <UniformGrid Rows="1">
+       <DockPanel><TextBlock Width="17" Text="X" VerticalAlignment="Center"/><TextBox Name="X" Text="0"/></DockPanel>
+       <DockPanel Margin="10,0,0,0"><TextBlock Width="17" Text="Y" VerticalAlignment="Center"/><TextBox Name="Y" Text="0"/></DockPanel>
+       <DockPanel Margin="10,0,0,0"><TextBlock Width="17" Text="Z" VerticalAlignment="Center"/><TextBox Name="Z" Text="0"/></DockPanel>
+      </UniformGrid>
+      <DockPanel Margin="0,7,0,3"><TextBlock Text="数量" VerticalAlignment="Center" Width="38"/><TextBox Name="Qty" Text="1" Width="59"/><TextBlock Text="沿 X 间距" Style="{StaticResource line}" Margin="16,0,8,0"/><TextBlock Text="mm" DockPanel.Dock="Right" Style="{StaticResource line}"/><TextBox Name="Pitch" Text="40"/></DockPanel>
+      <TextBlock Name="Anchor" Style="{StaticResource Hint}" Margin="0,4,0,2"/>
+     </StackPanel>
+     <StackPanel Name="HoleSection">
+     <TextBlock FontWeight="SemiBold" Text="安装基准   /   在 CAD 中单选后读取" Margin="0,6,0,6"/>
+     <DockPanel Margin="0,0,0,6"><Button Name="Hole" Width="89" Content="读取孔轴"/><TextBlock Name="HoleText" Style="{StaticResource line}"/></DockPanel>
+     <DockPanel><Button Name="Face" Width="89" Content="读取安装面"/><TextBlock Name="FaceText" Style="{StaticResource line}"/></DockPanel>
+     <DockPanel Margin="0,8,0,4"><CheckBox Name="Flip" Content="反向" VerticalAlignment="Center" Width="89"/><TextBlock Text="沿轴偏移" VerticalAlignment="Center" Margin="6,0,10,0"/><TextBlock DockPanel.Dock="Right" Text="mm" Style="{StaticResource line}"/><TextBox Name="Offset" Text="0"/></DockPanel>
+     </StackPanel>
+    </StackPanel>
+    <StackPanel Name="RingSection" Visibility="Collapsed">
+     <TextBlock Text="单选装配实例或零件内的几何，再点「读取原件」。" Margin="0,0,0,8" TextWrapping="Wrap"/>
+     <DockPanel Margin="0,0,0,6"><Button Name="Seed" Width="89" Content="读取原件"/><TextBlock Name="SeedText" Style="{StaticResource line}"/></DockPanel>
+     <StackPanel Name="Linear">
+     <Separator Margin="0,1,0,7"/>
+     <StackPanel Name="Direction1" Margin="0,1,0,8">
+      <DockPanel Margin="0,0,0,5">
+       <TextBlock Text="方向一" FontWeight="SemiBold" VerticalAlignment="Center" Width="53"/>
+       <CheckBox Name="Back1" Content="反向" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,0,0"/>
+       <Button Name="Read1" Content="读取方向" DockPanel.Dock="Right" Margin="6,0,0,0" ToolTip="在 CAD 中单选一条直边、线或圆柱面，点击读取方向。"/>
+       <ComboBox Name="Dir1" SelectedIndex="0"><ComboBoxItem Content="X 轴"/><ComboBoxItem Content="Y 轴"/><ComboBoxItem Content="Z 轴"/><ComboBoxItem Content="CAD 选取"/></ComboBox>
+      </DockPanel>
+      <DockPanel><TextBlock Text="数量" VerticalAlignment="Center" Width="53"/><TextBox Name="N1" Width="68" Text="4"/><TextBlock Style="{StaticResource line}" Margin="17,0,8,0" Text="间距"/><TextBlock DockPanel.Dock="Right" Style="{StaticResource line}" Text="mm"/><TextBox Name="Pitch1" Text="35"/></DockPanel>
+      <TextBlock Name="Vector1" FontSize="11" Margin="53,4,0,0" Foreground="#00756D" TextTrimming="CharacterEllipsis"/>
+     </StackPanel>
+     <CheckBox Name="Two" Content="启用方向二" FontWeight="SemiBold" Margin="0,1,0,9"/>
+     <StackPanel Name="Direction2" Margin="0,1,0,8">
+      <DockPanel Margin="0,0,0,5">
+       <TextBlock Text="方向二" FontWeight="SemiBold" VerticalAlignment="Center" Width="53"/>
+       <CheckBox Name="Back2" Content="反向" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,0,0"/>
+       <Button Name="Read2" Content="读取方向" DockPanel.Dock="Right" Margin="6,0,0,0" ToolTip="在 CAD 中单选一条直边、线或圆柱面，点击读取方向。"/>
+       <ComboBox Name="Dir2" SelectedIndex="1"><ComboBoxItem Content="X 轴"/><ComboBoxItem Content="Y 轴"/><ComboBoxItem Content="Z 轴"/><ComboBoxItem Content="CAD 选取"/></ComboBox>
+      </DockPanel>
+      <DockPanel><TextBlock Text="数量" VerticalAlignment="Center" Width="53"/><TextBox Name="N2" Width="68" Text="3"/><TextBlock Style="{StaticResource line}" Margin="17,0,8,0" Text="间距"/><TextBlock DockPanel.Dock="Right" Style="{StaticResource line}" Text="mm"/><TextBox Name="Pitch2" Text="24"/></DockPanel>
+      <TextBlock Name="Vector2" FontSize="11" Margin="53,4,0,0" Foreground="#00756D" TextTrimming="CharacterEllipsis"/>
+     </StackPanel>
+     <Border CornerRadius="5" Background="White" BorderBrush="#DCE5EE" BorderThickness="1" Padding="7,6">
+      <DockPanel><Canvas Name="Matrix" Width="146" Height="86"/><StackPanel VerticalAlignment="Center" Margin="10,0,0,0">
+       <TextBlock Name="GridInfo" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="#00786C" LineHeight="18"/>
+       <TextBlock Text="橙色为原件 · 示意" Foreground="#796042" Margin="0,4,0,0"/>
+      </StackPanel></DockPanel>
+     </Border>
+    </StackPanel>
+    <StackPanel Name="Circular">
+     <DockPanel Margin="0,0,0,8"><Button Name="Axis" Width="89" Content="读取阵列轴"/><TextBlock Name="AxisText" Style="{StaticResource line}"/></DockPanel>
+     <Border Background="White" CornerRadius="6" BorderBrush="#DDE6EB" BorderThickness="1" Padding="8">
+      <DockPanel>
+       <Canvas Name="Dial" Width="134" Height="134"/>
+       <StackPanel VerticalAlignment="Center" Margin="10,0,0,0">
+        <TextBlock Text="整圈总数（含原件）"/>
+        <TextBox Name="Total" Text="6" Margin="0,5,0,7"/>
+        <TextBlock Name="Step" Foreground="#00796E" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Text="橙色为原件" Foreground="#796042" Margin="0,5,0,0"/>
+       </StackPanel>
+      </DockPanel>
+     </Border>
+    </StackPanel>
+   </StackPanel>
+  </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+</Window>

@@ -1,0 +1,6 @@
+* -text
+*.cs diff=csharp
+*.swp binary
+*.png binary
+*.ico binary
+*.bmp binary
