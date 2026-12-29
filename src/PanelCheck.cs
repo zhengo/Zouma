@@ -7,10 +7,11 @@ using System.Windows.Controls;
 using System.Windows.Threading;
 
 partial class Desk {
- sealed class ModelDouble:IPanelHost {
+ sealed partial class ModelDouble:IPanelHost {
   public bool current=true,accepted;
   public int writes,lastCount;
-  public string title=>assembly?"Test.CATProduct":"Test.SLDPRT";
+  public bool swFile;
+  public string title=>assembly?(swFile?"Test.SLDASM":"Test.CATProduct"):"Test.SLDPRT";
   public string full=>title;
   public bool assembly{get;set;}
   public Frame frame;
@@ -18,10 +19,10 @@ partial class Desk {
   public void Target(){}
   public void Verify(){if(!current)throw new InvalidOperationException("文档已切换");}
   public Datum3 Read(bool plane)=>plane?new Datum3(15*Frame.Z,Frame.Z,"plane"):new Datum3(5*Frame.X,Frame.Z,"hole",9);
-  public Seed ReadSeed()=>new Seed(null,new Frame(45*Frame.X),"seed");
+  public Seed ReadSeed()=>new Seed(null,new Frame(45*Frame.X),"seed"){path=sample};
   public int Count(Seed s,Layout layout)=>layout.Plan(s.frame,new Frame[0]).Count;
   public int Pattern(Seed s,Layout layout){writes++;return lastCount=Count(s,layout);}
-  public string Destination(Spec s)=>assembly?s.FileName():null;
+  public string Destination(Spec s)=>assembly?(swFile?s.Key()+".SLDPRT":s.FileName()):null;
   public string Place(Spec s,Frame position,string approved){writes++;frame=position;item=s.name;return "";}
   public string Insert(Spec s,int n,double pitch,double x,double y,double z,string approved){
    if(n!=6||pitch!=35||x!=-25||y!=8.1||z!=4||!s.name.Contains("M8×35")||approved!=Destination(s))throw new Exception("coordinate payload");

@@ -13,7 +13,7 @@ partial class Store {
  public static string Hash(byte[] bytes){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(bytes)).Replace("-","");}
  public static string Json(object o)=>new JavaScriptSerializer{MaxJsonLength=4194304,RecursionLimit=24}.Serialize(o);
  public static T Parse<T>(string s){
-   if(s.Contains("__type")||s.Contains(@"\u005f")||s.Contains(@"\u005F"))throw new InvalidDataException("不支持类型元数据。");
+   if(s.Contains("__type")||s.Contains(@"\u005f")||s.Contains(@"\u005F"))throw new InvalidDataException(Ui.T("TypeMetadataIsUnsupported"));
    return new JavaScriptSerializer{MaxJsonLength=4194304,RecursionLimit=24}.Deserialize<T>(s);
  }
  public readonly string Root;
@@ -29,18 +29,18 @@ partial class Store {
    if(Beside){
      if(string.IsNullOrWhiteSpace(document)||!Path.IsPathRooted(document)||
         !document.EndsWith(sw?".SLDASM":".CATProduct",StringComparison.OrdinalIgnoreCase)||!File.Exists(document))
-       throw new InvalidOperationException("当前总成尚未保存。请先保存总成，或在「设置 → 文件位置」选择直接引用标准件库，直接引用分类库。");
+       throw new InvalidOperationException(Ui.T("SaveTheAssemblyFirstOrSelect"));
      folder=Path.GetDirectoryName(Path.GetFullPath(document));
    }
-   if(folder!=null&&!Directory.Exists(folder))throw new IOException("零件目标目录不可用，请检查路径和权限。");
+   if(folder!=null&&!Directory.Exists(folder))throw new IOException(Ui.T("CheckTheTargetFolderAndWrite"));
    string path=folder==null?CatalogPath(s,sw):Path.Combine(folder,sw?s.Key()+".SLDPRT":s.FileName());
    if(approved!=null&&!string.Equals(approved,path,StringComparison.OrdinalIgnoreCase))
-      throw new IOException("总成位置或保存设置已改变，请重新确认零件路径。");
+      throw new IOException(Ui.T("AssemblyPathOrSaveSettingsChanged"));
    return path;
  }
  public static void CheckVacant(string file){
    if(File.Exists(file+".sha256")||Directory.Exists(file+".sha256")||Directory.Exists(file))
-     throw new IOException("存在同名目录或残留校验文件，未覆盖。请检查 "+file);
+     throw new IOException(Ui.T("ConflictingFolderOrLeftoverChecksumNo")+file);
  }
  public static void Stamp(string file){
    string hash=Hash(File.ReadAllBytes(file));
@@ -70,11 +70,11 @@ partial class Store {
    byte[] bytes=null;
    if(file!=null){
      s.sw=file.EndsWith(".SLDPRT",StringComparison.OrdinalIgnoreCase);
-     if(!s.sw&&!file.EndsWith(".CATPart",StringComparison.OrdinalIgnoreCase)||new FileInfo(file).Length>67108864)throw new Exception("仅接收 64 MB 以内的 CATPart 或 SLDPRT。");
+     if(!s.sw&&!file.EndsWith(".CATPart",StringComparison.OrdinalIgnoreCase)||new FileInfo(file).Length>67108864)throw new Exception(Ui.T("OnlyCATPartOrSLDPRTFilesUp"));
      bytes=File.ReadAllBytes(file);s.asset=Hash(bytes);
    }
    s.Validate();
-   if(Items.Any(a=>a.Key()==s.Key()))throw new Exception("相同规格已在库中。");
+   if(Items.Any(a=>a.Key()==s.Key()))throw new Exception(Ui.T("ThisSpecificationIsAlreadyInThe"));
    if(bytes!=null&&!File.Exists(Asset(s.asset,s.sw)))File.WriteAllBytes(Asset(s.asset,s.sw),bytes);
    Commit(new[]{s}.Concat(Items).ToList());
  }
@@ -86,26 +86,26 @@ partial class Store {
    }
  }
  static byte[] Read(ZipArchive z,string file,long max){
-   var e=z.GetEntry(file);if(e==null||e.Length<1||e.Length>max)throw new Exception("库包不完整或文件过大。");
+   var e=z.GetEntry(file);if(e==null||e.Length<1||e.Length>max)throw new Exception(Ui.T("IncompleteOrOversizedPackage"));
    var bytes=new byte[(int)e.Length];using(var s=e.Open()){int n=0;while(n<bytes.Length){int k=s.Read(bytes,n,bytes.Length-n);if(k<=0)throw new InvalidDataException();n+=k;}if(s.ReadByte()!=-1)throw new InvalidDataException();}return bytes;
  }
  public int Import(string path,Func<string,bool> confirm){
    using(var z=new ZipArchive(File.OpenRead(path),ZipArchiveMode.Read)){
     var all=Parse<List<Spec>>(Encoding.UTF8.GetString(Read(z,"V5Parts1.json",4194304)).TrimStart('\uFEFF'));
-    if(all.Count>2000)throw new Exception("单包上限 2000 个条目。");
+    if(all.Count>2000)throw new Exception(Ui.T("Limit2000ItemsPerPackage"));
     var seen=new HashSet<string>(Items.Select(s=>s.Key()));var rows=new List<Spec>();
     var assets=new Dictionary<string,byte[]>();long total=0;
     foreach(var s in all){
      s.Validate();if(!seen.Add(s.Key()))continue;
      if(s.asset!=null&&!assets.ContainsKey(Asset(s.asset,s.sw))){
        var bytes=Read(z,Path.GetFileName(Asset(s.asset,s.sw)),67108864);total+=bytes.Length;
-       if(total>268435456||Hash(bytes)!=s.asset)throw new Exception("附件过大或校验失败。");
+       if(total>268435456||Hash(bytes)!=s.asset)throw new Exception(Ui.T("OversizedAttachmentOrInvalidChecksum"));
        assets.Add(Asset(s.asset,s.sw),bytes);
      }
      rows.Add(s);
     }
     int conflicts=rows.Count(x=>Items.Any(y=>x.code==y.code));
-    if(rows.Count==0||!confirm($"新增 {rows.Count} 项，跳过重复 {all.Count-rows.Count} 项。\n与现有代号相同的 {conflicts} 项将保留为独立版本。\n包含 {assets.Count} 个原生零件，请只导入可信来源。"))return 0;
+    if(rows.Count==0||!confirm(Ui.F("AddItemsAndSkipDuplicatesKeep",rows.Count,all.Count-rows.Count,conflicts,assets.Count)))return 0;
     foreach(var kv in assets)if(!File.Exists(kv.Key))File.WriteAllBytes(kv.Key,kv.Value);
     Commit(rows.Concat(Items).ToList());return rows.Count;
    }

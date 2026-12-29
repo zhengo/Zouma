@@ -1,25 +1,25 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
-$bundle='release/Zouma010'
-$zip='release/Zouma010.zip'
-$source='archive/Zouma010Source.zip'
+$bundle='release/Zouma011BilingualFix2'
+$zip='release/Zouma011BilingualFix2.zip'
+$source='archive/Zouma011BilingualFix2Source.zip'
 foreach($f in @($bundle,$zip,$source)){if(Test-Path -LiteralPath $f){throw "Existing release: $f"}}
 & ./build.ps1
 & ./manuals.ps1
 New-Item -ItemType Directory -Path 'archive',"$bundle/CAD/SOLIDWORKS","$bundle/manual","$bundle/docs" -Force|Out-Null
 Copy-Item app/Zouma.exe,LICENSE,版本说明.md,manual/快速上手.txt $bundle
-Copy-Item src/Zouma010.swp,src/Zouma010.bmp "$bundle/CAD/SOLIDWORKS"
-$guide=@('CATIA','SOLIDWORKS','使用说明','CATIA参考')
+Copy-Item src/Zouma011.swp,src/Zouma011.bmp "$bundle/CAD/SOLIDWORKS"
+$guide=@('CATIA','SOLIDWORKS','使用说明','CATIA参考','Language')
 foreach($n in $guide){Copy-Item "manual/$n.html" "$bundle/manual"}
-$images=@('entry','quick','solidworks','xyz','swxyz','array','grid','desk','updates')
+$images=@('entry','quick','solidworks','xyz','swxyz','array','grid','desk','updates','holes','swap','bom','language-en','language-zh','batch-en')
 foreach($n in $images){Copy-Item "docs/$n.png" "$bundle/docs"}
 Copy-Item docs/index.html "$bundle/docs"
 Compress-Archive -LiteralPath $bundle -DestinationPath $zip
 $root=$PSScriptRoot
-$inputs=@('README.md','版本说明.md','LICENSE','build.ps1','manuals.ps1','pack.ps1','.gitignore','.gitattributes','manual/快速上手.txt','docs/index.html','brand/README.md','brand/build.py','brand/flange.py')
+$inputs=@('README.md','版本说明.md','LICENSE','build.ps1','manuals.ps1','pack.ps1','.gitignore','.gitattributes','manual/快速上手.txt','docs/index.html','brand/README.md','brand/build.py','brand/flange.py','tests/Language.ps1','tests/Smoke.ps1')
 $inputs+=$guide|ForEach-Object {"manual/$_.md"}
 $inputs+=$images|ForEach-Object {"docs/$_.png"}
-$inputs+=Get-ChildItem src/*.cs,src/*.xaml,src/Zouma.ico,src/Zouma010.swb,src/Zouma010.swp,src/Zouma010.bmp,brand/*.png,brand/*.svg -File|ForEach-Object {[IO.Path]::GetRelativePath($root,$_.FullName).Replace('\','/')}
+$inputs+=Get-ChildItem src/*.cs,src/*.tsv,src/*.xaml,src/Zouma.ico,src/Zouma011.swb,src/Zouma011.swp,src/Zouma011.bmp,brand/*.png,brand/*.svg -File|ForEach-Object {[IO.Path]::GetRelativePath($root,$_.FullName).Replace('\','/')}
 $arc=[IO.Compression.ZipFile]::Open((Join-Path $root $source),[IO.Compression.ZipArchiveMode]::Create)
 try{foreach($f in ($inputs|Sort-Object -Unique)){[IO.Compression.ZipFileExtensions]::CreateEntryFromFile($arc,(Resolve-Path -LiteralPath $f).Path,$f)|Out-Null}}finally{$arc.Dispose()}
 foreach($file in $zip,$source){

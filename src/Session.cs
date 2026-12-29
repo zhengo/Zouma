@@ -18,7 +18,7 @@ public sealed class PanelSession {
   source=application;return true;
  }
  internal static object Accept(string token){
-  if(!System.Text.RegularExpressions.Regex.IsMatch(token,@"\A[A-Za-z0-9]{1,30}\.tmp\z",System.Text.RegularExpressions.RegexOptions.IgnoreCase))throw new Exception("启动标识无效。");
+  if(!System.Text.RegularExpressions.Regex.IsMatch(token,@"\A[A-Za-z0-9]{1,30}\.tmp\z",System.Text.RegularExpressions.RegexOptions.IgnoreCase))throw new Exception(Ui.T("InvalidLaunchID"));
   var instance=new PanelSession();
   string name=Path.Combine(Path.GetTempPath(),token+".zouma");
   CreateFileMoniker(name,out var mk);
@@ -29,7 +29,7 @@ public sealed class PanelSession {
    while(instance.source==null&&timer.ElapsedMilliseconds<9500){
     System.Windows.Forms.Application.DoEvents();Thread.Sleep(12);
    }
-   if(instance.source==null)throw new Exception("宏未连接到启动窗口，请重新运行宏或直接启动快速装配。");
+   if(instance.source==null)throw new Exception(Ui.T("CouldNotConnectToTheMacro"));
    return instance.source;
   }finally{rot.Revoke(reg);}
  }

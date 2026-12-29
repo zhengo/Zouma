@@ -1,4 +1,5 @@
 using System;
+using V=System.Windows.Media.Media3D.Vector3D;
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -12,9 +13,9 @@ partial class Catia {
  public static string TypeOf(object x)=>Microsoft.VisualBasic.Information.TypeName(V5.Unwrap(x));
  public Catia(Store data){store=data;app=V5.Connect();}
  public void Target(){
-   if(app.Documents.Count<1)throw new Exception("请先打开 CATProduct 或 CATPart。");
+   if(app.Documents.Count<1)throw new Exception(Ui.T("OpenACATProductOrCATPart"));
    doc=app.ActiveDocument;kind=TypeOf(doc);title=doc.Name;
-   if(kind!="PartDocument"&&kind!="ProductDocument")throw new Exception("当前文档不支持插入，请切换到装配或零件。");
+   if(kind!="PartDocument"&&kind!="ProductDocument")throw new Exception(Ui.T("SwitchToASupportedPartOr"));
  }
  static void Lines(dynamic f,IList<Point> pts,double dx=0,double dy=0){
   for(int j=0;j<pts.Count;j++){var a=pts[j];var b=pts[(j+1)%pts.Count];f.CreateLine(a.X+dx,a.Y+dy,b.X+dx,b.Y+dy);}
@@ -39,9 +40,16 @@ partial class Catia {
    p.InWorkObject=b;return b.Sketches.Add(support);
  }
  public static dynamic Build(dynamic dest,Spec s){
-   s.Validate();dynamic p=dest.Part,b=p.MainBody,sf=p.ShapeFactory,last=null;
+   s.Validate();dynamic p=dest.Part,b=p.MainBody;
    dest.Product.PartNumber=s.Title();b.Name=s.name;
+   dest.Product.UserRefProperties.CreateString("构件名称",s.name);
+   dest.Product.UserRefProperties.CreateString("构件代号",s.code);
+   dest.Product.UserRefProperties.CreateString("标准或型号",s.standard??"");
    foreach(var prop in s.Props())dest.Product.UserRefProperties.CreateString(prop.Key,prop.Value);
+   return Geometry(p,b,s);
+ }
+ static dynamic Geometry(dynamic p,dynamic b,Spec s){
+   dynamic sf=p.ShapeFactory,last=null;
    foreach(var t in s.layers){
     try{
      bool cone=t.top>0;
@@ -72,7 +80,7 @@ partial class Catia {
    owned=false;for(int i=1;i<=app.Documents.Count;i++){
     dynamic open=app.Documents.Item(i);
     if(!string.Equals((string)open.Name,Path.GetFileName(file),StringComparison.OrdinalIgnoreCase))continue;
-    if(!string.Equals((string)open.FullName,file,StringComparison.OrdinalIgnoreCase)||!open.Saved)throw new Exception("已打开同名或未保存的源文件，请先检查并关闭。");
+    if(!string.Equals((string)open.FullName,file,StringComparison.OrdinalIgnoreCase)||!open.Saved)throw new Exception(Ui.T("CloseTheUnsavedSourceFileOr"));
     return open;
    }
    dynamic d=app.Documents.Open(file);owned=true;return d;
@@ -86,12 +94,12 @@ partial class Catia {
   string file=dest??store.CatalogPath(s,false);
   Directory.CreateDirectory(Path.GetDirectoryName(file));
   if(File.Exists(file)){
-    if(!File.Exists(file+".sha256")||File.ReadAllText(file+".sha256")!=Store.Hash(File.ReadAllBytes(file)))throw new Exception("同名库件已被改动或缺少校验记录。请另选输出目录，避免覆盖。");
+    if(!File.Exists(file+".sha256")||File.ReadAllText(file+".sha256")!=Store.Hash(File.ReadAllBytes(file)))throw new Exception(Ui.T("TheCatalogFileChangedOrLacks"));
     return file;
   }
   Store.CheckVacant(file);
   if(s.asset!=null){
-    var bytes=File.ReadAllBytes(store.Asset(s.asset));if(Store.Hash(bytes)!=s.asset)throw new Exception("源文件校验失败。");
+    var bytes=File.ReadAllBytes(store.Asset(s.asset));if(Store.Hash(bytes)!=s.asset)throw new Exception(Ui.T("SourceChecksumFailed"));
     using(var st=new FileStream(file,FileMode.CreateNew))st.Write(bytes,0,bytes.Length);
   }else{
     dynamic part=app.Documents.Add("Part");
@@ -107,49 +115,117 @@ partial class Catia {
  static dynamic Datum(dynamic p,dynamic g,dynamic item,string name){
     var h=p.HybridShapeFactory;
     dynamic v=h.AddNewVolumeDatum(p.CreateReferenceFromObject(item));g.AppendHybridShape(v);p.UpdateObject(v);
-    if(TypeOf(v)!="HybridShapeVolumeExplicit")throw new Exception("未得到显式体积。");
+    if(TypeOf(v)!="HybridShapeVolumeExplicit")throw new Exception(Ui.T("NoExplicitVolumeWasCreated"));
     v.Name=name;return v;
  }
- public static dynamic MakeVolume(dynamic src,dynamic last,string label){
-    dynamic p=src.Part,b=p.MainBody;
-    if(b.Shapes.Count==0)throw new Exception("源件主实体没有可提取的特征。");
-    var sel=src.Selection;
-    int n=p.Bodies.Count;
-    for(int retry=0;retry<2&&p.Bodies.Count==n;retry++){
-     src.Activate();sel.Clear();sel.Add(b);sel.Copy();sel.Clear();sel.Add(p);
-     try{sel.PasteSpecial("CATPrtResultWithOutLink");}finally{sel.Clear();}
-     p.Update();
+ // A PartDesign feature can represent only its own operation (e.g. a socket cut).
+ // Transform the complete body, then freeze the result as an independent volume.
+ static dynamic Shift(dynamic doc,dynamic p,dynamic group,dynamic source,V delta,string label){
+   dynamic h=p.HybridShapeFactory;
+   double length=delta.Length;
+   V u=delta/length;
+   dynamic t=h.AddNewTranslate(p.CreateReferenceFromObject(source),h.AddNewDirectionByCoord(u.X,u.Y,u.Z),length);
+   t.VolumeResult=true;group.AppendHybridShape(t);p.UpdateObject(t);
+   dynamic result=Datum(p,group,t,label);
+   Remove(doc,t);return result;
+ }
+ static Seed MeasureSolid(dynamic document,dynamic item){
+   dynamic m=document.GetWorkbench("SPAWorkbench").GetMeasurable(document.Part.CreateReferenceFromObject(item));
+   var center=Frame.Read(((V5)m).Values("GetCOG",3),0);
+   double volume=m.Volume*1e9,area=m.Area*1e6;
+   if(!(volume>0&&area>0))throw new Exception(Ui.T("CannotReadBodyVolume"));
+   return new Seed(item,new Frame(center),item.Name){volume=volume,area=area};
+ }
+ void PlaceVolumes(Spec s,int count,double pitch,V origin,Frame seat,List<Frame> batch,dynamic external){
+   dynamic p=doc.Part,old=p.InWorkObject,body=null,group=null;
+   int initial=p.Bodies.Count;
+   bool refresh=app.RefreshDisplay;
+   try{
+    if(refresh)app.RefreshDisplay=false;
+    if(external==null){
+     CheckDoc();
+     body=p.Bodies.Add();p.InWorkObject=body;
+     Geometry(p,body,s);
+    }else{
+     // Native library attachments have no procedural definition. Transfer the solid once.
+     var existing=new HashSet<object>();
+     for(int n=1;n<=initial;n++)existing.Add(V5.Unwrap(p.Bodies.Item(n)));
+     external.Activate();
+     dynamic main=external.Part.MainBody;
+     if(main.Shapes.Count==0)throw new Exception(Ui.T("TheMainBodyHasNoExtractable"));
+     Seed original=MeasureSolid(external,main);
+     dynamic from=external.Selection;
+     from.Clear();try{from.Add(main);from.Copy();}finally{from.Clear();}
+     doc.Activate();CheckDoc();
+     dynamic dest=doc.Selection;dest.Clear();
+     try{dest.Add(p);dest.PasteSpecial("CATPrtResultWithOutLink");}
+     finally{
+      dest.Clear();
+      if(p.Bodies.Count==initial+1){
+       for(int n=1;n<=initial+1;n++){
+        dynamic candidate=p.Bodies.Item(n);
+        if(!existing.Contains(V5.Unwrap(candidate))){body=candidate;break;}
+       }
+      }
+     }
+     if(body==null)throw new Exception(Ui.T("NoVolumeWasPasted"));
+     p.UpdateObject(body);
+     original.CheckCopy(MeasureSolid(doc,body),original.frame);
     }
-    if(p.Bodies.Count!=n+1)throw new Exception("主实体合并失败。");
-    b=p.Bodies.Item(n+1);p.UpdateObject(b);
-    if(b.Shapes.Count!=1)throw new Exception("主实体没有得到唯一结果。");
-    last=b.Shapes.Item(1);
-    dynamic g=p.HybridBodies.Add();p.InWorkObject=b;
-    return Datum(p,g,last,label);
- }
- public static dynamic Paste(dynamic src,dynamic vol,dynamic target,dynamic group){
-   int before=group.HybridShapes.Count;
-   for(int attempt=0;attempt<3 && group.HybridShapes.Count==before;attempt++){
-     src.Activate();dynamic ss=src.Selection;ss.Clear();ss.Add(vol);ss.Copy();ss.Clear();
-     target.Activate();target.Part.InWorkObject=group;
-     dynamic st=target.Selection;st.Clear();
-     try{st.Add(group);st.PasteSpecial("CATPrtResultWithOutLink");}finally{st.Clear();}
-     System.Threading.Thread.Sleep(85);
+    CheckDoc();
+    Seed solid=MeasureSolid(doc,body);
+    group=p.HybridBodies.Add();group.Name=s.Title();
+    var points=new List<Frame>();
+    for(int i=0;i<count;i++){
+     CheckDoc();
+     Frame pos=batch!=null?batch[i]:seat??new Frame(origin+Frame.X*(pitch*i));
+     string label=s.name+"."+(i+1);
+     p.InWorkObject=body;
+     V center=solid.frame.p;
+     dynamic v=Orient(doc,p,group,body,pos,label,ref center);
+     bool rotated=!Same(v,body);
+     if(pos.p.Length>0){
+      dynamic placed=Shift(doc,p,group,v,pos.p,label);
+      if(rotated)Remove(doc,v);
+      v=placed;
+     }else if(!rotated){
+      // An identity transform is rejected by some V5 versions.
+      dynamic offset=Shift(doc,p,group,body,Frame.X,label);
+      v=Shift(doc,p,group,offset,-Frame.X,label);
+      Remove(doc,offset);
+     }
+     points.Add(new Frame(center+pos.p));
+    }
+    p.InWorkObject=old;Remove(doc,body);body=null;p.Update();
+    if(p.Bodies.Count!=initial||group.HybridShapes.Count!=count)throw new Exception(Ui.T("UnexpectedNumberOfExplicitVolumes"));
+    for(int i=0;i<count;i++){
+     dynamic placed=group.HybridShapes.Item(i+1);
+     if(TypeOf(placed)!="HybridShapeVolumeExplicit")throw new Exception(Ui.T("NoExplicitVolumeWasCreated"));
+     solid.CheckCopy(MeasureSolid(doc,placed),points[i]);
+    }
+   }catch(Exception error){
+    bool clean=true;
+    try{CheckDoc();p.InWorkObject=old;}catch{clean=false;}
+    try{if(group!=null){CheckDoc();Remove(doc,group);}}catch{clean=false;}
+    try{if(body!=null){CheckDoc();Remove(doc,body);}}catch{clean=false;}
+    try{if(p.Bodies.Count!=initial)clean=false;}catch{clean=false;}
+    if(!clean)throw new Exception(error.Message+Ui.T("CleanupIncompleteCheckNewItems"),error);
+    throw;
+   }finally{
+    try{p.InWorkObject=old;}finally{if(refresh)app.RefreshDisplay=true;}
    }
-   if(group.HybridShapes.Count!=before+1)throw new Exception("未粘贴体积。");
-   dynamic v=group.HybridShapes.Item(before+1);
-   if(TypeOf(v)!="HybridShapeVolumeExplicit")throw new Exception("粘贴结果不是显式体积。");
-   return v;
  }
+
+
  static void Remove(dynamic doc,dynamic o){
    var sel=doc.Selection;sel.Clear();try{sel.Add(o);sel.Delete();}finally{sel.Clear();}
  }
- public string Insert(Spec s,int count,double pitch,double x,double y,double z,Frame seat=null,string approved=null){
+ public string Insert(Spec s,int count,double pitch,double x,double y,double z,Frame seat=null,string approved=null,List<Frame> batch=null){
    s.Validate();
-   if(count<1||count>100||!(pitch>=0&&pitch<=100000)||count>1&&pitch==0||new[]{x,y,z}.Any(v=>!(Math.Abs(v)<=100000)))throw new Exception("检查数量 (1–100)、间距与坐标，多实例需要正间距。");
-   if(doc==null||!ReferenceEquals(V5.Unwrap(app.ActiveDocument),V5.Unwrap(doc)))throw new Exception("活动窗口已改变，请重新确认目标。");
+   if(count<1||count>100||!(pitch>=0&&pitch<=100000)||count>1&&pitch==0&&batch==null||new[]{x,y,z}.Any(v=>!(Math.Abs(v)<=100000)))throw new Exception(Ui.T("CheckQuantity1100PitchAnd"));
+   if(doc==null||!ReferenceEquals(V5.Unwrap(app.ActiveDocument),V5.Unwrap(doc)))throw new Exception(Ui.T("ActiveWindowChangedConfirmTheTarget"));
    bool product=kind=="ProductDocument";
-   dynamic src=null,group=null,old=null;
+   dynamic src=null;
    var instances=new List<object>();bool owned=false;
    try {
     if(product){
@@ -159,46 +235,32 @@ partial class Catia {
        dynamic ins=i==0?ps.AddExternalComponent(src):ps.AddComponent(reference);
        instances.Add(ins);if(i==0){
          reference=ins.ReferenceProduct;
-         if(!string.Equals((string)reference.Parent.FullName,file,StringComparison.OrdinalIgnoreCase))throw new IOException("CATIA 实际引用的零件路径不符，已中止。");
+         if(!string.Equals((string)reference.Parent.FullName,file,StringComparison.OrdinalIgnoreCase))throw new IOException(Ui.T("CATIAReferencePathMismatchInsertionStopped"));
        }
+       if(batch!=null)seat=batch[i];
        if(seat==null)Move(ins,x+pitch*i,y,z);else Put(ins,seat);
       }
-      doc.Product.Update();return file;
+      doc.Product.Update();
+      if(batch!=null)for(int j=0;j<count;j++)if(!batch[j].Same(Pose((dynamic)instances[j])))throw new Exception(Ui.T("PartMovedAfterUpdate"));
+      return file;
     }
-    dynamic p=doc.Part;old=p.InWorkObject;dynamic last=null;
-    if(s.asset==null){src=app.Documents.Add("Part");owned=true;last=Build(src,s);}
-    else{
+    if(s.asset!=null){
       var original=store.Asset(s.asset);
-      if(Store.Hash(File.ReadAllBytes(original))!=s.asset)throw new Exception("源文件校验失败。");
-      src=OpenFile(original,out owned);if(!owned)throw new Exception("库内源文件正在使用，关闭后重试。");
+      if(Store.Hash(File.ReadAllBytes(original))!=s.asset)throw new Exception(Ui.T("SourceChecksumFailed"));
+      src=OpenFile(original,out owned);if(!owned)throw new Exception(Ui.T("CloseTheCatalogSourceBeforeRetrying"));
     }
-    dynamic vol=MakeVolume(src,last,s.Title());
-    doc.Activate();group=p.HybridBodies.Add();group.Name=s.Title();p.InWorkObject=group;
-    dynamic h=p.HybridShapeFactory;
-    for(int i=0;i<count;i++){
-      dynamic v=Paste(src,vol,doc,group);
-      double dx=x+pitch*i,dist=Math.Sqrt(dx*dx+y*y+z*z);
-      string label=s.name+"."+(i+1);
-      if(seat!=null)v=Orient(doc,p,group,v,seat,label);
-      if(dist>0){
-       dynamic tr=h.AddNewTranslate(p.CreateReferenceFromObject(v),h.AddNewDirectionByCoord(dx/dist,y/dist,z/dist),dist);
-       tr.VolumeResult=true;group.AppendHybridShape(tr);p.UpdateObject(tr);
-       dynamic moved=Datum(p,group,tr,label);Remove(doc,tr);Remove(doc,v);v=moved;
-      }
-      v.Name=label;
-    }
-    p.Update();return group.Name;
+    PlaceVolumes(s,count,pitch,new V(x,y,z),seat,batch,src);
+    return s.Title();
    } catch(Exception ex){
      string error=ex.Message;
      try {
-      doc.Activate();
-      if(group!=null)Remove(doc,group);
+      if(!Same(doc,app.ActiveDocument))doc.Activate();
       for(int j=instances.Count-1;j>=0;j--)Remove(doc,instances[j]);
-     }catch(Exception undo){error+="\n清理未完成，请检查新增条目。"+undo.Message;}
+     }catch(Exception undo){error+=Ui.T("CleanupIncompleteCheckNewItems")+undo.Message;}
      throw new Exception(error);
    } finally {
      if(owned&&src!=null)try{src.Close();}catch{}
-     try{doc.Activate();if(old!=null)doc.Part.InWorkObject=old;}catch{}
+     try{if(!Same(doc,app.ActiveDocument))doc.Activate();}catch{}
    }
  }
 }

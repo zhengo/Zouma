@@ -20,8 +20,9 @@ partial class Quick {
    if(sw)Solid.MacroPid=0;
    Reset();ReloadCatalog(true);
    try{File.WriteAllText(Path.Combine(db.Root,"platform.txt"),sw?"SW":"V5");}
-   catch(Exception e){Hint("无法记住平台选择。"+e.Message,true);}
+   catch(Exception e){Hint(Ui.T("PlatformPreferenceCouldNotBeSaved")+e.Message,true);}
   };
+  Ui.DisplayLabels(Box("Group"));Ui.DisplayLabels(Box("Material"));
   Box("Group").ItemsSource=new[]{"全部","紧固件","传动与定位","铝型材","我的库"};Box("Group").SelectedIndex=0;
   Box("Group").SelectionChanged+=(a,b)=>Filter(false);
   Input("Search").TextChanged+=(a,b)=>Filter(false);
@@ -43,7 +44,7 @@ partial class Quick {
   Input("FixedMass").TextChanged+=(a,b)=>Refresh();
   On("Settings",()=>Desk.Settings(window,db,s=>Hint(s)));
   On("Library",OpenLibrary);On("Generate",Generate);
-  On("Copy",()=>{Clipboard.SetText(FileName);Hint("已复制 "+FileName);});
+  On("Copy",()=>{Clipboard.SetText(FileName);Hint(Ui.T("Copied")+FileName);});
   On("Folder",()=>{Directory.CreateDirectory(db.Parts);Process.Start("explorer.exe","\""+db.Parts+"\"");});
   On("Connect",()=>{ForgetTarget();Refresh();ConnectHost();Refresh();});
   ReloadCatalog(false);
@@ -58,10 +59,10 @@ partial class Quick {
   string query=Normalize(Input("Search").Text);
   Show("Prompt",Input("Search").Text.Length==0);Show("ClearSearch",Input("Search").Text.Length>0);
   visible=catalog.Where(f=>(group=="全部"||f.group==group)&&
-    (Normalize(f.label+"|"+f.gb+"|"+f.Identity+"|"+string.Join("|",f.sizes)).Contains(query)||MatchSize(f,query,out _)>=0)).ToList();
+    (Normalize(Ui.PartInfo(f,f.label)+"|"+Ui.PartInfo(f,f.gb)+"|"+f.label+"|"+f.gb+"|"+f.Identity+"|"+string.Join("|",f.sizes)).Contains(query)||MatchSize(f,query,out _)>=0)).ToList();
   int index=family==null?-1:visible.FindIndex(f=>f.Identity==family.Identity);
   changing=true;
-  Box("PartType").ItemsSource=visible.Select(f=>f.label+"   ·   "+(f.own==null?f.gb:f.Identity)).ToList();
+  Box("PartType").ItemsSource=visible.Select(f=>Ui.PartInfo(f,f.label)+"   ·   "+(f.own==null?Ui.Label(f.gb):f.Identity)).ToList();
   Box("PartType").SelectedIndex=index>=0||returning||visible.Count==0?index:0;
   Box("PartType").IsEnabled=visible.Count>0;
   changing=false;
@@ -98,13 +99,13 @@ partial class Quick {
   int i=Box("PartType").SelectedIndex;
   family=i<0?null:visible[i];
   Show("PartDetails",family!=null);Show("Empty",family==null);
-  Say("Empty",visible.Count==0?"没有匹配的零件":"请展开列表选择零件");
+  Say("Empty",visible.Count==0?Ui.T("NoMatchingParts"):Ui.T("ChooseAPartFromTheList"));
   Box("PartType").ToolTip=Box("PartType").SelectedItem;
   if(family==null){Refresh();return;}
   changing=true;
   var f=family;
   Box("Option").ItemsSource=f.sizes;Box("Option").SelectedIndex=Math.Min(3,f.sizes.Length-1);
-  Show("LenRow",f.length>0);Say("LenLabel",f.id=="CSK"||f.id=="TX"?"总长":f.id=="AL"?"下料长":"长度");
+  Show("LenRow",f.length>0);Say("LenLabel",f.id=="CSK"||f.id=="TX"?Ui.T("Overall"):f.id=="AL"?Ui.T("Cut"):Ui.T("Length"));
   Input("Len").Text=F(f.length);ApplySize();
   baseline=f.own?.Clone()??f.Make(3,f.length);baseline.Defaults();
   Box("Material").ItemsSource=Spec.Choices.Keys.Concat(new[]{"自定义"}).ToList();
@@ -121,23 +122,23 @@ partial class Quick {
  void ReadPart(){
   spec=null;Show("Tiny",false);
   foreach(string id in new[]{"Mass","FileName","PartInfo","Anchor"})Say(id,"");
-  if(family==null)throw new Exception(visible.Count>0?"请选择零件款型。":(string)Box("Group").SelectedItem=="我的库"&&db.Items.Count==0?"我的库为空，可在库管理中新增零件或导入库包。":"请更换分类或搜索词。仅显示当前平台可用的零件。");
+  if(family==null)throw new Exception(visible.Count>0?Ui.T("SelectAPartType"):(string)Box("Group").SelectedItem=="我的库"&&db.Items.Count==0?Ui.T("MyLibraryIsEmptyAddOr"):Ui.T("TryAnotherCategoryOrQueryOnly"));
   var s=family.Make(Box("Option").SelectedIndex,family.length>0?Num(Input("Len").Text):0);
   s.material=Input("Custom").Text.Trim();s.density=Desk.Number(Input("Rho").Text);
   s.grams=string.IsNullOrWhiteSpace(Input("FixedMass").Text)?0:Desk.Number(Input("FixedMass").Text);
   s.Validate();s.VerifyMaterial();
-  if(s.asset==null&&!(s.Volume()>0))throw new Exception("模型体积异常，请核对截面。");
-  if(s.asset!=null&&s.sw!=sw)throw new Exception("请切换到附件所属平台。");
+  if(s.asset==null&&!(s.Volume()>0))throw new Exception(Ui.T("InvalidModelVolumeCheckTheSection"));
+  if(s.asset!=null&&s.sw!=sw)throw new Exception(Ui.T("SwitchToTheCADPlatformFor"));
   string key=s.Key();
   if(key!=drawn){preview.Render(s,true);drawn=key;}
   spec=s;Show("Tiny",true);
   Say("Anchor",family.Anchor);
-  Say("PartInfo",s.name+"  ·  "+s.source);
+  Say("PartInfo",Ui.PartName(family,s.name)+"  ·  "+Ui.PartInfo(family,s.source));
   Say("FileName",FileName);B("Generate").IsEnabled=B("Copy").IsEnabled=true;
   Weight(1);
  }
  string drawn;
- void Weight(int count)=>Say("Mass",spec.density+" g/cm³   ·   "+spec.WeightText(count)+(spec.asset==null?"":"   ·   附件示意"));
+ void Weight(int count)=>Say("Mass",spec.density+" g/cm³   ·   "+spec.WeightText(count)+(spec.asset==null?"":Ui.T("AttachmentPreview")));
  void OpenLibrary(){
   var manager=new Desk(db,sw);
   window.Hide();
@@ -145,15 +146,15 @@ partial class Quick {
   finally{
    window.Show();window.Activate();
    ReloadCatalog(true);
-   if(host!=null)try{host.Verify();}catch{ForgetTarget();Refresh();Hint("文档已切换或无法核对，请重新读取定位。",true);}
+   if(host!=null)try{host.Verify();}catch{ForgetTarget();Refresh();Hint(Ui.T("DocumentChangedOrUnavailableReadReferences"),true);}
   }
  }
  void Generate(){
   string path=db.CatalogPath(spec,sw);
-  if(MessageBox.Show(window,"在分类目录生成或复用零件文件？\n"+path,"走马  ·  单独生成",MessageBoxButton.OKCancel,MessageBoxImage.Question)!=MessageBoxResult.OK)return;
+  if(!Ui.Confirm(window,Ui.T("CreateOrReuseThisCatalogFile")+path,Ui.T("ZOUMACreateFile")))return;
   CheckSession();window.IsEnabled=false;
   string result=CreateHost().Generate(spec);
-  Hint("已生成   "+result+db.RecordResult(spec,sw,result));
+  Hint(Ui.T("Created")+result+db.RecordResult(spec,sw,result));
  }
  void CheckSession(){
   #if CHECKS
@@ -162,7 +163,7 @@ partial class Quick {
   if(!sw&&V5.session!=null)return;
   var sessions=Process.GetProcessesByName(sw?"SLDWORKS":"CNEXT");
   try{
-   if(sessions.Length>1)throw new Exception(sw?"检测到多个 SOLIDWORKS 会话，请仅保留目标会话后重试。":"检测到多个 CATIA 会话，请从目标窗口的 0.10 宏启动。");
+   if(sessions.Length>1)throw new Exception(sw?Ui.T("MultipleSOLIDWORKSSessionsDetectedKeepOnly"):Ui.T("MultipleCATIASessionsDetectedRunThe"));
   }finally{foreach(var p in sessions)p.Dispose();}
  }
 }

@@ -13,13 +13,13 @@ partial class Spec {
  };
  public void Defaults(){
   if(material!=null)return;
-  if(string.IsNullOrEmpty(code))throw new Exception("请填写零件代号。");
+  if(string.IsNullOrEmpty(code))throw new Exception(Ui.T("EnterAPartCode"));
   material=code.StartsWith("AL")?"6063 铝合金":code.StartsWith("SEAL")?"丁腈橡胶":code.StartsWith("GB276B")?"轴承钢":"碳钢";
   density=Choices[material];
  }
  public void VerifyMaterial(){
   Defaults();
-  if(!TextOK(material,32)||!(density>0&&density<=30)||!(grams>=0&&grams<=1e9))throw new Exception("检查材料名称、密度（0–30 g/cm³）与指定单重。");
+  if(!TextOK(material,32)||!(density>0&&density<=30)||!(grams>=0&&grams<=1e9))throw new Exception(Ui.T("CheckMaterialNameDensityOver0"));
  }
  static double Area(string type,double d,double depth=0){
   if(d<=0)return 0;
@@ -36,8 +36,8 @@ partial class Spec {
  }
  public double Weight()=>grams>0?grams:asset!=null?0:Volume()*density/1000;
  public string WeightText(int count){
-  if(Weight()<=0)return "请填写附件单重";
-  return (grams>0?"指定":"估算")+"单重 "+Weight().ToString("0.###")+" g"+(count>1?"   ·   共 "+(Weight()*count).ToString("0.###")+" g":"");
+  if(Weight()<=0)return Ui.T("EnterUnitMassForTheAttachment");
+  return (grams>0?Ui.T("Specified"):Ui.T("Est"))+Ui.T("UnitMass")+Weight().ToString("0.###")+" g"+(count>1?Ui.T("Total")+(Weight()*count).ToString("0.###")+" g":"");
  }
  public IEnumerable<KeyValuePair<string,string>> Props(){
   VerifyMaterial();
@@ -49,7 +49,7 @@ partial class Spec {
 }
 partial class Desk {
  void InitMaterials(){
-   var options=Get<ComboBox>("Alloys");options.ItemsSource=Spec.Choices.Keys.Concat(new[]{"自定义"}).ToList();
+   var options=Get<ComboBox>("Alloys");Ui.DisplayLabels(options);options.ItemsSource=Spec.Choices.Keys.Concat(new[]{"自定义"}).ToList();
    options.SelectionChanged+=(a,b)=>{
     if(changing)return;
     bool preset=Spec.Choices.TryGetValue(options.SelectedItem as string??"",out double rho);
@@ -71,6 +71,7 @@ partial class Desk {
  void FillMaterial(Spec s){
    s.material=Field("Custom").Text.Trim();s.density=Number(Field("Rho").Text);
    string value=Field("FixedMass").Text.Trim();s.grams=value==""?0:Number(value);s.VerifyMaterial();
-   if(s.asset==null&&!(s.Volume()>0))throw new Exception("模型体积异常，请核对孔径、槽深和截面。");
+   if(s.asset==null&&!(s.Volume()>0))throw new Exception(Ui.T("InvalidVolumeCheckBoreRecessDepth"));
  }
 }
+

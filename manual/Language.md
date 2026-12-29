@@ -1,0 +1,37 @@
+# 走马 ZOUMA 0.11 · 双语预览 / Bilingual preview
+
+## 切换界面语言
+
+1. 完整解压预览包。先退出其他 0.11 窗口，再双击本目录中的 Zouma.exe。已有工具栏按钮仍会启动原来的程序。
+2. 在小窗口右上角点「设置」。在顶部找到「语言 / Language」。首次默认为「跟随系统 / System default」。
+3. 选择「简体中文」或「English」。选择后自动保存。完全退出走马并再次打开，无需重启 CAD。
+4. 恢复「跟随系统」时，下次启动会读取 Windows 当前用户的显示语言。中文显示环境使用简体中文，其余环境使用英文。区域、时区和小数格式不参与选择。
+
+![中文设置](../docs/language-zh.png)
+
+## Change the interface language
+
+1. Extract the full ZIP. Close other 0.11 panels and launch Zouma.exe from the extracted folder. Existing toolbar buttons still launch the earlier copy.
+2. Select **设置 / Settings** at the top right, then find **语言 / Language** above the settings pages.
+3. Choose **English**, **简体中文** or **跟随系统 / System default**. The selection is saved immediately. Exit and reopen ZOUMA to apply it. CAD can stay open.
+4. System default reads the Windows display language at startup. All Chinese variants use Simplified Chinese. Other languages use English.
+
+![Settings in English](../docs/language-en.png)
+
+## 试用范围 / Scope
+
+- 界面语言只涉及显示。既有 0.11 个人库与偏好沿用原位置。预览版和原 0.11 共用会话与个人库，避免同时打开。试用时建议先用测试副本。
+- 零件和实例名称、CAD 属性、库数据、材料原值、文件名、路径与 CSV 字段保持原样。英文确认框会同时列出原始零件标题，便于和装配树比对。
+- CAD、宏、Windows 文件对话框和外部程序的原生提示可能保留原语言。原有详细教程仍以中文为主。
+- This preview shares the 0.11 library and preferences. Use one copy at a time. Test with a sample assembly first.
+- CAD and instance names, original properties, library entries, material values, filenames and CSV fields are unchanged. English confirmation shows the original part title for comparison.
+- CAD, macro, Windows and external messages may use their own language. Existing detailed manuals are in Chinese.
+
+![Batch placement](../docs/batch-en.png)
+
+
+## Add the CATIA V5 macro
+
+1. Open one CATIA session. In ZOUMA, go to Settings and click **Add macro** on the CATIA V5 card.
+2. When you see **Library ready**, press Alt+F8 in CATIA and run Zouma011.CATScript. To add a toolbar button, open Tools → Customize → Commands → Macros and drag the script to your toolbar once.
+3. If you see **File ready**, click **Verify and add** with CATIA open. If needed, click **Copy path**. In the target CATIA session, use Alt+F8 → Macro libraries → Directories. If the folder is missing, choose Add existing library and paste the path.

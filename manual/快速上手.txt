@@ -1,26 +1,33 @@
-﻿走马 ZOUMA 0.10    /    CATIA V5 + SOLIDWORKS
+走马 ZOUMA 0.11    /    CATIA V5 + SOLIDWORKS
 若合 RUOHE 出品
+
+切换语言 / Language    设置 → 语言 / Language。选择后完全退出并重开走马。
+Choose Settings → Language. Restart ZOUMA to apply. See manual/Language.html.
 
 完整解压后，双击 Zouma.exe。请把整套文件放在方便长期使用、允许写入的目录。
 无需安装器。只有添加 CAD 工具栏按钮时才需要以下设置。
 
 CATIA V5
-  1. 小窗口 → 设置 → CAD 入口 → 写入目录宏库，选择 CATIA 使用的宏库文件夹。
-  2. 在 CATIA 的「工具 → 自定义 → 命令 → 宏」中将 Zouma010.CATScript 拖上工具栏。
-     按 Alt+F8 也可以直接运行。若列表为空，请先把对应文件夹加为目录宏库。
+  1. 打开一个 CATIA 会话。走马小窗口 → 设置 → CAD 入口 → 一键添加宏。
+  2. 看到「已添加到宏库」后，在 CATIA 按 Alt+F8 即可运行 Zouma011.CATScript。
+  3. 需要按钮时，在「工具 → 自定义 → 命令 → 宏」中将 Zouma011.CATScript 拖上工具栏。
+  若仅提示「文件已就绪」，请点「检查并添加」。若仍未成功，点「复制目录」，
+  在 CATIA 按 Alt+F8 → 宏库 → 目录，若目录不存在，点「添加已有库」并粘贴路径。
 
 SOLIDWORKS
   1. 在走马「设置 → CAD 入口」点「定位宏文件」。随包提供了宏和按钮图标。
   2. 打开一个零件或装配。进入「工具 → 自定义 → 命令 → 宏」。
   3. 将「新建宏按钮」拖上工具栏，选择下面的文件和方法。
-     宏文件    CAD\SOLIDWORKS\Zouma010.swp
+     宏文件    CAD\SOLIDWORKS\Zouma011.swp
      方法      Zouma091.main
-     图标      CAD\SOLIDWORKS\Zouma010.bmp
+     图标      CAD\SOLIDWORKS\Zouma011.bmp
      提示      走马
   4. 也可以通过「工具 → 宏 → 运行」直接选择 SWP。
      请保留 CAD 子目录与 Zouma.exe 的相对位置。
 
 日常使用
+  0.11 公开预览，请在副本上试用。批量识孔可按直径筛选，请排除外圆、凸台。
+  换规格仅处理单个顶层实例，换后请检查配合。BOM 明细可导出 CSV，缺失重量留空。
   选择平台，连接文档，确认标题。小窗口可直接搜索、改参、按孔放置、坐标插入和阵列。
   「库管理」用于维护零件、导入导出和制作 AI 草稿。
   使用已有面板时先关闭设置或库管理，再点 CAD 工具栏按钮。

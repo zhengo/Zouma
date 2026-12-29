@@ -13,7 +13,7 @@ interface IPanelHost {
  string Insert(Spec spec,int count,double pitch,double x,double y,double z,string approved);
  string Generate(Spec spec);
 }
-class Host:IPanelHost {
+partial class Host:IPanelHost {
  readonly Solid solid;
  readonly Catia cat;
  public string title{get;private set;}
@@ -44,7 +44,7 @@ class Host:IPanelHost {
   return solid!=null?solid.Insert(s,1,0,f.p.X,f.p.Y,f.p.Z,f,approved):cat.Insert(s,1,0,f.p.X,f.p.Y,f.p.Z,f,approved);
  }
  void Check(Spec s){
-  if(s.asset!=null&&s.sw!=(solid!=null))throw new System.Exception("原生附件与目标平台不同。请选择同平台附件或参数件。");
+  if(s.asset!=null&&s.sw!=(solid!=null))throw new System.Exception(Ui.T("UseANativeFileForThis"));
  }
  public string Generate(Spec s){Check(s);return solid!=null?solid.Generate(s):cat.Generate(s);}
  public string Insert(Spec s,int n,double pitch,double x,double y,double z,string approved=null){Check(s);Verify();return solid!=null?solid.Insert(s,n,pitch,x,y,z,null,approved):cat.Insert(s,n,pitch,x,y,z,null,approved);}

@@ -19,11 +19,12 @@ sealed class Codex : IDisposable {
    foreach(string d in dirs)try{string exe=Path.Combine(d.Trim('"'),"codex.exe");if(File.Exists(exe))return exe;}catch{}
    return null;
  }
- public static string Rules=@"你是 CATIA V5 与 SOLIDWORKS 机械选型助手。只依据用户提供的尺寸及图片作答，缺少关键尺寸就提问。不要使用工具、执行命令、访问文件或联网。明确区分标准引用、厂家尺寸和假设。中文简短说明。若请求新增或修改模型，在回答末尾给一个 json 代码块，必须为单个对象：
+ public static string Rules=>RulesTemplate.Replace("中文简短说明。",Ui.T("AiEnglish"));
+ const string RulesTemplate=@"你是 CATIA V5 与 SOLIDWORKS 机械选型助手。只依据用户提供的尺寸及图片作答，缺少关键尺寸就提问。不要使用工具、执行命令、访问文件或联网。明确区分标准引用、厂家尺寸和假设。中文简短说明。若请求新增或修改模型，在回答末尾给一个 json 代码块，必须为单个对象：
 {""code"":""RAIL20L300"",""name"":""导轨 20×300"",""standard"":""厂家型号或参考"",""source"":""图号、假设、简化"",""layers"":[{""label"":""轨身"",""shape"":""rect"",""width"":20,""depth"":15,""height"":300,""x"":0,""y"":0,""z"":0,""hole"":0}]}
 code 为 2 至 44 位大写英文字母数字，首位字母。layers 限 1 至 48 个沿 +Z 拉伸的相接截面，单位 mm。xy 是截面中心，z 是独立起始位置，height 是拉伸量。shape 用 round（width 为直径）、rect、hex（对边）或 slot（圆头长条，depth 大于 width）。hole 为中心圆通孔直径，无孔填 0。保持相邻截面接触。仅返回数据，不允许程序、文件路径或附件 ID。";
  public Codex(string exe){
-   if(exe==null||!File.Exists(exe)||!Path.GetFileName(exe).Equals("codex.exe",StringComparison.OrdinalIgnoreCase))throw new Exception("请先选择本机官方 codex.exe。");
+   if(exe==null||!File.Exists(exe)||!Path.GetFileName(exe).Equals("codex.exe",StringComparison.OrdinalIgnoreCase))throw new Exception(Ui.T("SelectTheOfficialLocalCodexExe"));
    work=Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),"Zouma"+Guid.NewGuid().ToString("N"))).FullName;
    var info=new ProcessStartInfo(exe,"app-server --forced-login-method chatgpt --disable apps --disable shell_tool --disable unified_exec --disable multi_agent -c web_search=disabled -c mcp_servers={}"){
     WorkingDirectory=work,UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,
@@ -41,7 +42,7 @@ code 为 2 至 44 位大写英文字母数字，首位字母。layers 限 1 至 
  async Task<Map> Read(){
   while(true){
    string line=await p.StandardOutput.ReadLineAsync().ConfigureAwait(false);
-   if(line==null)throw new Exception("Codex 进程已退出，请检查版本和登录状态。");
+   if(line==null)throw new Exception(Ui.T("CodexExitedCheckItsVersionAnd"));
    if(!line.StartsWith("{"))continue;
    var m=Store.Parse<Map>(line);
    if(m.ContainsKey("method")&&m.ContainsKey("id")){
@@ -59,15 +60,15 @@ code 为 2 至 44 位大写英文字母数字，首位字母。layers 限 1 至 
    }
  }
  public async Task Login(){
-   await Call("initialize",new{clientInfo=new{name="zouma",title="ZOUMA",version="0.10.0"}}).ConfigureAwait(false);
+   await Call("initialize",new{clientInfo=new{name="zouma",title="ZOUMA",version="0.11.0"}}).ConfigureAwait(false);
    Send(new{method="initialized"});
    var account=M(await Call("account/read",new{refreshToken=false}).ConfigureAwait(false),"account");
-   if(!S(account,"type").Equals("chatgpt",StringComparison.OrdinalIgnoreCase))throw new Exception("未检测到 ChatGPT 登录，请在官方 Codex 登录后重试。");
+   if(!S(account,"type").Equals("chatgpt",StringComparison.OrdinalIgnoreCase))throw new Exception(Ui.T("SignInToChatGPTViaCodex"));
  }
  public async Task<string> Ask(string prompt,string picture,Action<string> stream){
   if(thread==null){
    var init=await Call("thread/start",new{cwd=work,approvalPolicy="never",sandbox="read-only",ephemeral=true,developerInstructions=Rules,config=new{web_search="disabled",features=new{apps=false,shell_tool=false,unified_exec=false},mcp_servers=new Map()}}).ConfigureAwait(false);
-   thread=S(M(init,"thread"),"id");if(thread.Length==0)throw new Exception("无法建立对话。");
+   thread=S(M(init,"thread"),"id");if(thread.Length==0)throw new Exception(Ui.T("CannotStartAConversation"));
   }
   var input=new List<object>{new{type="text",text=prompt}};
   if(picture!=null)input.Add(new{type="localImage",path=picture});
@@ -79,17 +80,10 @@ code 为 2 至 44 位大写英文字母数字，首位字母。layers 限 1 至 
    if(method=="item/agentMessage/delta"){answer+=S(data,"delta");stream(answer);}
    if(method=="item/completed"&&S(M(data,"item"),"type")=="agentMessage")final=S(M(data,"item"),"text");
    if(method=="turn/completed"&&S(M(data,"turn"),"id")==id){
-    var t=M(data,"turn");if(S(t,"status")!="completed")throw new Exception("请求未完成。"+S(M(t,"error"),"message"));
+    var t=M(data,"turn");if(S(t,"status")!="completed")throw new Exception(Ui.T("RequestIncomplete")+S(M(t,"error"),"message"));
     return final.Length>0?final:answer;
    }
   }
  }
  public void Dispose(){try{if(!p.HasExited){p.StandardInput.Close();if(!p.WaitForExit(400))p.Kill();}p.Dispose();}catch{}try{Directory.Delete(work,false);}catch{}}
 }
-
-
-
-
-
-
-

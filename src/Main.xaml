@@ -1,31 +1,31 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="走马 ZOUMA 0.10   ·   库管理" Width="1080" Height="706" MinWidth="976" MinHeight="640" WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="12" Background="#F5F7FA" Foreground="#1B3146" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="@@ZOUMA011Library@@" Width="1080" Height="706" MinWidth="976" MinHeight="640" WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="12" Background="#F5F7FA" Foreground="#1B3146" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
  <!--THEME-->
  <Grid Background="#F5F7FA">
   <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition/><RowDefinition Height="35"/></Grid.RowDefinitions>
   <Border Background="#13283C" Padding="13,9">
    <DockPanel>
     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-     <Button Name="Assistant" Margin="0,0,8,0" Background="#31536B" Foreground="White" Padding="10,5" Content="AI 建模" ToolTip="按文字或尺寸图生成库件草稿"/>
-     <Button Name="Return" Background="#31536B" Foreground="White" Padding="10,5" Content="返回装配" ToolTip="关闭库管理，继续原来的装配操作"/>
+     <Button Name="Assistant" Margin="0,0,8,0" Background="#31536B" Foreground="White" Padding="10,5" Content="@@AIModeling@@" ToolTip="@@DraftAPartFromADescription@@"/>
+     <Button Name="Return" Background="#31536B" Foreground="White" Padding="10,5" Content="@@BackToAssembly@@" ToolTip="@@CloseTheLibraryAndContinueAssembly@@"/>
     </StackPanel>
     <Control Width="36" Height="36" Template="{StaticResource Logo}"/>
     <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-     <TextBlock Foreground="#FFBF65" FontWeight="SemiBold" Text="走马 ZOUMA    /    库管理"/>
+     <TextBlock Foreground="#FFBF65" FontWeight="SemiBold" Text="@@ZOUMALibrary@@"/>
      <TextBlock Foreground="White" Name="Account" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
     </StackPanel>
    </DockPanel>
   </Border>
   <Grid Grid.Row="1">
-   <Grid.ColumnDefinitions><ColumnDefinition Width="255"/><ColumnDefinition/><ColumnDefinition Width="298"/></Grid.ColumnDefinitions>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="279"/><ColumnDefinition/><ColumnDefinition Width="298"/></Grid.ColumnDefinitions>
    <DockPanel Margin="14,18,12,14">
     <StackPanel DockPanel.Dock="Top">
-     <DockPanel Margin="5,0,4,12"><TextBlock Style="{StaticResource Head}" VerticalAlignment="Center" Text="零件库"/><Button Name="New" HorizontalAlignment="Right" Padding="9,5" Foreground="#00756B" Content="＋ 新增"/></DockPanel>
-     <Grid><TextBox Name="Search" Background="#F6F8FA"/><TextBlock Name="Placeholder" IsHitTestVisible="False" Margin="10,0" VerticalAlignment="Center" Style="{StaticResource Hint}" Text="搜索名称、代号或国标"/></Grid>
+     <DockPanel Margin="5,0,4,12"><TextBlock Style="{StaticResource Head}" VerticalAlignment="Center" Text="@@PartsLibrary@@"/><Button Name="New" HorizontalAlignment="Right" Padding="9,5" Foreground="#00756B" Content="@@Add@@"/></DockPanel>
+     <Grid><TextBox Name="Search" Background="#F6F8FA"/><TextBlock Name="Placeholder" IsHitTestVisible="False" Margin="10,0" VerticalAlignment="Center" Style="{StaticResource Hint}" Text="@@NameCodeOrStandard@@"/></Grid>
      <WrapPanel Name="Filters" Margin="0,11,0,9"/>
     </StackPanel>
     <StackPanel DockPanel.Dock="Bottom">
      <Separator Margin="0,9"/>
-     <UniformGrid Columns="2"><Button Name="Import" Content="导入库包" Margin="0,0,4,0"/><Button Name="Export" Content="导出我的库" Margin="4,0,0,0"/></UniformGrid>
+     <UniformGrid Columns="2"><Button Name="Import" Content="@@Import@@" Margin="0,0,4,0"/><Button Name="Export" Content="@@ExportLibrary@@" Margin="4,0,0,0"/></UniformGrid>
     </StackPanel>
     <ListBox Name="Catalog" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
    </DockPanel>
@@ -41,18 +41,18 @@
      <Grid Grid.Row="1" Background="Transparent">
       <Viewport3D Name="Model" ClipToBounds="True" Cursor="Hand"/>
       <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center">
-       <Button Name="Iso" Content="轴测" Background="White" Padding="13,6"/>
-       <Button Name="Front" Content="端视" Background="White" Padding="13,6" Margin="5,0"/>
-       <TextBlock Text="拖动旋转 · 滚轮缩放" Margin="9,0" VerticalAlignment="Center" Style="{StaticResource Hint}"/>
+       <Button Name="Iso" Content="@@Isometric@@" Background="White" Padding="13,6"/>
+       <Button Name="Front" Content="@@EndView@@" Background="White" Padding="13,6" Margin="5,0"/>
+       <TextBlock Text="@@DragToRotateScrollToZoom@@" Margin="9,0" VerticalAlignment="Center" Style="{StaticResource Hint}"/>
       </StackPanel>
      </Grid>
      <Border Grid.Row="2" Margin="18" Background="#F9FFFFFF" BorderThickness="1" BorderBrush="#DBE5EC" CornerRadius="5" Padding="15,12">
       <StackPanel>
-       <DockPanel Margin="0,0,0,7"><TextBlock Name="Weight" FontSize="15" FontWeight="SemiBold" Foreground="#00766B"/><TextBlock Name="AlloyHint" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/></DockPanel>
+       <WrapPanel Margin="0,0,0,7"><TextBlock Margin="0,0,12,0" Name="Weight" FontSize="15" FontWeight="SemiBold" Foreground="#00766B"/><TextBlock Name="AlloyHint" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/></WrapPanel>
        <TextBlock Name="Summary" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,4"/>
-       <TextBlock Name="Note" Style="{StaticResource Hint}" MaxHeight="60"/>
+       <TextBlock Name="Note" Style="{StaticResource Hint}" MaxHeight="90"/>
        <Separator Margin="0,9"/>
-       <DockPanel><Button DockPanel.Dock="Right" Name="Copy" Padding="8,4" Content="复制"/><TextBlock Name="Filename" VerticalAlignment="Center" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12" Foreground="#416078"/></DockPanel>
+       <DockPanel><Button DockPanel.Dock="Right" Name="Copy" Padding="8,4" Content="@@Copy@@"/><TextBlock Name="Filename" VerticalAlignment="Center" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12" Foreground="#416078"/></DockPanel>
       </StackPanel>
      </Border>
     </Grid>
@@ -60,26 +60,26 @@
    <DockPanel Grid.Column="2" Margin="19,20,17,15">
     <StackPanel DockPanel.Dock="Bottom">
      <TextBlock Name="Problem" TextWrapping="Wrap" Foreground="#AB5426" Margin="0,4" FontSize="12"/>
-     <Button Name="Save" Content="存入我的库" Margin="0,6,0,0" Height="34" Style="{StaticResource Primary}"/>
+     <Button Name="Save" Content="@@SaveToLibrary@@" Margin="0,6,0,0" Height="34" Style="{StaticResource Primary}"/>
     </StackPanel>
     <ScrollViewer Name="Properties" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
      <StackPanel Margin="0,0,4,0">
-      <DockPanel><TextBlock Style="{StaticResource Head}" Text="库件参数"/><TextBlock HorizontalAlignment="Right" Style="{StaticResource Hint}" Text="单位  mm"/></DockPanel>
-      <TextBlock Name="SizeLabel" Style="{StaticResource Lab}" Text="公称直径"/>
+      <DockPanel><TextBlock Style="{StaticResource Head}" Text="@@PartParameters@@"/><TextBlock HorizontalAlignment="Right" Style="{StaticResource Hint}" Text="@@UnitsMm@@"/></DockPanel>
+      <TextBlock Name="SizeLabel" Style="{StaticResource Lab}" Text="@@NominalDiameter@@"/>
       <ComboBox Name="Size"/>
       <StackPanel Name="LengthGroup">
-       <TextBlock Name="LengthLabel" Style="{StaticResource Lab}" Text="公称长度"/>
+       <TextBlock Name="LengthLabel" Style="{StaticResource Lab}" Text="@@NominalLength@@"/>
        <TextBox Name="Length"/>
        <UniformGrid Name="Shortcuts" Rows="1" Margin="0,7,0,0"/>
       </StackPanel>
-      <TextBlock Style="{StaticResource Lab}" Text="材料"/>
+      <TextBlock Style="{StaticResource Lab}" Text="@@Material@@"/>
       <ComboBox Name="Alloys"/><TextBox Name="Custom" Visibility="Collapsed" Margin="0,4,0,0"/>
-      <UniformGrid Columns="2"><StackPanel Margin="0,0,5,0"><TextBlock Style="{StaticResource Lab}" Text="密度  g/cm³"/><TextBox Name="Rho"/></StackPanel><StackPanel Margin="5,0,0,0"><TextBlock Style="{StaticResource Lab}" Text="指定单重  g"/><TextBox Name="FixedMass" ToolTip="留空按简化体积估算。轴承、轴封及外采件建议填厂家单重。"/></StackPanel></UniformGrid>
-      <Button Name="Edit" Content="查看条目 / 派生新版本" Margin="0,9,0,0" Visibility="Collapsed"/>
+      <UniformGrid Columns="2"><StackPanel Margin="0,0,5,0"><TextBlock Style="{StaticResource Lab}" Text="@@DensityGCm@@"/><TextBox Name="Rho"/></StackPanel><StackPanel Margin="5,0,0,0"><TextBlock Style="{StaticResource Lab}" Text="@@UnitMassG@@"/><TextBox Name="FixedMass" ToolTip="@@LeaveBlankForAnEstimateUse@@"/></StackPanel></UniformGrid>
+      <Button Name="Edit" Content="@@ViewCreateRevision@@" Margin="0,9,0,0" Visibility="Collapsed"/>
       <Separator Margin="0,11"/>
-      <TextBlock Text="库件说明" Style="{StaticResource Head}"/>
+      <TextBlock Text="@@PartNotes@@" Style="{StaticResource Head}"/>
       <TextBlock Name="Anchor" Style="{StaticResource Hint}" Margin="0,8,0,6"/>
-      <TextBlock Style="{StaticResource Hint}" Text="修改后可另存为新规格，原库件保留。返回装配后，在「我的库」中查找新规格。"/>
+      <TextBlock Style="{StaticResource Hint}" Text="@@SaveChangesAsANewSize@@"/>
      </StackPanel>
     </ScrollViewer>
    </DockPanel>
@@ -87,10 +87,8 @@
   <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#DFE5EB" Background="#F8FAFB" Padding="18,0">
    <DockPanel VerticalAlignment="Center">
     <TextBlock DockPanel.Dock="Right" Name="Count" Style="{StaticResource Hint}" Margin="10,0,0,0"/>
-    <TextBlock Name="Status" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="#425D73" VerticalAlignment="Center" Text="本地库就绪"/>
+    <TextBlock Name="Status" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="#425D73" VerticalAlignment="Center" Text="@@LocalLibraryReady@@"/>
    </DockPanel>
   </Border>
  </Grid>
 </Window>
-
-

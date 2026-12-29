@@ -9,10 +9,10 @@ class Datum3 {
  public double dia;
  public string label;
  public Datum3(V p,V normal,string l,double diameter=0){
-  if(!(normal.Length>1e-9)||!(p.Length<=2e6))throw new Exception("基准方向或原点无效。");
+  if(!(normal.Length>1e-9)||!(p.Length<=2e6))throw new Exception(Ui.T("InvalidOriginOrDirection"));
   point=p;normal.Normalize();axis=normal;label=l;dia=diameter;
  }
- public string Text=>label+(dia>0?" Ø"+dia.ToString("0.###"):"")+"   "+Frame.Fmt(point);
+ public string Text=>Ui.Label(label)+(dia>0?" Ø"+dia.ToString("0.###"):"")+"   "+Frame.Fmt(point);
 }
 class Frame {
  public V x,y,z,p;
@@ -22,7 +22,7 @@ class Frame {
  public static string Fmt(V q)=>$"({q.X:0.###}, {q.Y:0.###}, {q.Z:0.###})";
  public static Frame From(double[] a,bool sw){
   var b=new Frame(Read(a,9,sw?1000:1)){x=Read(a,0),y=Read(a,3),z=Read(a,6)};
-  if(!(Abs(V.DotProduct(V.CrossProduct(b.x,b.y),b.z)-1)<1e-5)||sw&&Abs(a[12]-1)>1e-6)throw new Exception("不支持镜像或缩放的零件。");
+  if(!(Abs(V.DotProduct(V.CrossProduct(b.x,b.y),b.z)-1)<1e-5)||sw&&Abs(a[12]-1)>1e-6)throw new Exception(Ui.T("MirroredOrScaledPartsAreUnsupported"));
   return b;
  }
  public V Rotate(V v)=>v.X*x+v.Y*y+v.Z*z;
@@ -37,12 +37,12 @@ class Frame {
   x=Turn(x,l.axis,rad),y=Turn(y,l.axis,rad),z=Turn(z,l.axis,rad)
  };
  public static Frame Seat(Datum3 line,Datum3 face,bool flip,double offset){
-  if(line==null||face==null)throw new Exception("请先读取孔和安装面。");
+  if(line==null||face==null)throw new Exception(Ui.T("ReadTheHoleAndMountingFace"));
   V n=flip?-face.axis:face.axis;
   double dot=V.DotProduct(line.axis,n);
-  if(Abs(dot)<.99999)throw new Exception("孔轴与安装面不垂直，请重新选取。");
+  if(Abs(dot)<.99999)throw new Exception(Ui.T("TheHoleAxisMustBeNormal"));
   V origin=line.point+line.axis*(V.DotProduct(face.point-line.point,n)/dot)+n*offset;
-  if(!(origin.Length<2e6))throw new Exception("定位超出范围。");
+  if(!(origin.Length<2e6))throw new Exception(Ui.T("PositionOutOfRange"));
   var f=new Frame(origin);
   var r=V.CrossProduct(Z,n);double ang=Atan2(r.Length,n.Z);
   if(r.Length<1e-10)r=X;else r.Normalize();
@@ -52,8 +52,8 @@ class Frame {
  public bool Same(Frame f)=>(p-f.p).Length<.001&&(x-f.x).Length<1e-5&&(y-f.y).Length<1e-5&&(z-f.z).Length<1e-5;
  public double Radius(Datum3 l)=>V.CrossProduct(p-l.point,l.axis).Length;
  public List<Frame> Pattern(Datum3 l,int count,bool flip,IEnumerable<Frame> existing){
-  if(count<2||count>100)throw new Exception("整圈总数范围 2–100，包含原件。");
-  if(Radius(l)*Sin(PI/count)<.001)throw new Exception("原件在轴线上或半径过小，不能阵列。");
+  if(count<2||count>100)throw new Exception(Ui.T("Use2100InstancesIncludingThe"));
+  if(Radius(l)*Sin(PI/count)<.001)throw new Exception(Ui.T("TheSeedLiesOnTheAxis"));
   var rows=new List<Frame>();
   for(int i=1;i<count;i++){
     var f=Spin(l,(flip?-1:1)*2*PI*i/count);

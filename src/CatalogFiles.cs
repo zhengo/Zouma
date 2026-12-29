@@ -31,9 +31,9 @@ partial class Store {
   return "\""+s.Replace("\"","\"\"")+"\"";
  }
  static string Verified(string path){
-  if(!File.Exists(path+".sha256"))throw new IOException("缺少文件校验记录");
+  if(!File.Exists(path+".sha256"))throw new IOException(Ui.T("MissingFileChecksum"));
   string hash=Hash(File.ReadAllBytes(path));
-  if(File.ReadAllText(path+".sha256")!=hash)throw new IOException("已有文件被改动，保留原件");
+  if(File.ReadAllText(path+".sha256")!=hash)throw new IOException(Ui.T("FileChangedOriginalPreserved"));
   return hash;
  }
  public string RecordResult(Spec spec,bool sw,string source){
@@ -41,7 +41,7 @@ partial class Store {
   try{
    string relative=Relative(spec,sw),dest=Path.Combine(Parts,relative);
    if(!string.Equals(Path.GetFileName(source),Path.GetFileName(dest),StringComparison.OrdinalIgnoreCase))
-    throw new IOException("零件命名与规格不符");
+    throw new IOException(Ui.T("FilenameAndSpecificationDoNotMatch"));
    string hash=Verified(source);
    if(!string.Equals(Path.GetFullPath(source),Path.GetFullPath(dest),StringComparison.OrdinalIgnoreCase)){
     if(!File.Exists(dest)){
@@ -49,12 +49,12 @@ partial class Store {
      string tmp=dest+"."+Guid.NewGuid().ToString("N")+".tmp";
      try{
       File.Copy(source,tmp,false);
-      if(Hash(File.ReadAllBytes(tmp))!=hash)throw new IOException("复制期间源文件已变化");
+      if(Hash(File.ReadAllBytes(tmp))!=hash)throw new IOException(Ui.T("SourceChangedDuringCopy"));
       File.Move(tmp,dest);
       Stamp(dest);
      }finally{if(File.Exists(tmp))File.Delete(tmp);}
     }
-    if(Verified(dest)!=hash)throw new IOException("库中已有同规格的另一份文件，已保留两处原件");
+    if(Verified(dest)!=hash)throw new IOException(Ui.T("AnotherFileHasThisSpecificationBoth"));
    }
    string index=Path.Combine(Parts,"零件索引.csv");
    string id=Csv(relative)+",";
@@ -71,7 +71,7 @@ partial class Store {
     }
    }
    return "";
-  }catch(Exception ex){return "\n分类库登记未完成，请勿重复插入。"+ex.Message;}
+  }catch(Exception ex){return Ui.T("CatalogEntryIncompleteDoNotInsert")+ex.Message;}
  }
 }
 #if CHECKS

@@ -5,16 +5,11 @@ using V=System.Windows.Media.Media3D.Vector3D;
 
 partial class Catia {
  Seed Describe(dynamic item){
-  dynamic p=doc.Part,spa=doc.GetWorkbench("SPAWorkbench");
-  dynamic m=spa.GetMeasurable(p.CreateReferenceFromObject(item));
-  var center=Frame.Read(((V5)m).Values("GetCOG",3),0);
-  double volume=m.Volume*1e9,area=m.Area*1e6;
-  if(!(volume>0&&area>0))throw new Exception("请选择已更新的显式体积。");
-  return new Seed(item,new Frame(center),item.Name){volume=volume,area=area};
+  return MeasureSolid(doc,item);
  }
  Seed PickBody(){
   dynamic v=SelectionItem().Value;
-  if(TypeOf(v)!="HybridShapeVolumeExplicit")throw new Exception("请在 CATPart 树的几何集中单选一个显式体积，展开组后选具体体积。");
+  if(TypeOf(v)!="HybridShapeVolumeExplicit")throw new Exception(Ui.T("ExpandTheGeometricalSetInThe"));
   return Describe(v);
  }
  void Collect(object groups,List<Seed> list){
@@ -61,19 +56,19 @@ partial class Catia {
    }
    if(line!=null){Remove(doc,line);Remove(doc,origin);}
    p.Update();
-   if(group.HybridShapes.Count!=plan.Count)throw new Exception("显式体积数量不符。");
+   if(group.HybridShapes.Count!=plan.Count)throw new Exception(Ui.T("UnexpectedNumberOfExplicitVolumes"));
    return plan.Count;
   }catch(Exception e){
-   try{CheckDoc();if(group!=null)Remove(doc,group);}catch{throw new Exception(e.Message+" 请核对新建的阵列几何集。");}
+   try{CheckDoc();if(group!=null)Remove(doc,group);}catch{throw new Exception(e.Message+Ui.T("CheckTheNewPatternSet"));}
    throw;
   }finally{try{p.InWorkObject=old;}catch{}}
  }
 }
 partial class Solid {
  static Seed Describe(dynamic body){
-  if(body==null||body.Kind()!=0)throw Fail("只支持实体，不能选曲面或草图。");
+  if(body==null||body.Kind()!=0)throw Fail(Ui.T("SelectASolidBodyNotA"));
   double[] p=body.GetMassProperties(1d);
-  if(p==null||p.Length<5||!(p[3]>0&&p[4]>0))throw Fail("无法读取实体体积。");
+  if(p==null||p.Length<5||!(p[3]>0&&p[4]>0))throw Fail(Ui.T("CannotReadBodyVolume"));
   return new Seed(body,new Frame(Frame.Read(p,0,1000)),body.Name){volume=p[3]*1e9,area=p[4]*1e6};
  }
  Seed PickBody(){
@@ -85,11 +80,11 @@ partial class Solid {
    object[] faces=x.GetFaces();
    if(faces!=null&&faces.Length>0){
     var b=((dynamic)faces[0]).GetBody();
-    foreach(dynamic f in faces)if(!SwObject.Same(f.GetBody(),b))throw Fail("请选择单个实体。");
+    foreach(dynamic f in faces)if(!SwObject.Same(f.GetBody(),b))throw Fail(Ui.T("SelectOnlyOneSolidBody"));
     return Describe(b);
    }
   }catch{}
-  throw Fail("请单选实体文件夹内的一个实体，或点选该实体上的面。");
+  throw Fail(Ui.T("SelectABodyInTheSolid"));
  }
  List<Frame> BodyPlan(Seed seed,Layout layout){
   CheckDoc();
@@ -105,11 +100,11 @@ partial class Solid {
     foreach(var dest in plan){
      CheckDoc();
      var move=new Frame(dest.p-dest.Rotate(seed.frame.p)){x=dest.x,y=dest.y,z=dest.z};
-     var copy=One(original.Copy(),"阵列副本");
-     if(!copy.ApplyTransform(math.CreateTransform(move.Matrix(true))))throw Fail("阵列变换失败。");
+     var copy=One(original.Copy(),Ui.T("PatternCopy"));
+     if(!copy.ApplyTransform(math.CreateTransform(move.Matrix(true))))throw Fail(Ui.T("PatternTransformFailed"));
      var feat=AddBody(target,copy,layout.Label+" "+seed.name+" "+(made.Count+1));made.Add(feat);
      var faces=(object[])feat.GetFaces();
-     if(faces==null||faces.Length==0)throw Fail("未找到新建实体。");
+     if(faces==null||faces.Length==0)throw Fail(Ui.T("NewBodyNotFound"));
      seed.CheckCopy(Describe(((dynamic)faces[0]).GetBody()),dest);
     }
     target.GraphicsRedraw2();return made.Count;
@@ -118,7 +113,7 @@ partial class Solid {
     try{CheckDoc();foreach(dynamic feat in made.AsEnumerable().Reverse()){
       target.ClearSelection2(true);if(!feat.Select2(false,0)||!target.Extension.DeleteSelection2(0))clean=false;
     }}catch{clean=false;}
-    throw Fail(ex.Message+(clean?"":" 请检查本次新增的实体。"));
+    throw Fail(ex.Message+(clean?"":Ui.T("CheckTheNewlyAddedBodies")));
    }
  }
 }

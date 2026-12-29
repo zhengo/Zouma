@@ -30,7 +30,7 @@ raster(256).save('src/Zouma.ico',sizes=[(s,s) for s in sizes],append_images=[ras
 im=Image.new('RGB',(16,16),'white')
 i=raster(16)
 im.paste(i,mask=i.getchannel('A'))
-im.quantize(colors=256).save('src/Zouma010.bmp')
+im.quantize(colors=256).save('src/Zouma011.bmp')
 f=Path('src/Theme.xaml')
 t=f.read_text(encoding='utf8')
 logo='<ControlTemplate x:Key="Logo" TargetType="Control"><Viewbox><Canvas Width="64" Height="64">'+''.join(f'<Polygon Fill="{c}" Points="{p}"/>' for c,p in parts)+'</Canvas></Viewbox></ControlTemplate>'

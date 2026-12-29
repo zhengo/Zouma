@@ -3,8 +3,8 @@ using System.IO;
 using System.Reflection;
 using System.Linq;
 static class SwFiles {
- public const string Name="Zouma010.swp";
- static readonly string[] Files={Name,"Zouma010.bmp"};
+ public const string Name="Zouma011.swp";
+ static readonly string[] Files={Name,"Zouma011.bmp"};
  public static string Folder(string exe)=>Path.Combine(Path.GetDirectoryName(exe),"CAD","SOLIDWORKS");
  public static string Macro(string exe)=>Path.Combine(Folder(exe),Name);
  static byte[] Content(string name){
@@ -17,7 +17,7 @@ static class SwFiles {
   var dir=Folder(exe);
   foreach(var f in Files){
    string path=Path.Combine(dir,f);
-   if(Directory.Exists(path)||File.Exists(path)&&!Matches(path,f))throw new IOException("同名文件与发行版不同，已保留。请检查 "+path);
+   if(Directory.Exists(path)||File.Exists(path)&&!Matches(path,f))throw new IOException(Ui.T("ExistingFileDiffersFromTheBundled")+path);
   }
   if(!remove)Directory.CreateDirectory(dir);
   foreach(var f in Files){
@@ -28,7 +28,7 @@ static class SwFiles {
     using(var file=new FileStream(path,FileMode.CreateNew,FileAccess.Write))file.Write(data,0,data.Length);
    }
   }
-  if(!remove&&!Ready(exe))throw new IOException("宏文件校验未通过。");
+  if(!remove&&!Ready(exe))throw new IOException(Ui.T("MacroVerificationFailed"));
  }
 #if CHECKS
  public static void Check(string dir){

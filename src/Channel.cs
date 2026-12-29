@@ -8,22 +8,22 @@ using System.Linq;
 using System.Security.Principal;
 
 static class PanelChannel {
- public static string Name=>"Zouma010-"+System.Diagnostics.Process.GetCurrentProcess().SessionId+"-"+WindowsIdentity.GetCurrent().User.Value;
+ public static string Name=>"Zouma011-"+System.Diagnostics.Process.GetCurrentProcess().SessionId+"-"+WindowsIdentity.GetCurrent().User.Value;
  public static int ProcessId(string[] a){
   if(a.Length!=2||a[0]!="/swpanel")return 0;
-  if(!int.TryParse(a[1],out int pid)||pid<=0)throw new ArgumentException("SOLIDWORKS 进程编号无效。");
+  if(!int.TryParse(a[1],out int pid)||pid<=0)throw new ArgumentException(Ui.T("InvalidSOLIDWORKSProcessID"));
   return pid;
  }
  public static void Send(string name,string[] args){
   if(args.Length==0)args=new[]{"show"};
   byte[] data=Encoding.Unicode.GetBytes(string.Join("\0",args));
-  if(data.Length>4096)throw new ArgumentException("启动参数过长。");
+  if(data.Length>4096)throw new ArgumentException(Ui.T("LaunchArgumentsTooLong"));
   using(var c=new NamedPipeClientStream(".",name,PipeDirection.InOut,PipeOptions.Asynchronous,TokenImpersonationLevel.Identification)){
    c.Connect(2500);
    c.Write(data,0,data.Length);
    var ack=new byte[1];
    var read=c.ReadAsync(ack,0,1);
-   if(!read.Wait(11000)||read.Result!=1||ack[0]!=1)throw new Exception("请先完成走马当前对话框的操作，再点击工具栏。");
+   if(!read.Wait(11000)||read.Result!=1||ack[0]!=1)throw new Exception(Ui.T("FinishTheOpenZOUMADialogBefore"));
   }
  }
  public static NamedPipeServerStream Server(string name){

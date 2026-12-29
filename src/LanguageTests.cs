@@ -1,0 +1,149 @@
+#if CHECKS
+using System;
+using System.IO;
+using System.Linq;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Controls;
+using System.Windows.Threading;
+using System.Globalization;
+using System.Text;
+using System.Collections.Generic;
+
+static class LanguageTests {
+ static string Var(string key)=>Environment.GetEnvironmentVariable("ZTEST_"+key);
+ public static string Root=>Var("ROOT");
+ public static string Display=>Var("UI");
+ public static void Attach(Quick q){
+  if(Root==null)return;
+  var w=q.window;
+  w.ShowActivated=false;w.ShowInTaskbar=false;w.Opacity=0;
+  EventManager.RegisterClassHandler(typeof(Window),FrameworkElement.LoadedEvent,new RoutedEventHandler((o,e)=>{
+   if(o is Window win&&o==e.OriginalSource){win.Opacity=0;win.ShowInTaskbar=false;}
+  }));
+  w.ContentRendered+=(s,e)=>w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>{
+    try{Desk.CheckLanguage(q,Root,Var("CASE"),Var("EXPECT"),int.Parse(Var("PICK")));}
+    catch(Exception ex){File.AppendAllText(Path.Combine(Root,"run.log"),ex+"\n");}
+    finally{w.Close();}
+  }));
+ }
+}
+partial class Desk {
+ internal static void CheckLanguage(Quick q,string root,string test,string desired,int set){
+  var w=q.window;
+  bool en=desired=="en",capture=test=="English"||test=="Chinese";
+  void Log(string msg)=>File.AppendAllText(Path.Combine(root,"run.log"),test+" "+msg+"\n");
+  void Need(bool ok,string msg){if(!ok)throw new Exception(test+" "+msg);}
+  void Click(Window win,string name)=>((Button)win.FindName(name)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  string TextAt(string name)=>((TextBlock)w.FindName(name)).Text;
+  string ButtonAt(string name)=>((Button)w.FindName(name)).Content.ToString();
+  void CheckSize(DependencyObject p){
+   if(p is FrameworkElement el&&!el.IsVisible)return;
+   if(p is TextBlock b&&b.ActualWidth>1&&b.TextWrapping==TextWrapping.NoWrap&&b.TextTrimming==TextTrimming.None){
+    var fmt=new FormattedText(b.Text,CultureInfo.CurrentCulture,FlowDirection.LeftToRight,new Typeface(b.FontFamily,b.FontStyle,b.FontWeight,b.FontStretch),b.FontSize,Brushes.Black,VisualTreeHelper.GetDpi(b).PixelsPerDip);
+    if(fmt.Width>b.ActualWidth+3)Log("width review "+b.Name+" "+b.Text+" "+fmt.Width+" / "+b.ActualWidth);
+   }
+   for(int i=0;i<VisualTreeHelper.GetChildrenCount(p);i++)CheckSize(VisualTreeHelper.GetChild(p,i));
+  }
+  void Shot(Window win,string name){
+   if(!capture)return;
+   win.UpdateLayout();CheckSize(win);if(Environment.GetEnvironmentVariable("ZTEST_LAYOUT_ONLY")=="1")return;
+   var view=(FrameworkElement)win.Content;
+   var bitmap=new System.Windows.Media.Imaging.RenderTargetBitmap((int)Math.Ceiling(view.ActualWidth),(int)Math.Ceiling(view.ActualHeight),96,96,PixelFormats.Pbgra32);
+   bitmap.Render(view);
+   var encoder=new System.Windows.Media.Imaging.PngBitmapEncoder();
+   encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bitmap));
+   using(var stream=File.Create(Path.Combine(root,test+"-"+name+".png")))encoder.Save(stream);
+  }
+  Log("Windows "+Ui.WindowsLanguage()+" display "+(LanguageTests.Display??"native")+" pref "+Ui.Preference(root)+" result "+Ui.Language+" format "+CultureInfo.CurrentCulture.Name);
+  Need(Ui.Language==desired&&ButtonAt("Settings")==(en?"Settings":"设置"),"startup "+w.Title);
+  Need(TextAt("Hint").Contains(en?"Read axis":"读取孔轴"),TextAt("Hint"));
+  var cat=Family.All();
+  Need(new Store(root).Items.Single().name=="旧库测试 20" && !new Store(root).Beside,"old library");
+  foreach(var family in cat){
+   Need(!en || !Ui.Label(family.label).Any(ch=>ch>=0x4e00 && ch<=0x9fff),"translation missing "+family.id);
+  }var values=new StringBuilder();
+  foreach(var family in cat){
+   for(int i=0;i<family.sizes.Length;i++){
+    var spec=family.Make(i,family.length);
+    values.AppendLine(Store.Json(NormalizeJson(Store.Parse<object>(Store.Json(spec))))+"|"+spec.Title()+"|"+spec.Key()+"|"+string.Join(",",spec.Props()));
+   }
+  }
+  object NormalizeJson(object node){
+   if(node is IDictionary<string,object> dict){
+    var sorted=new SortedDictionary<string,object>(StringComparer.Ordinal);
+    foreach(var field in dict)sorted.Add(field.Key,NormalizeJson(field.Value));
+    return sorted;
+   }
+   if(node is System.Collections.IEnumerable seq&&!(node is string))return seq.Cast<object>().Select(NormalizeJson).ToArray();
+   return node;
+  }
+  var data=Path.Combine(root,"values.txt");
+  File.WriteAllText(Path.Combine(root,test+"-values.txt"),values.ToString());
+  if(File.Exists(data))Need(values.ToString()==File.ReadAllText(data),"catalog or CAD property changes");
+  else File.WriteAllText(data,values.ToString());
+  Need(((ComboBox)w.FindName("Platform")).SelectedIndex==(test=="Chinese"?0:1),"existing platform preference");
+  Shot(w,"Start");
+  string confirm="";
+  var model=new ModelDouble{assembly=true,sample=data,swFile=test!="Chinese"};
+  q.TestHost=model;q.TestConfirm=x=>{confirm=x;return false;};
+  void Press(string name)=>Click(w,name);
+  Press("CoordTab");var qty=(TextBox)w.FindName("Qty");qty.Text="101";
+  Need(TextAt("Hint").StartsWith(en?"Quantity":"数量"),TextAt("Hint"));Shot(w,"Invalid");qty.Text="1";
+  Press("Apply");Need(confirm.Contains(en?"Insert at the root":"插入根装配")&&model.writes==0,"confirmation "+confirm);
+  Press("RingTab");Press("Seed");Press("Axis");Shot(w,"Circular");Press("Apply");
+  Need(confirm.Contains(en?"around circle":"整圈"),"circle");
+  Press("LineTab");var two=(CheckBox)w.FindName("Two");two.IsChecked=true;two.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));Shot(w,"Linear");
+  Press("BatchTab");Press("Scan");Need(ButtonAt("Apply").Contains("6"),"batch");Shot(w,"Batch");
+  Press("SwapTab");Press("SwapRead");Shot(w,"Swap");
+  Press("BillTab");Press("BillRead");Need(TextAt("BillTotal").Contains(en?"Known":"已知"),"BOM");Shot(w,"BOM");
+  Press("PlaceTab");
+  var find=(TextBox)w.FindName("Search");find.Text=en?"bearing":"轴承";Need(((ComboBox)w.FindName("PartType")).Items.Count==1,"search");find.Clear();
+  Exception err=null;
+  void Dialog(Window parent,string command,Action<Window> fn){
+   w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>{
+    var owner=Application.Current.Windows.Cast<Window>().LastOrDefault(x=>x.IsVisible&&x!=parent);
+    try{Need(owner!=null,"dialog "+command);fn(owner);}
+    catch(Exception ex){err=ex;}
+    finally{owner?.Close();}
+   }));
+   Click(parent,command);if(err!=null)throw err;
+  }
+  if(capture){
+   Press("CoordTab");q.TestConfirm=null;
+   Dialog(w,"Apply",dialog=>{
+    Need(((Button)dialog.FindName("Accept")).Content.ToString()==(en?"Confirm":"确认"),"confirm button");
+    Shot(dialog,"Confirm");
+   });
+   Press("PlaceTab");
+  }
+  if(capture)Dialog(w,"Library",owner=>{
+    Shot(owner,"Library");
+    Dialog(owner,"New",x=>Shot(x,"Editor"));
+    Dialog(owner,"Assistant",x=>Shot(x,"AI"));
+  });
+  Dialog(w,"Settings",owner=>{
+    ((TextBlock)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma011.CATScript";
+    ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma011\CAD\SOLIDWORKS\Zouma011.swp";
+    ((TextBox)owner.FindName("Location")).Text=@"D:\Tools\Zouma011\标准件库";
+    ((TextBlock)owner.FindName("Account")).Text="Windows · Demo";
+    ((TextBlock)owner.FindName("Profile")).Text=@"%LOCALAPPDATA%\Zouma\Library011";
+    var box=(ComboBox)owner.FindName("LanguageChoice");
+    Need(box.Items.Count==3&&box.SelectedIndex==Array.IndexOf(Ui.Options,Ui.Preference(root)),"saved option");
+    foreach(string key in new[]{"Cad","Files","Updates","About"}){
+     Click(owner,key);Shot(owner,key);
+    }
+    if(set>=0){
+     box.SelectedIndex=set;
+     Need(Ui.Preference(root)==Ui.Options[set],"choice save");
+     Need(((TextBlock)owner.FindName("LanguageNote")).Text.Contains("Restart"),"restart note");
+     Shot(owner,"Changed");
+    }
+  });
+  Need(model.writes==0,"unexpected write");Log("PASS");
+ }
+}
+#endif
+
+
+

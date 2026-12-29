@@ -7,8 +7,8 @@ using System.Windows.Forms;
 
 // Generated only on request from the portable client. Do not edit CATSettings or VBA projects.
 static class MacroInstall {
- public const string Name="Zouma010.CATScript";
- const string Title="走马 ZOUMA 0.10  ·  CATIA 入口";
+ public const string Name="Zouma011.CATScript";
+ static string Title=>Ui.T("ZOUMA011CATIAShortcut");
  const string Body=@"Language=""VBSCRIPT""
 Sub CATMain()
   Dim exe, docName, sh, proc, q, fs, token, file, started, link, ok, owner, elapsed, stamp
@@ -23,7 +23,7 @@ Sub CATMain()
   token = fs.GetTempName
   file = fs.BuildPath(fs.GetSpecialFolder(2), token & "".zouma"")
   If Err.Number = 0 Then Set proc = sh.Exec(q & exe & q & "" /panel "" & q & docName & q & "" "" & token)
-  If Err.Number <> 0 Then MsgBox Err.Description & vbCrLf & exe, 48, ""Zouma 0.10""
+  If Err.Number <> 0 Then MsgBox Err.Description & vbCrLf & exe, 48, ""Zouma 0.11""
   If Err.Number <> 0 Then Exit Sub
   started = Timer
   stamp = -1
@@ -44,8 +44,8 @@ Sub CATMain()
   Loop
   On Error GoTo 0
 End Sub";
- public static string Profile {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Zouma","Library010");}}
- static string Receipt(string profile){return Path.Combine(profile,"macro010.txt");}
+ public static string Profile {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Zouma","Library011");}}
+ static string Receipt(string profile){return Path.Combine(profile,"macro011.txt");}
  static string[] Record(string profile){
    string record=Receipt(profile);
    if(File.Exists(record)){
@@ -66,33 +66,26 @@ End Sub";
  public static bool Matches(string file,string exe){
    return File.Exists(file)&&new FileInfo(file).Length<65536&&File.ReadAllBytes(file).SequenceEqual(Script(exe));
  }
- public static string Suggest(string profile){
-   string saved=Record(profile)[0];
-   if(saved!=""&&Directory.Exists(saved))return saved;
-   // The V5 preference format varies. Only use existing local directories as a suggestion.
-   try{
-     var path=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),"DassaultSystemes","CATSettings","Scripting.CATSettings");
-     if(File.Exists(path)&&new FileInfo(path).Length<2097152){
-       var bytes=File.ReadAllBytes(path);
-       foreach(var enc in new[]{Encoding.Default,Encoding.UTF8}){
-         foreach(Match m in Regex.Matches(enc.GetString(bytes),@"[A-Za-z]:\\[^\x00-\x1f<>""|?*:]+")){
-           string dir=m.Value.TrimEnd('\\');
-           if(!Directory.Exists(dir))dir=Path.GetDirectoryName(dir);
-           if(Directory.Exists(dir)&&Directory.EnumerateFiles(dir,"*.CATScript").Any())return dir;
-         }
-       }
-     }
-   }catch(IOException){}catch(UnauthorizedAccessException){}catch(ArgumentException){}
-   return "";
+ public static string DefaultFolder(string profile)=>Path.Combine(profile,"CAD","CATIA");
+ public static string TargetFolder(string profile){
+   var old=Record(profile);
+   if(old[0]!=""&&Directory.Exists(old[0])&&Matches(Path.Combine(old[0],Name),old[1]))return old[0];
+   return DefaultFolder(profile);
  }
+ public static bool CanUpdate(string profile,string folder,string exe){
+   var old=Record(profile);
+   string file=Path.Combine(folder,Name);
+   return Matches(file,exe)||(Same(old[0],folder)&&Matches(file,old[1]));
+ }
+ public static string Suggest(string profile)=>TargetFolder(profile);
  public static void Install(string profile,string folder,string exe){
    folder=Path.GetFullPath(folder);exe=Path.GetFullPath(exe);
-   if(!File.Exists(exe)||!Same(Path.GetFileName(exe),"Zouma.exe")||!Directory.Exists(folder))throw new IOException("请检查走马程序和所选宏库目录。");
+   if(!File.Exists(exe)||!Same(Path.GetFileName(exe),"Zouma.exe")||!Directory.Exists(folder))throw new IOException(Ui.T("CheckTheZOUMAExecutableAndMacro"));
    string file=Path.Combine(folder,Name);var old=Record(profile);
    if(old[0]!=""&&!Same(old[0],folder)&&Matches(Path.Combine(old[0],Name),old[1]))
-      throw new IOException("本版入口已在其他宏库中。请先移除旧入口，再改用新目录。\n"+old[0]);
+      throw new IOException(Ui.T("RemoveTheShortcutFromThePrevious")+old[0]);
    bool replace=File.Exists(file)&&!Matches(file,exe);
-   if(replace&&(!Same(old[0],folder)||!Matches(file,old[1])))throw new IOException("已有同名脚本，内容与上次安装记录不符，未覆盖。\n"+file);
+   if(replace&&(!Same(old[0],folder)||!Matches(file,old[1])))throw new IOException(Ui.T("AScriptWithThisNameDiffers")+file);
    Directory.CreateDirectory(profile);
    if(!Matches(file,exe)){
      string temp=file+"."+Guid.NewGuid().ToString("N")+".tmp";
@@ -101,16 +94,16 @@ End Sub";
        if(replace)File.Replace(temp,file,null);else File.Move(temp,file);
      }finally{if(File.Exists(temp))File.Delete(temp);}
    }
-   if(!Matches(file,exe))throw new IOException("宏文件写入后核对失败。\n"+file);
+   if(!Matches(file,exe))throw new IOException(Ui.T("MacroVerificationFailedAfterWriting")+file);
    File.WriteAllLines(Receipt(profile),new[]{folder,exe});
  }
  public static bool Remove(string profile,string exe){
    var old=Record(profile);
    if(!Same(old[1],Path.GetFullPath(exe)))return false;
    string file=Path.Combine(old[0],Name);
-   if(!Directory.Exists(old[0]))throw new IOException("宏库目录不可用，保留安装记录。\n"+old[0]);
+   if(!Directory.Exists(old[0]))throw new IOException(Ui.T("MacroFolderUnavailableInstallationRecordKept")+old[0]);
    if(File.Exists(file)){
-     if(!Matches(file,exe))throw new IOException("宏已修改，保留现有内容。\n"+file);
+     if(!Matches(file,exe))throw new IOException(Ui.T("MacroModifiedExistingContentKept")+file);
      File.Delete(file);
    }
    File.Delete(Receipt(profile));return true;
@@ -122,18 +115,19 @@ End Sub";
  public static void Prompt(string exe){
    string dir=Suggest(Profile);
    if(dir!=""){
-     var answer=MessageBox.Show("将 "+Name+" 安装到以下目录？\n\n"+dir+"\n\n是    使用该目录，更新本版入口至当前程序\n否    选择其他目录\n取消    跳过宏安装",Title,MessageBoxButtons.YesNoCancel,MessageBoxIcon.Question);
+     var answer=MessageBox.Show(Ui.T("Install")+Name+Ui.T("InThisFolder")+dir+Ui.T("YesUpdateThisShortcutInThe"),Title,MessageBoxButtons.YesNoCancel,MessageBoxIcon.Question);
      if(answer==DialogResult.Cancel)return;
      if(answer==DialogResult.No)dir="";
    }
    if(dir==""){
-     using(var dlg=new FolderBrowserDialog{Description="选择 CATIA 已添加的目录宏库。取消可跳过。"}){
+     using(var dlg=new FolderBrowserDialog{Description=Ui.T("ChooseAFolderRegisteredAsA")}){
        if(dlg.ShowDialog()!=DialogResult.OK)return;
        dir=dlg.SelectedPath;
      }
    }
+   if(Same(dir,DefaultFolder(Profile)))Directory.CreateDirectory(dir);
    Install(Profile,dir,exe);
-   MessageBox.Show("入口已就绪\n"+Path.Combine(dir,Name)+"\n\n在 CATIA 中按 Alt+F8 运行该宏。若找不到，请将此文件夹添加为目录宏库。\n\n首次添加按钮时，在「工具 → 自定义 → 命令 → 宏」中将它拖到工具栏。",Title);
+   MessageBox.Show(Ui.T("ShortcutReady")+Path.Combine(dir,Name)+Ui.T("PressAltF8InCATIATo"),Title);
  }
  public static void Check(string root){
    string dir=Path.Combine(root,"已有宏库"),profile=Path.Combine(root,"用户");

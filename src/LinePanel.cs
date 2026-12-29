@@ -11,20 +11,20 @@ partial class Quick {
   int pick=Box("Dir"+i).SelectedIndex;
   var d=selected[i];
   if(pick==3&&d==null){
-   Say("Vector"+i,"选直边或轴线，点击读取方向");
-   throw new Exception("请读取方向"+(i==1?"一":"二")+"，或改用坐标轴。");
+   Say("Vector"+i,Ui.T("PickAStraightEdgeOrAxis"));
+   throw new Exception(Ui.T("ReadDirection")+(i==1?Ui.T("1"):Ui.T("2"))+Ui.T("OrChooseACoordinateAxis"));
   }
   V dir=pick==3?d.axis:pick==2?Frame.Z:pick==1?Frame.Y:Frame.X;
   if(Tick("Back"+i))dir=-dir;
-  Say("Vector"+i,(pick==3?d.label+"  ":"")+"单位向量  "+Frame.Fmt(dir));return dir;
+  Say("Vector"+i,(pick==3?Ui.Label(d.label)+"  ":"")+Ui.T("UnitVector")+Frame.Fmt(dir));return dir;
  }
  int NumberOf(int i){
-  if(!int.TryParse(Input("N"+i).Text,out int n)||n<2||n>100)throw new Exception("启用的方向各需 2–100 件，数量包含原件。");
+  if(!int.TryParse(Input("N"+i).Text,out int n)||n<2||n>100)throw new Exception(Ui.T("Use2100PositionsPerDirection"));
   return n;
  }
  double Pitch(int i){
   double v=Num(Input("Pitch"+i).Text);
-  if(v<.01)throw new Exception("间距至少 0.01 mm，倒序请勾选反向。");
+  if(v<.01)throw new Exception(Ui.T("MinimumPitchIs001Mm"));
   return v;
  }
  void GridPlan(){
@@ -34,7 +34,7 @@ partial class Quick {
   int n=NumberOf(1),m=second?NumberOf(2):1;
   layout=new Layout(u,n,Pitch(1),v,m,second?Pitch(2):0);
   int count=n*m;
-  Say("GridInfo",(second?$"{n} × {m} = {count} 件":$"单向 {n} 件")+$"\n最多新增 {count-1} 件");
+  Say("GridInfo",(second?Ui.F("Pcs",n,m,count):Ui.F("OneWayPcs",n))+Ui.F("UpToNew",count-1));
   double strideX=126d/(n-1),strideY=second?66d/(m-1):0;
   double size=Min(13,Min(strideX,second?strideY:18)*.76);
   for(int j=0;j<m;j++)for(int i=0;i<n;i++){

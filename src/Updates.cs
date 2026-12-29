@@ -12,6 +12,10 @@ using System.Globalization;
 internal static class Updates {
  public const string Releases="https://github.com/zhengo/Zouma/releases";
  public static readonly Version Current=typeof(Updates).Assembly.GetName().Version;
+ public static bool Available(Version published){
+  var info=(System.Reflection.AssemblyInformationalVersionAttribute)Attribute.GetCustomAttribute(typeof(Updates).Assembly,typeof(System.Reflection.AssemblyInformationalVersionAttribute));
+  return published>Current||published==Current&&info?.InformationalVersion?.StartsWith(Current.ToString(3)+"-preview",StringComparison.Ordinal)==true;
+ }
  static string FileAt(string root,string key)=>Path.Combine(root,"update-"+key+".txt");
  public static bool Enabled(string root){
   try{return File.ReadAllText(FileAt(root,"opt-in"))=="1";}catch(FileNotFoundException){return true;}catch{return false;}
@@ -59,19 +63,19 @@ internal static class Updates {
   Version target=null;
   opt.IsChecked=Enabled(root);
   opt.Click+=(s,e)=>{
-   try{Set(root,opt.IsChecked==true);State(Enabled(root)?"已开启。下次启动时检查，每 24 小时最多一次。":"已关闭自动检查。仍可手动检查。");}
-   catch{opt.IsChecked=Enabled(root);State("无法保存偏好，请检查个人目录权限。");}
+   try{Set(root,opt.IsChecked==true);State(Enabled(root)?Ui.T("EnabledChecksAtStartupAtMost"):Ui.T("AutomaticChecksDisabledYouCanStill"));}
+   catch{opt.IsChecked=Enabled(root);State(Ui.T("CannotSavePreferencesCheckProfilePermissions"));}
   };
-  open.Click+=(s,e)=>{try{Open(target);}catch{State("无法启动浏览器，请访问 "+Releases);}};
+  open.Click+=(s,e)=>{try{Open(target);}catch{State(Ui.T("CannotOpenBrowserVisit")+Releases);}};
   check.Click+=async(s,e)=>{
    check.IsEnabled=false;open.IsEnabled=false;
-   State("正在查询 GitHub 正式版…");
+   State(Ui.T("CheckingGitHubReleases"));
    try{
     var found=await Task.Run(Latest);
-    target=found>Current?found:null;
-    State(target!=null?"发现新版本 "+found.ToString(3)+"，可查看说明并选择下载。":"无需更新。GitHub 最新正式版为 "+found.ToString(3)+"。");
-   }catch{target=null;State("暂时无法核对版本。请检查网络或稍后重试，离线功能不受影响。");}
-   finally{open.Content=target==null?"发行记录":"查看新版与下载";check.IsEnabled=open.IsEnabled=true;}
+    target=Available(found)?found:null;
+    State(target!=null?Ui.T("NewVersion")+found.ToString(3)+Ui.T("AvailableReviewChangesBeforeDownloading"):Ui.T("NoUpdateNeededLatestGitHubRelease")+found.ToString(3)+Ui.T("Period"));
+   }catch{target=null;State(Ui.T("CannotCheckNowTryAgainLater"));}
+   finally{open.Content=target==null?Ui.T("Releases"):Ui.T("ViewRelease");check.IsEnabled=open.IsEnabled=true;}
   };
  }
 #if CHECKS
@@ -83,8 +87,9 @@ internal static class Updates {
   if(!BeginDay(root,t)||BeginDay(root,t.AddHours(23))||!BeginDay(root,t.AddHours(24)))throw new Exception("daily");
   Set(root,false);if(Enabled(root)||BeginDay(root,t.AddDays(3)))throw new Exception("opt-out");Set(root,true);if(!BeginDay(root,t.AddDays(3)))throw new Exception("resume");
   Version Read(string s)=>Parse(new Uri(s,UriKind.RelativeOrAbsolute));
-  if(Read("/zhengo/Zouma/releases/tag/v0.10.0")<=Read(Releases+"/tag/v0.9.9")||
-     Read(Releases+"/tag/v0.11.0")<=Read(Releases+"/tag/v0.10.9"))throw new Exception("version");
+  if(Available(new Version(0,10,0,0))||!Available(new Version(0,11,0,0))||!Available(new Version(0,12,0,0)))throw new Exception("preview ordering");
+  if(Read("/zhengo/Zouma/releases/tag/v0.11.0")<=Read(Releases+"/tag/v0.9.9")||
+     Read(Releases+"/tag/v0.12.0")<=Read(Releases+"/tag/v0.11.9"))throw new Exception("version");
   foreach(var s in new[]{Releases+"/tag/v0.11.0-beta","https://example.org/zhengo/Zouma/releases/tag/v1.0.0",Releases+"/tag/v1.0.0?x=1","/other/Zouma/releases/tag/v1.0.0"}){
    try{Read(s);throw new Exception("unsafe URL");}catch(InvalidDataException){}
   }
@@ -97,9 +102,9 @@ partial class Quick {
    if(!Updates.BeginDay(db.Root,DateTime.UtcNow))return;
    try{
     var v=await Task.Run(Updates.Latest);
-    if(v<=Updates.Current||!Updates.Enabled(db.Root)||!window.IsLoaded)return;
+    if(!Updates.Available(v)||!Updates.Enabled(db.Root)||!window.IsLoaded)return;
     var strip=C<Border>("UpdateStrip");
-    B("UpdateLink").Content="走马 "+v.ToString(3)+" 已发布  ·  查看与下载 ↗";
+    B("UpdateLink").Content=Ui.T("ZOUMA709")+v.ToString(3)+Ui.T("AvailableViewDownload");
     On("UpdateLink",()=>Updates.Open(v));
     On("UpdateHide",()=>strip.Visibility=Visibility.Collapsed);
     strip.Visibility=Visibility.Visible;

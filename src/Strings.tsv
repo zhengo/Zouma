@@ -1,0 +1,720 @@
+key	zh-Hans	en
+ZOUMA011QuickAssembly	走马 ZOUMA 0.11  ·  快速装配	ZOUMA 0.11  ·  Quick assembly
+Library	库管理	Library
+AddEditModelWithAIImport	新增、编辑、AI 建模、导入和导出库件	Add, edit, model with AI, import or export parts
+ZOUMAQuickAssembly	走马 ZOUMA    /    快速装配	ZOUMA    /    Quick assembly
+Later	稍后	Later
+Reset	清除定位	Reset
+ClearPicksSeedDirectionsAndOffset	清除 CAD 定位、原件、方向与偏移，保留选型	Clear picks, seed, directions and offset. Keep part settings.
+Close	关闭	Close
+Insert	插入	Insert
+Settings	设置	Settings
+LanguageCADShortcutsFileLocationsAnd	语言、CAD 入口、文件位置与版本更新	Language, CAD shortcuts, file locations and updates
+Connect	连接文档	Connect
+ReadTheActiveDocumentAgainAnd	重新读取当前活动文档，清除旧定位	Read the active document again and clear previous picks
+SelectConnectAfterSwitchingPlatformsCompatible	切换后点「连接文档」。清除原平台定位，保留通用规格。	Select Connect after switching platforms. Compatible sizes are retained.
+ByHole	按孔放置	By hole
+ByXYZ	坐标插入	By XYZ
+Circular	圆周阵列	Circular
+Linear	直线阵列	Linear
+BatchHoles	批量识孔	Batch holes
+Replace	换规格	Replace
+BOM	BOM 明细	BOM
+BillOfMaterials	装配明细表	Bill of materials
+GroupInstancesByFileConfigurationAnd	读取当前装配，合并同一引用、配置和属性的实例。	Group instances by file, configuration and properties.
+ReadBOM	读取明细	Read BOM
+TopLevelOnly	仅顶层实例	Top level only
+ExpandSubassemblies	展开子装配	Expand subassemblies
+TryM8x356204Or40x40x500	例如 M8×35、6204、40×40×500，可用 x 代替 ×	Try M8x35, 6204 or 40x40x500
+PartSizeOrStandard	名称、规格或国标	Part, size or standard
+ClearSearch	清空搜索	Clear search
+NoMatchingParts	没有匹配的零件	No matching parts
+DragToRotateScrollToZoom	拖动旋转 · 滚轮缩放	Drag to rotate · Scroll to zoom
+Size	规格	Size
+Length	长度	Length
+Material	材料	Material
+CustomMaterial	自定义材料	Custom material
+MaterialFiles	材料与文件	Material & files
+DensityGCm	密度  g/cm³	Density  g/cm³
+UnitMassG	指定单重  g	Unit mass  g
+LeaveBlankForAnEstimateFor	留空按简化体积估算，附件请填写厂商单重。	Leave blank for an estimate. For attached parts, enter the supplier’s unit mass.
+CopyFilename	复制文件名	Copy filename
+OpenLibrary	打开分类库	Open library
+CreateFile	单独生成	Create file
+SaveToTheCatalogWithoutInserting	生成到分类库，不插入活动文档	Save to the catalog without inserting into the active document
+ReadSeed	读取原件	Read seed
+FirstOriginMm	首件原点   /   mm	First origin   /   mm
+Qty	数量	Qty
+XPitch	沿 X 间距	X pitch
+ScanFace	扫描选中平面	Scan face
+ReadPicks	读取多选孔	Read picks
+All	全选	All
+None	清空	None
+SelectADiameterToCheckOnly	按直径筛选，切换后仅勾选该组	Select a diameter to check only that group
+PickOneReferenceInCADThen	安装基准   /   在 CAD 中单选后读取	Pick one reference in CAD, then read it
+ReadAxis	读取孔轴	Read axis
+ReadFace	读取安装面	Read face
+Reverse	反向	Reverse
+Offset	沿轴偏移	Offset
+SelectAnAssemblyInstanceOrGeometry	单选装配实例或零件内的几何，再点「读取原件」。	Select an assembly instance or geometry in a part, then click Read seed.
+Dir1	方向一	Dir. 1
+ReadDir	读取方向	Read dir.
+SelectAStraightEdgeLineOr	在 CAD 中单选一条直边、线或圆柱面，点击读取方向。	Select a straight edge, line or cylinder in CAD, then read the direction.
+XAxis	X 轴	X axis
+YAxis	Y 轴	Y axis
+ZAxis	Z 轴	Z axis
+CADPick	CAD 选取	CAD pick
+Pitch	间距	Pitch
+UseDirection2	启用方向二	Use direction 2
+Dir2	方向二	Dir. 2
+OrangeSeed	橙色为原件 · 示意	Orange = seed
+ReadAxis69	读取阵列轴	Read axis
+TotalIncludingSeed	整圈总数（含原件）	Total including seed
+OrangeSeed71	橙色为原件	Orange = seed
+ZOUMA011Settings	走马 ZOUMA 0.11  ·  设置	ZOUMA 0.11  ·  Settings
+RUOHEZOUMA	若合  RUOHE    /    走马	RUOHE    /    ZOUMA
+ZOUMA	走马 ZOUMA	ZOUMA
+CADShortcuts	CAD 入口	CAD shortcuts
+Files	文件位置	Files
+Updates	版本更新	Updates
+About	关于走马	About
+SaveSettings	保存设置	Save settings
+InstallMacro	一键添加宏	Add macro
+InToolsCustomizeCommandsMacrosDrag	在「工具 → 自定义 → 命令 → 宏」中，将 Zouma011.CATScript 拖到工具栏。	In Tools → Customize → Commands → Macros, drag Zouma011.CATScript to a toolbar.
+YouCanAlsoRunItWith	也可以按 Alt + F8 运行该宏。	You can also run it with Alt + F8.
+RemoveMacro	移除宏	Remove macro
+OpenFolder	打开目录	Open folder
+CreateMacroIcon	生成宏与图标	Create macro & icon
+OpenAPartOrAssemblyGo	打开零件或装配，在「工具 → 自定义 → 命令 → 宏」中拖出「新建宏按钮」。	Open a part or assembly. Go to Tools → Customize → Commands → Macro and drag New Macro Button to a toolbar.
+SelectZouma011SwpMethodZouma091Main	选择 Zouma011.swp，方法选 Zouma091.main，图标选同目录的 BMP。	Select Zouma011.swp, method Zouma091.main and the BMP icon in the same folder.
+AssemblyReferences	装配中的零件引用	Assembly references
+SaveBesideTheAssembly	跟随总成保存	Save beside the assembly
+SaveYourAssemblyFirstItReferences	先保存总成。项目文件夹保留装配引用，同时在标准件库登记副本。	Save your assembly first. It references local files, with a copy registered in the catalog.
+ReferenceTheCatalogDirectly	直接引用标准件库	Reference the catalog directly
+WorksWithUnsavedAssembliesKeepFiles	未保存的总成也能插入。请保留库文件的原始位置，避免引用失效。	Works with unsaved assemblies. Keep files in place to preserve references.
+Reset93	恢复默认	Reset
+PartsCatalog	标准件库	Parts catalog
+OrganizedByPlatformCategoryAndFamily	按平台、类别和系列存放。可用「零件索引.csv」筛选规格与材料。	Organized by platform, category and family. Filter by size and material in the catalog CSV.
+Browse	更改目录	Browse
+PersonalLibraryPreferences	个人库与偏好	Personal library & preferences
+CheckNow	检查更新	Check now
+ZOUMA011	走马 ZOUMA   ·   0.11	ZOUMA   ·   0.11
+WindowsPortableLocalPreview	Windows 免安装版   /   双语内测	Windows portable   /   Bilingual preview
+Releases	发行记录	Releases
+SelectCheckNowToFindThe	点「检查更新」查询最新版本。	Select Check now to find the latest version.
+CheckForUpdatesAtStartup	启动时检查并提醒我有新版本	Check for updates at startup
+OnByDefaultChecksAtMost	默认开启，可随时关闭。开启后，每 24 小时最多后台检查一次。有新版时在小窗口提示，不会自动下载、安装或替换文件。	On by default. Checks at most once every 24 hours. The panel shows a reminder. No automatic downloads, installs or file changes.
+ChecksConnectToGitHub	检查时会连接 GitHub	Checks connect to GitHub
+OnlyTheLatestOfficialZhengoZouma	只查询 zhengo/Zouma 的最新正式版，不发送模型、图纸、个人库或账号信息。离线时可继续使用走马。	Only the latest official zhengo/Zouma release is requested. No CAD models, drawings, personal libraries or account data are sent. ZOUMA works offline.
+ExtractTheNewZIPToA	升级时请下载新版 ZIP 并解压到新目录，保留旧版和已引用的零件。个人库可通过导出、导入库包迁移。	Extract the new ZIP to a separate folder. Keep the old version and referenced parts. Export and import a library package to migrate your parts.
+ZOUMAByRUOHE	若合 RUOHE｜走马	ZOUMA by RUOHE
+OneClickPartsInPlace	一推即合，万件随行。	One click. Parts in place.
+WindowsPortable	Windows  ·  免安装版	Windows  ·  Portable
+CATIAV5SOLIDWORKSCommercialUseAllowed	CATIA V5   /   SOLIDWORKS     ·     允许商用，禁止售卖软件，详见 LICENSE	CATIA V5   /   SOLIDWORKS   ·   Commercial use allowed. Resale prohibited. See LICENSE.
+OpenAppFolder	打开发行目录	Open app folder
+ZOUMA011Library	走马 ZOUMA 0.11   ·   库管理	ZOUMA 0.11   ·   Library
+AIModeling	AI 建模	AI modeling
+DraftAPartFromADescription	按文字或尺寸图生成库件草稿	Draft a part from a description or drawing
+BackToAssembly	返回装配	Back to assembly
+CloseTheLibraryAndContinueAssembly	关闭库管理，继续原来的装配操作	Close the library and continue assembly
+ZOUMALibrary	走马 ZOUMA    /    库管理	ZOUMA    /    Library
+PartsLibrary	零件库	Parts library
+Add	＋ 新增	＋ Add
+NameCodeOrStandard	搜索名称、代号或国标	Name, code or standard
+Import	导入库包	Import
+ExportLibrary	导出我的库	Export library
+Isometric	轴测	Isometric
+EndView	端视	End view
+Copy	复制	Copy
+SaveToLibrary	存入我的库	Save to library
+PartParameters	库件参数	Part parameters
+UnitsMm	单位  mm	Units  mm
+NominalDiameter	公称直径	Nominal diameter
+NominalLength	公称长度	Nominal length
+LeaveBlankForAnEstimateUse	留空按简化体积估算。轴承、轴封及外采件建议填厂家单重。	Leave blank for an estimate. Use supplier mass for bearings, seals and purchased parts.
+ViewCreateRevision	查看条目 / 派生新版本	View / create revision
+PartNotes	库件说明	Part notes
+SaveChangesAsANewSize	修改后可另存为新规格，原库件保留。返回装配后，在「我的库」中查找新规格。	Save changes as a new size. Find it in My library when you return to assembly. The original is kept.
+LocalLibraryReady	本地库就绪	Local library ready
+SelectAnUpToDateExplicit	请选择已更新的显式体积。	Select an up-to-date explicit volume.
+ExpandTheGeometricalSetInThe	请在 CATPart 树的几何集中单选一个显式体积，展开组后选具体体积。	Expand the geometrical set in the CATPart tree and select one explicit volume.
+UnexpectedNumberOfExplicitVolumes	显式体积数量不符。	Unexpected number of explicit volumes.
+CheckTheNewPatternSet	 请核对新建的阵列几何集。	 Check the new pattern set.
+SelectASolidBodyNotA	只支持实体，不能选曲面或草图。	Select a solid body, not a surface or sketch.
+CannotReadBodyVolume	无法读取实体体积。	Cannot read body volume.
+SelectOnlyOneSolidBody	请选择单个实体。	Select only one solid body.
+SelectABodyInTheSolid	请单选实体文件夹内的一个实体，或点选该实体上的面。	Select a body in the Solid Bodies folder or a face on that body.
+PatternCopy	阵列副本	Pattern copy
+PatternTransformFailed	阵列变换失败。	Pattern transform failed.
+NewBodyNotFound	未找到新建实体。	New body not found.
+CheckTheNewlyAddedBodies	 请检查本次新增的实体。	 Check the newly added bodies.
+ZOUMA151	走马	ZOUMA
+TheActiveDocumentChangedResetPicks	已切换文档，请清空后重新读取。	The active document changed. Reset picks and read again.
+SelectOneItemInCATIABefore	请在 CATIA 中单选一项，再点读取。	Select one item in CATIA before reading.
+InstancePositionOrAngleMismatch	实例位置或角度不符。	Instance position or angle mismatch.
+SelectGeometryOnAPartIn	请选取装配中零件的几何元素。	Select geometry on a part in the assembly.
+ThisVersionCannotReadNestedAssembly	当前版本不支持读取嵌套装配坐标。	This version cannot read nested assembly coordinates.
+Plane	平面	Plane
+SelectAFlatFaceOrDatum	请选平面或基准平面。	Select a flat face or datum plane.
+Cylinder	圆柱	Cylinder
+Circle	圆边	Circle
+Line	直线	Line
+PickACylinderCircularEdgeOr	请选择圆柱面、圆边或直线轴。	Pick a cylinder, circular edge or straight axis.
+SelectOnePartDirectlyUnderThe	请选根装配下的一个零件实例。	Select one part directly under the root assembly.
+TheSeedMovedOrWasRemoved	原件已移动或删除，请重新读取。	The seed moved or was removed. Read it again.
+PoseChangedAfterUpdate	更新后姿态不一致。	Pose changed after update.
+RollbackIncompleteInspectNewInstances	 回退未完成，请检查新增实例。	 Rollback incomplete. Inspect new instances.
+SelectAFlatFaceWithHoles	请选取有孔的实际平面。	Select a flat face with holes.
+SelectAFaceOnOnePart	请选择单个零件的平面。	Select a face on one part.
+TooManyFacesCtrlSelectThe	该零件面数过多，请用 Ctrl 多选需要的孔壁。	Too many faces. Ctrl-select the required hole walls instead.
+SelectFewerItems	选择范围过大，请缩小选区。	Select fewer items.
+Item	第 	Item 
+CouldNotBeMeasuredSelectCircular	 项无法测量，请只选择圆边或圆柱孔壁。	 could not be measured. Select circular edges or cylindrical hole walls only.
+SelectATopLevelInstance	请选择当前装配的顶层实例。	Select a top-level instance.
+SaveChangesToTheOriginalPart	原零件有未保存的修改，请先保存。	Save changes to the original part first.
+TheTargetHasUnsavedChangesOr	目标文件有未保存修改或同名冲突。	The target has unsaved changes or a name conflict.
+CADDidNotReturnAReplacement	CAD 未返回替换实例。	CAD did not return a replacement instance.
+OccurrenceNameMismatch	实例名校验失败。	Instance name verification failed.
+ReferenceCountOrPoseCheckFailed	引用、实例数或姿态验证失败。	Reference, count or pose check failed.
+CheckTheAssemblyAndUndoIf	请检查装配，必要时撤销，暂勿保存。	Check the assembly and undo if needed. Do not save yet.
+OriginalPoseAndReferenceRestoredCheck	已恢复原件位置和引用，请检查约束。	Original pose and reference restored. Check constraints.
+OpenACATProductAssembly	请打开 CATProduct 装配。	Open a CATProduct assembly.
+TooManyAssemblyLevels	装配层级过深。	Too many assembly levels.
+Over20000ItemsExportA	超过两万项，请打开子装配导出。	Over 20,000 items. Export a subassembly instead.
+Unresolved	未解析	Unresolved
+Subassembly	子装配	Subassembly
+NoSeparatePath	无独立路径	No separate path
+EmptyOrUnloadedSubassembly	空或未加载子装配	Empty or unloaded subassembly
+Part	零件	Part
+PurchasedPart	外采件	Purchased part
+CustomPart	自定义件	Custom part
+MissingFileChecksum	缺少文件校验记录	Missing file checksum
+FileChangedOriginalPreserved	已有文件被改动，保留原件	File changed. Original preserved.
+FilenameAndSpecificationDoNotMatch	零件命名与规格不符	Filename and specification do not match
+SourceChangedDuringCopy	复制期间源文件已变化	Source changed during copy
+AnotherFileHasThisSpecificationBoth	库中已有同规格的另一份文件，已保留两处原件	Another file has this specification. Both originals kept.
+Unknown	未知	Unknown
+Specified	指定	Specified 
+Est	估算	Est. 
+CatalogEntryIncompleteDoNotInsert	\n分类库登记未完成，请勿重复插入。	\nCatalog entry incomplete. Do not insert again. 
+OpenACATProductOrCATPart	请先打开 CATProduct 或 CATPart。	Open a CATProduct or CATPart.
+SwitchToASupportedPartOr	当前文档不支持插入，请切换到装配或零件。	Switch to a supported part or assembly.
+CloseTheUnsavedSourceFileOr	已打开同名或未保存的源文件，请先检查并关闭。	Close the unsaved source file or the file with the same name first.
+TheCatalogFileChangedOrLacks	同名库件已被改动或缺少校验记录。请另选输出目录，避免覆盖。	The catalog file changed or lacks a checksum. Choose another folder.
+SourceChecksumFailed	源文件校验失败。	Source checksum failed.
+NoExplicitVolumeWasCreated	未得到显式体积。	No explicit volume was created.
+TheMainBodyHasNoExtractable	源件主实体没有可提取的特征。	The main body has no extractable features.
+CouldNotMergeTheMainBody	主实体合并失败。	Could not merge the main body.
+TheMainBodyDidNotYield	主实体没有得到唯一结果。	The main body did not yield a single result.
+NoVolumeWasPasted	未粘贴体积。	No volume was pasted.
+PastedGeometryIsNotAnExplicit	粘贴结果不是显式体积。	Pasted geometry is not an explicit volume.
+CheckQuantity1100PitchAnd	检查数量 (1–100)、间距与坐标，多实例需要正间距。	Check quantity (1–100), pitch and coordinates. Multiple instances need positive pitch.
+ActiveWindowChangedConfirmTheTarget	活动窗口已改变，请重新确认目标。	Active window changed. Confirm the target again.
+CATIAReferencePathMismatchInsertionStopped	CATIA 实际引用的零件路径不符，已中止。	CATIA reference path mismatch. Insertion stopped.
+PartMovedAfterUpdate	更新后零件位置发生变化。	Part moved after update.
+CloseTheCatalogSourceBeforeRetrying	库内源文件正在使用，关闭后重试。	Close the catalog source before retrying.
+CleanupIncompleteCheckNewItems	\n清理未完成，请检查新增条目。	\nCleanup incomplete. Check new items. 
+InvalidSOLIDWORKSProcessID	SOLIDWORKS 进程编号无效。	Invalid SOLIDWORKS process ID.
+LaunchArgumentsTooLong	启动参数过长。	Launch arguments too long.
+FinishTheOpenZOUMADialogBefore	请先完成走马当前对话框的操作，再点击工具栏。	Finish the open ZOUMA dialog before using the toolbar.
+SelectTheOfficialLocalCodexExe	请先选择本机官方 codex.exe。	Select the official local codex.exe.
+CodexExitedCheckItsVersionAnd	Codex 进程已退出，请检查版本和登录状态。	Codex exited. Check its version and sign-in status.
+SignInToChatGPTViaCodex	未检测到 ChatGPT 登录，请在官方 Codex 登录后重试。	Sign in to ChatGPT via Codex, then retry.
+CannotStartAConversation	无法建立对话。	Cannot start a conversation.
+RequestIncomplete	请求未完成。	Request incomplete.
+All231	全部	All
+ZOUMAReview	走马  ·  请核对	ZOUMA  ·  Review
+StandardPartsProfilesMyLibrary	标准件、铝型材与我的库	Standard parts, profiles & My library
+FilenameCopied	已复制文件名	Filename copied
+SavedToMyLibraryReadyTo	已加入我的库，可导出给团队	Saved to My library. Ready to export.
+Fasteners	紧固件	Fasteners
+Motion	传动与定位	Drive & fit
+Profiles	铝型材	Profiles
+MyLibrary	我的库	My library
+ItemsMyLibrary	 项   /   我的库 	 items   /   My library 
+ChooseAnotherCategoryOrSelectAdd	选择其他分类，或点「新增」创建条目。	Choose another category or select Add to create a part.
+PartCode	库件代号	Part code
+SectionWH	截面  W × H	Section W × H
+BearingCode	轴承代号	Bearing code
+WidthHeight	宽 × 高	Width × height
+IDODWidth	内径 × 外径 × 宽	ID × OD × width
+CutLength	下料长度	Cut length
+OverallLengthInclHead	总长（含头部）	Overall length incl. head
+EnterAValidNumberUsingA	请填写有效数字，小数点用 .	Enter a valid number using a decimal point.
+PurchasedPartReferenceOnly	外采件 · 示意预览	Purchased part · Reference only
+3DPreview	三维预览	3D preview
+Shank	杆径 Ø	Shank Ø
+Head	    头径 Ø	    Head Ø
+Socket	    槽宽 	    Socket 
+Bore	    孔 Ø	    Bore Ø
+PreviewDimensionsOnlyNativeFileAttached	 · 仅预览登记尺寸，附有原生文件	 · Preview dimensions only. Native file attached.
+LibraryPackageV5lib	构件库包|*.v5lib	Library package|*.v5lib
+Merged	已合并 	Merged 
+ItemsExistingRevisionsKept	 个条目，原有版本保持不变。	 items. Existing revisions kept.
+MyLibraryIsEmptySaveA	我的库为空。请先保存规格或新增外采件。	My library is empty. Save a size or add a purchased part first.
+Exported	已导出 	Exported 
+ItemsIncludingAuthorsSourcesAndAttachments	 项（含作者、来源和已登记附件）	 items including authors, sources and attachments.
+EditPart	编辑库件	Edit part
+PartDefinition	库件定义	Part definition
+EditTheCodeNameAndDimensions	修改代号、中文名称和截面尺寸。可附加独立 CATPart 或 SLDPRT，登记尺寸仅用于预览。	Edit the code, name and dimensions. For a standalone CATPart or SLDPRT attachment, dimensions are for preview only.
+ChangesPendingSelectValidatePreviewTo	有修改，点击「校验并预览」更新模型。	Changes pending. Select Validate & preview to refresh.
+EnterPartData	请输入库件数据。	Enter part data.
+UseAttachPartToSelectA	请通过附件按钮选择原生文件。	Use Attach part to select a native file.
+DetachTheFixedModelBeforeChanging	附件是固定模型。请先解除附件，再修改几何。	Detach the fixed model before changing geometry.
+Attachment	附件 	Attachment 
+NativeFileEnvelopeOnly	原生附件 · 仅登记外形	Native file · Envelope only
+Validated	已验证格式 · 	Validated · 
+Sections	 个截面	 sections
+AttachPart	附加原生零件	Attach part
+StandalonePartCATPartSLDPRT	独立零件|*.CATPart;*.SLDPRT	Standalone part|*.CATPart;*.SLDPRT
+Selected	所选文件 	Selected 
+CheckPreviewDimensions	 · 请预览登记尺寸	 · Check preview dimensions
+Detach	解除附件	Detach
+UsingSectionParameters	改用截面参数建模	Using section parameters
+RailTemplate	导轨模板	Rail template
+ValidatePreview	校验并预览	Validate & preview
+FormJSON	表单 / JSON	Form / JSON
+SaveRevision	保存新版本	Save revision
+ValidateAndPreviewTheChangesFirst	请先校验并预览本次修改。	Validate and preview the changes first.
+SavedToMyLibraryExistingModels	已加入我的库，既有模型未改变。	Saved to My library. Existing models unchanged.
+AIModelingCodex	AI 建模  /  Codex	AI modeling  /  Codex
+ParameterPreview	参数预览	Parameter preview
+DimensionsInMmEachSectionExtrudes	单位为 mm。右侧每一项代表一层沿 +Z 拉伸的轮廓。x、y 是截面中心，z 是起点，height 是长度。	Dimensions in mm. Each section extrudes along +Z. x and y set the center, z sets the start, and height is the length.
+RoundUsesDiameterRectUsesWidth	round 圆柱（width 直径） · rect 矩形（width × depth） · hex 六角（width 对边） · slot 圆头（depth 大于 width）。hole 为中心孔直径。	round uses diameter, rect uses width × depth, hex uses width across flats, and slot needs depth greater than width. The hole value sets the bore diameter.
+UseUppercaseLettersAndDigitsStarting	代号使用大写字母数字且以字母开头。source 记录图号、供应商和假设。需确认各层接触，校验不会替你核实工程尺寸。附加的独立 CATPart 或 SLDPRT 请先去掉外部链接。	Use uppercase letters and digits, starting with a letter. Record drawings, supplier and assumptions in the source field. Check that layers touch and verify dimensions. Remove external links before attaching a part.
+ConnectToLocalCodexWithChatGPT	手动连接本机 Codex，使用 ChatGPT 登录。发送时将联网，使用同一窗口的对话上下文。	Connect to local Codex with ChatGPT. Sending uses the network and this window’s conversation.
+ExampleDraftA2015Rail	例：按图纸生成一段 20×15、长 300 的导轨占位，列出需核对的尺寸。	Example — Draft a 20 × 15 rail, 300 mm long. List dimensions to verify.
+SendPartParametersWithoutAuthorOr	随问题发送右侧参数（不含作者和模型文件）	Send part parameters without author or model files
+AskAboutPartSelectionOrAttach	可询问选型依据，或附上尺寸图，要求生成库件定义。AI 返回的参数需要预览后手动保存。	Ask about part selection or attach a drawing to draft a part. Review AI results before saving.
+DisconnectedConversationEnded	已断开，本次对话结束。	Disconnected. Conversation ended.
+CodexNotFoundUseChooseApp	未找到 Codex，请点「选择程序」指定官方 codex.exe。	Codex not found. Use Choose app to select the official codex.exe.
+CheckingChatGPTSignIn	正在核对 ChatGPT 登录…	Checking ChatGPT sign-in…
+ConnectionTimedOut	连接超时。	Connection timed out.
+ConnectedToChatGPTSendingUsesThe	已连接 ChatGPT · 本次窗口内连续对话，发送需要联网	Connected to ChatGPT. Sending uses the network.
+ConnectAndEnterYourQuestionFirst	请先连接并填写问题。	Connect and enter your question first.
+ParametersForReview	\n待评审参数：	\nParameters for review — 
+LocalCodexWillSendTheFollowing	将通过本机 Codex 联网发送以下内容。请确认有权分享。	Local Codex will send the following online. Confirm you have permission to share it.
+Drawing	\n附图 	\nDrawing 
+FullParametersOnTheRight	…（完整参数见右侧）	… (full parameters on the right)
+ConfirmDataSharing	确认发送范围	Confirm data sharing
+WaitingForAReply	正在等待回答…	Waiting for a reply…
+ReplyReceivedVerifyTheResultDrawing	回答已收到 · 方案需核对，附图已解除	Reply received. Verify the result. Drawing detached.
+Connect312	连接	Connect
+Send	发送	Send
+Stop	停止	Stop
+UseParameters	采用参数 →	Use parameters →
+AIDraftsSupportBasicExtrusionsAnd	AI 仅接受基础拉伸轮廓与圆孔。	AI drafts support basic extrusions and round holes only.
+ChooseApp	选择程序	Choose app
+OfficialCodexCodexExe	官方 Codex|codex.exe	Official Codex|codex.exe
+Selected319	已选择 	Selected 
+AttachDrawing	附尺寸图	Attach drawing
+DrawingPngJpgJpeg	尺寸图|*.png;*.jpg;*.jpeg	Drawing|*.png;*.jpg;*.jpeg
+PendingDrawing	待发送附图 	Pending drawing 
+Remove	移除图	Remove
+DrawingRemoved	已取消附图	Drawing removed
+CopyPrompt	复制提问	Copy prompt
+PromptAndFormatCopiedPasteThe	已复制提问与格式要求，可在外部对话后粘贴定义。	Prompt and format copied. Paste the resulting definition here.
+PartNameSize	中文名称 / 规格	Part name / size
+Code	代号	Code
+StandardSupplierModel	标准 / 供应商型号	Standard / supplier model
+SourceAndSimplifications	来源与简化说明	Source and simplifications
+DensityGCm331	密度 g/cm³	Density g/cm³
+UnitMassGOptional	指定单重 g（可空）	Unit mass g (optional)
+RemoveLayer	移除此层	Remove layer
+Section	截面 	Section 
+FeatureName	特征名称	Feature name
+Profile	轮廓	Profile
+Round	圆形	Round
+Rectangle	矩形	Rectangle
+Hexagon	正六角	Hexagon
+Slot	圆头长条	Slot
+Extrusion	型材	Extrusion
+Diameter	直径	Diameter
+WidthAcrossFlats	宽 / 对边	Width / across flats
+Depth	截面纵深	Depth
+ExtrusionLength	拉伸长度	Extrusion length
+SocketWidth	槽宽	Socket width
+Bore0None	孔径（0 无孔）	Bore (0 = none)
+CenterX	中心 X	Center X
+CenterY	中心 Y	Center Y
+StartZ	起点 Z	Start Z
+TopDiameter	锥顶直径	Top diameter
+RecessDepth	凹槽深度	Recess depth
+AddSection	＋   追加截面	＋   Add section
+InvalidOriginOrDirection	基准方向或原点无效。	Invalid origin or direction.
+MirroredOrScaledPartsAreUnsupported	不支持镜像或缩放的零件。	Mirrored or scaled parts are unsupported.
+ReadTheHoleAndMountingFace	请先读取孔和安装面。	Read the hole and mounting face first.
+TheHoleAxisMustBeNormal	孔轴与安装面不垂直，请重新选取。	The hole axis must be normal to the mounting face.
+PositionOutOfRange	定位超出范围。	Position out of range.
+Use2100InstancesIncludingThe	整圈总数范围 2–100，包含原件。	Use 2–100 instances including the seed.
+TheSeedLiesOnTheAxis	原件在轴线上或半径过小，不能阵列。	The seed lies on the axis or the radius is too small.
+UseANativeFileForThis	原生附件与目标平台不同。请选择同平台附件或参数件。	Use a native file for this CAD platform or a parametric part.
+OneWayPattern	单向直线阵列	One-way pattern
+TwoWayPattern	双向直线阵列	Two-way pattern
+ReadTheRotationAxis	请读取旋转轴。	Read the rotation axis.
+Use2100InstancesPerCircle	整圈总数须为 2–100。	Use 2–100 instances per circle.
+UseAtLeast2InDirection	第一方向至少 2 件，阵列合计不超过 100 件。	Use at least 2 in direction 1 and no more than 100 in total.
+SelectADirection	请选取方向。	Select a direction.
+PitchMustBe001100000	间距范围 0.01–100000 mm。	Pitch must be 0.01–100000 mm.
+DirectionsMustNotBeParallelChange	两个方向不能平行，请更换方向二。	Directions must not be parallel. Change direction 2.
+PatternExceedsTheCoordinateLimits	阵列超出可用坐标范围。	Pattern exceeds the coordinate limits.
+DirectionOrPitchCreatesOverlappingPositions	方向或间距导致阵列位置重合。	Direction or pitch creates overlapping positions.
+AroundCircleApartAxisDirection	整圈 {0} 件，等分角 {1:0.###}°\n中心轴 {2}  方向 {3}	{0} around circle, {1:0.###}° apart\nAxis {2}  Direction {3}
+Direction1PositionsStepMm	方向一 {0} 件，每步 {1} mm	Direction 1 · {0} positions, step {1} mm
+Direction2PositionsStepMm	\n方向二 {0} 件，每步 {1} mm	\nDirection 2 · {0} positions, step {1} mm
+SeedChangedOrRemovedReadIt	原件已更改或已移除，请重新读取。	Seed changed or removed. Read it again.
+CopyVolumeOrPositionCheckFailed	副本的体积或位置校验失败。	Copy volume or position check failed.
+PickAStraightEdgeOrAxis	选直边或轴线，点击读取方向	Pick a straight edge or axis, then read it
+ReadDirection	请读取方向	Read direction 
+1	一	1
+2	二	2
+OrChooseACoordinateAxis	，或改用坐标轴。	 or choose a coordinate axis.
+UnitVector	单位向量  	Unit vector  
+Use2100PositionsPerDirection	启用的方向各需 2–100 件，数量包含原件。	Use 2–100 positions per direction, including the seed.
+MinimumPitchIs001Mm	间距至少 0.01 mm，倒序请勾选反向。	Minimum pitch is 0.01 mm. Use Reverse to change direction.
+Pcs	{0} × {1} = {2} 件	{0} × {1} = {2} pcs
+OneWayPcs	单向 {0} 件	One way · {0} pcs
+UpToNew	\n最多新增 {0} 件	\nUp to {0} new
+ZOUMA011CATIAShortcut	走马 ZOUMA 0.11  ·  CATIA 入口	ZOUMA 0.11  ·  CATIA shortcut
+CheckTheZOUMAExecutableAndMacro	请检查走马程序和所选宏库目录。	Check the ZOUMA executable and macro library folder.
+RemoveTheShortcutFromThePrevious	本版入口已在其他宏库中。请先移除旧入口，再改用新目录。\n	Remove the shortcut from the previous library before changing folders.\n
+AScriptWithThisNameDiffers	已有同名脚本，内容与上次安装记录不符，未覆盖。\n	A script with this name differs from the installed copy. File preserved.\n
+MacroVerificationFailedAfterWriting	宏文件写入后核对失败。\n	Macro verification failed after writing.\n
+MacroFolderUnavailableInstallationRecordKept	宏库目录不可用，保留安装记录。\n	Macro folder unavailable. Installation record kept.\n
+MacroModifiedExistingContentKept	宏已修改，保留现有内容。\n	Macro modified. Existing content kept.\n
+Install	将 	Install 
+InThisFolder	 安装到以下目录？\n\n	 in this folder?\n\n
+YesUpdateThisShortcutInThe	\n\n是    使用该目录，更新本版入口至当前程序\n否    选择其他目录\n取消    跳过宏安装	\n\nYes    Update this shortcut in the selected folder\nNo    Choose another folder\nCancel    Skip installation
+ChooseAFolderRegisteredAsA	选择 CATIA 已添加的目录宏库。取消可跳过。	Choose a folder registered as a CATIA macro library, or cancel to skip.
+ShortcutReady	入口已就绪\n	Shortcut ready\n
+PressAltF8InCATIATo	\n\n在 CATIA 中按 Alt+F8 运行该宏。若找不到，请将此文件夹添加为目录宏库。\n\n首次添加按钮时，在「工具 → 自定义 → 命令 → 宏」中将它拖到工具栏。	\n\nPress Alt+F8 in CATIA to run it. If missing, register this folder as a directory macro library.\n\nDrag the macro to a toolbar from Tools → Customize → Commands → Macros.
+CarbonSteel	碳钢	Carbon steel
+304StainlessSteel	304 不锈钢	304 stainless steel
+6063Aluminum	6063 铝合金	6063 aluminum
+BearingSteel	轴承钢	Bearing steel
+NitrileRubber	丁腈橡胶	Nitrile rubber
+EnterAPartCode	请填写零件代号。	Enter a part code.
+CheckMaterialNameDensityOver0	检查材料名称、密度（0–30 g/cm³）与指定单重。	Check material name, density (over 0 to 30 g/cm³) and unit mass.
+EnterUnitMassForTheAttachment	请填写附件单重	Enter unit mass for the attachment
+UnitMass	单重 	unit mass 
+Total	   ·   共 	   ·   Total 
+Specified418	指定值	Specified
+EstimatedFromSimplifiedGeometry	简化几何估算	Estimated from simplified geometry
+Custom	自定义	Custom
+InvalidVolumeCheckBoreRecessDepth	模型体积异常，请核对孔径、槽深和截面。	Invalid volume. Check bore, recess depth and section.
+Section422	截面	Section
+InvalidItemOrDimensionsUseA	条目格式或尺寸无效。代号用 2–44 位大写字母数字，形状、孔径及长度须在范围内。	Invalid item or dimensions. Use a 2–44 character uppercase alphanumeric code starting with a letter. Check profiles, bores and lengths.
+OriginAtTheCenterUnderThe	原点位于螺头下表面中心，螺杆沿 −Z。	Origin at the center under the head. Shank along −Z.
+OriginAtTheTopCenterOf	原点位于头顶面中心，螺杆沿 −Z。	Origin at the top center of the head. Shank along −Z.
+UsesTheOriginalPartCoordinateSystem	使用库件原始坐标系。	Uses the original part coordinate system.
+OriginAtTheBottomCenterLength	底面中心为原点，长度沿 Y 轴。	Origin at the bottom center. Length along Y.
+OriginAtTheBottomCenterExtrusion	底端面中心为原点，沿 +Z 拉伸。	Origin at the bottom center. Extrusion along +Z.
+NominalDimensionsThreadsAndChamfersOmitted	参考公称尺寸 · 省略螺纹与倒角	Nominal dimensions. Threads and chamfers omitted.
+SocketHeadCapScrew	内六角圆柱头螺钉	Socket head cap screw
+CapScrewWithWashers	圆柱头螺钉 · 平弹垫	Cap screw with washers
+GBT7012008Set	GB/T 70.1-2008 组合	GB/T 70.1-2008 set
+FlatAndSpringWashersIncludedSpring	含平垫与弹垫 · 弹垫按压平环简化，组合件按一个料号	Flat and spring washers included. Spring washer shown compressed. One part number per set.
+HexSocketCountersunkScrew	内六角沉头螺钉	Hex socket countersunk screw
+LengthIncludesHead90ConeNo	长度含头部 · 90° 锥面，省略圆角及螺纹	Length includes head. 90° cone, no fillets or threads.
+HexalobularCountersunkScrew	内梅花沉头螺钉	Hexalobular countersunk screw
+LengthIncludesHeadApproximateSixLobe	内六角花形 · 长度含头部，槽形近似	Length includes head. Approximate six-lobe recess.
+Style1HexNut	1 型六角螺母	Style 1 hex nut
+NominalBoreThreadsAndChamfersOmitted	按公称直径留孔 · 无螺纹、倒角	Nominal bore. Threads and chamfers omitted.
+DowelPin	圆柱销	Dowel pin
+UnhardenedOrAusteniticStainlessSteelTolerances	不淬硬钢或奥氏体不锈钢系列 · 未指定公差	Unhardened or austenitic stainless steel. Tolerances unspecified.
+TypeAParallelKey	普通平键 · A 型	Type A parallel key
+RoundedEndsWidthHeightLengthAlong	两端圆头 · 宽 × 高，长度沿 Y 轴	Rounded ends. Width × height, length along Y.
+DeepGrooveBallBearing	深沟球轴承	Deep groove ball bearing
+IDODWidthSimplifiedSealedEnvelope	内径 × 外径 × 宽 · 滚道与滚珠按密封外形简化	ID × OD × width. Simplified sealed envelope without balls or races.
+RotaryShaftLipSeal	旋转轴唇形密封圈	Rotary shaft lip seal
+ShaftSealReference	轴封 · 参考系列	Shaft seal · Reference
+ShaftODWidthEnvelopeOnlyLip	轴径 × 外径 × 宽 · 仅外形，唇口按公称轴径	Shaft × OD × width. Envelope only, lip at nominal shaft diameter.
+ShaftCollar	轴用夹紧环	Shaft collar
+CollarReference	卡箍 · 参考系列	Collar · Reference
+ShaftODWidthEnvelopeWithoutClamping	轴径 × 外径 × 宽 · 轴用卡箍占位，不含锁紧结构	Shaft × OD × width. Envelope without clamping details.
+AluminumExtrusion	工业铝型材	Aluminum extrusion
+TSlotReference	T 槽 · 参考截面	T-slot · Reference
+LayoutSectionOnlyConfirmSlotAnd	截面用于布置 · 槽形和芯孔为示意，采购前按厂家截面复核	Layout section only. Confirm slot and core dimensions with supplier before ordering.
+SelectASize	请选择规格。	Select a size.
+LengthMustBe1	长度范围 1–	Length must be 1–
+MmWithUpToThreeDecimals	 mm，最多三位小数。	 mm with up to three decimals.
+HexNut	六角螺母	Hex nut
+ScrewLengthMustBeAtLeast	该螺钉长度需至少等于公称直径。	Screw length must be at least the nominal diameter.
+Shank460	螺杆	Shank
+Countersink	沉头锥面	Countersink
+Head462	头部	Head
+SocketHead	圆柱头	Socket head
+FlatWasher	平垫	Flat washer
+SpringWasher	弹垫	Spring washer
+Pin	销	Pin
+KeyLengthMustExceedWidth	键长须大于键宽。	Key length must exceed width.
+ParallelKey	平键	Parallel key
+PlatformPreferenceCouldNotBeSaved	无法记住平台选择。	Platform preference could not be saved. 
+Copied	已复制 	Copied 
+ChooseAPartFromTheList	请展开列表选择零件	Choose a part from the list
+Overall	总长	Overall
+Cut	下料长	Cut
+SelectAPartType	请选择零件款型。	Select a part type.
+MyLibraryIsEmptyAddOr	我的库为空，可在库管理中新增零件或导入库包。	My library is empty. Add or import parts in Library.
+TryAnotherCategoryOrQueryOnly	请更换分类或搜索词。仅显示当前平台可用的零件。	Try another category or query. Only parts for this platform are shown.
+InvalidModelVolumeCheckTheSection	模型体积异常，请核对截面。	Invalid model volume. Check the section.
+SwitchToTheCADPlatformFor	请切换到附件所属平台。	Switch to the CAD platform for this file.
+AttachmentPreview	   ·   附件示意	   ·   Attachment preview
+DocumentChangedOrUnavailableReadReferences	文档已切换或无法核对，请重新读取定位。	Document changed or unavailable. Read references again.
+CreateOrReuseThisCatalogFile	在分类目录生成或复用零件文件？\n	Create or reuse this catalog file?\n
+ZOUMACreateFile	走马  ·  单独生成	ZOUMA  ·  Create file
+Created	已生成   	Created   
+MultipleSOLIDWORKSSessionsDetectedKeepOnly	检测到多个 SOLIDWORKS 会话，请仅保留目标会话后重试。	Multiple SOLIDWORKS sessions detected. Keep only the target session open.
+MultipleCATIASessionsDetectedRunThe	检测到多个 CATIA 会话，请从目标窗口的 0.11 宏启动。	Multiple CATIA sessions detected. Run the 0.11 macro from the target window.
+CheckPlacementSaveTheDocumentManually	\n\n请核对位置。写入后由你保存文档。	\n\nCheck placement. Save the document manually after insertion.
+ZOUMAConfirm	走马  ·  确认	ZOUMA  ·  Confirm
+ConnectsOnReadOrInsert	读取或插入时连接当前文档	Connects on read or insert
+ConnectedOpenADocument	已连接此窗口  ·  请打开文档	Connected · Open a document
+Connected	已连接  ·  	Connected  ·  
+CheckActiveWindowOnRead	读取时核对当前窗口	Check active window on read
+CreateLinearPattern	生成直线阵列	Create linear pattern
+CreateCircularPattern	生成圆周阵列	Create circular pattern
+InsertPart	插入零件	Insert part
+OpenTheTargetIn	请确认 	Open the target in 
+AndDismissAnyDialogs	 已打开目标模型，并处理软件中的弹窗。	 and dismiss any dialogs. 
+ActiveDocumentDiffersFromTheMacro	活动文档与宏来源不同，请在目标文档重开面板。	Active document differs from the macro source. Reopen the panel from the target.
+Reconnect	重新连接	Reconnect
+EnterAValidMmValueUsing	请输入有效毫米数，小数点用 .	Enter a valid mm value using a decimal point.
+CylinderCircleOrAxis	圆柱面、圆边或轴线	Cylinder, circle or axis
+FlatFaceOrPlane	平面或基准面	Flat face or plane
+TopLevelPartBodyOrFace	顶层实例、实体或实体上的面	Top-level part, body or face
+TopLevelPartOrExplicitVolume	顶层实例或树中的显式体积	Top-level part or explicit volume
+CenterBoreOrAxis	法兰中心孔或轴线	Center bore or axis
+SelectAComponentBodyOrBody	请选择已装实例、实体或实体面，再点读取原件。	Select a component, body or body face, then click Read seed.
+SelectAnInstanceOrExplicitVolume	请选择已装实例或几何集内的显式体积，再点读取原件。	Select an instance or explicit volume in a geometrical set, then click Read seed.
+CountIncludesTheSeedOccupiedPositions	数量包含原件。已占位置在确认时扣除。	Count includes the seed. Occupied positions are skipped at confirmation.
+UseAWholeNumberFrom2	整圈总数为 2–100 的整数。	Use a whole number from 2 to 100.
+StepUpToNew	等分角 {0:0.###}°\n最多新增 {1} 件	Step {0:0.###}°\nUp to {1} new
+SelectAComponentOrSeedIn	请选实例或零件内的原件，再点「读取原件」。	Select a component or seed in a part, then click Read seed.
+SelectACylinderCircularEdgeOr	选择旋转中心的圆柱面、圆边或轴线。	Select a cylinder, circular edge or axis for rotation.
+RadiusMm	半径 {0:0.###} mm  ·  	Radius {0:0.###} mm  ·  
+MeasuredFromSeedOrigin	按原件坐标原点计算。	Measured from seed origin.
+MeasuredFromSeedVolumeCenter	按原件体积中心计算。	Measured from seed volume center.
+QuantityMustBeAWholeNumber	数量为 1–100 的整数。	Quantity must be a whole number from 1 to 100.
+UsePositivePitchUpTo100000	多个实例需要正间距，上限 100000 mm。	Use positive pitch up to 100000 mm for multiple instances.
+PitchIsLessThanPartWidth	\n间距小于零件宽度，可能重叠。	\nPitch is less than part width. Parts may overlap.
+FirstMmQty	首件 ({0}, {1}, {2}) mm   ·   共 {3} 件	First ({0}, {1}, {2}) mm   ·   Qty {3}
+XPitch519	   ·   +X 间距 	   ·   +X pitch 
+SelectAHoleThenClickRead	请选择安装孔，再点「读取孔轴」。	Select a hole, then click Read axis.
+SelectAFaceNormalToThe	选择与孔轴垂直的安装平面，点「读取安装面」。	Select a face normal to the hole axis, then click Read face.
+Origin	原点 	Origin 
+MmPartZ	 mm\n零件 +Z 	 mm\nPart +Z 
+ShankAlongZ	   ·   螺杆沿 −Z	   ·   Shank along −Z
+AllPatternPositionsAreOccupiedNothing	阵列位置均已占用，未新增。	All pattern positions are occupied. Nothing added.
+TotalIncludingSeedAddNow	\n合计 {0} 件（含原件），本次新增 {1} 件。\n	\nTotal {0} including seed. Add {1} now.\n
+CreateIndependentInstancesSharingTheOriginal	生成独立实例，共用原零件引用。	Create independent instances sharing the original part reference.
+CreateUnlinkedSolidBodies	生成无链接独立实体。	Create unlinked solid bodies.
+CreateUnlinkedExplicitVolumesInA	新建几何集并生成无链接显式体积。	Create unlinked explicit volumes in a new geometrical set.
+SkipMatchesByVolumeSurfaceArea	\n按体积、表面积与体积中心跳过已有位置。	\nSkip matches by volume, surface area and center of volume.
+InsertAtTheRootAndRegister	插入根装配，按以下路径引用零件，并登记到分类库。\n	Insert at the root and register the following file in the catalog.\n
+InsertAnUnlinkedSolidBody	插入无链接实体。	Insert an unlinked solid body.
+InsertAnUnlinkedExplicitVolumeUsing	插入无链接显式体积，将使用剪贴板。	Insert an unlinked explicit volume using the clipboard.
+WarningHoleSmallerThanNominalShank	\n注意，孔径小于螺杆公称直径。	\nWarning — hole smaller than nominal shank diameter.
+ModelChangedConfirmAgain	模型已变化，请重新确认。	Model changed. Confirm again.
+Added	已新增 	Added 
+ItemsReviewAndSave	 件。检查模型后请保存。	 items. Review and save.
+Inserted	已插入 	Inserted 
+Into	 件到 	 into 
+ReviewAndSave	。请检查并保存。	. Review and save.
+InsertedOnePartMountingFaceRetained	已插入 1 件，安装面已保留。请检查方向并保存。	Inserted one part. Mounting face retained. Check orientation and save.
+InvalidLaunchID	启动标识无效。	Invalid launch ID.
+CouldNotConnectToTheMacro	宏未连接到启动窗口，请重新运行宏或直接启动快速装配。	Could not connect to the macro window. Run the macro again or open Quick assembly directly.
+FolderNotFound	目录不存在 	Folder not found · 
+MacrosLaunchThePanelAssignA	宏文件只负责启动面板。首次使用需在 CAD 内绑定按钮。	Macros launch the panel. Assign a toolbar button in CAD once.
+ChangingFoldersDoesNotMoveFiles	更改目录不会移动旧文件或重定向装配。	Changing folders does not move files or redirect assembly links.
+ByRUOHE	若合 RUOHE 出品	By RUOHE
+FileMismatch	文件不一致	File mismatch
+Ready	宏已就绪	Ready
+NotSetUp	待配置	Not set up
+ChooseACATIAMacroLibraryFolder	请选择 CATIA 目录宏库	Choose a CATIA macro library folder
+UpdateMacro	更新宏	Update macro
+LocateMacro	定位宏文件	Locate macro
+SelectARegisteredCATIAMacroFolder	选择 CATIA 已添加的目录宏库，将写入 	Select a registered CATIA macro folder for 
+MacroInstalledAddAToolbarButton	已写入宏库。请在 CATIA 中添加宏按钮。	Macro installed. Add a toolbar button in CATIA.
+SelectZouma011SwpAndMethodZouma091	选择 Zouma011.swp，入口为 Zouma091.main。	Select Zouma011.swp and method Zouma091.main.
+RemoveThisVersionSMacro	移除此版本的宏	Remove this version’s macro
+AndIcon	和图标	 and icon
+RemoveTheToolbarButtonInCAD	\n工具栏按钮需在 CAD 内移除。	\nRemove the toolbar button in CAD separately.
+MacroRemovedLibraryAndGeneratedParts	已移除宏，个人库和生成的零件保持原样。	Macro removed. Library and generated parts preserved.
+ZOUMA561	走马  	ZOUMA  
+SelectThePartsCatalogRootFolder	选择标准件库根目录	Select the parts catalog root folder
+SavedPartsWillBeStoredBeside	已保存，装配零件跟随总成目录。	Saved. Parts will be stored beside the assembly.
+SavedAssembliesWillReferenceTheCatalog	已保存，装配直接引用标准件库。	Saved. Assemblies will reference the catalog directly.
+StartSOLIDWORKSAndLetItFinish	请先启动 SOLIDWORKS，等待加载完成后再连接。	Start SOLIDWORKS and let it finish loading before connecting.
+SessionMismatchRunTheZOUMAMacro	当前会话与启动宏的 SOLIDWORKS 不一致。请在目标窗口重新运行走马宏。	Session mismatch. Run the ZOUMA macro in the target SOLIDWORKS window.
+OpenAnSLDASMOrSLDPRTFile	请打开 SLDASM 装配或 SLDPRT 零件。	Open an SLDASM or SLDPRT file.
+CannotInsertIntoDrawingsSelectA	工程图无法插入。请选择零件或装配。	Cannot insert into drawings. Select a part or assembly.
+DocumentIsReadOnly	目标文档只读。	Document is read-only.
+ExitSketchEditingFirst	请先退出草图编辑。	Exit sketch editing first.
+ExitInContextPartEditingFirst	请退出装配内的零件编辑模式。	Exit in-context part editing first.
+SetTheDefaultSOLIDWORKSTemplateFor	请先在 SOLIDWORKS 配置有效的默认	Set the default SOLIDWORKS template for 
+Assembly	装配	assembly
+Suffix	模板。	.
+CannotCreateADocumentFromThis	无法从模板创建文档。	Cannot create a document from this template.
+CannotCreateSolidBody	无法生成实体 · 	Cannot create solid body · 
+Cut577	切除	Cut
+Union	合并	Union
+FailedSectionsMustTouchAndForm	失败，截面须接触并构成单一实体。代码 	 failed. Sections must touch and form one solid. Code 
+BooleanResult	布尔结果	Boolean result
+Countersink581	沉头	Countersink
+OpenContour	轮廓未封闭 · 	Open contour · 
+CannotCreateAnIndependentBody	无法写入独立实体。	Cannot create an independent body.
+FileAlreadyExistsNoChangesMade	同名文件已存在，未覆盖。	File already exists. No changes made.
+SaveFailedSOLIDWORKSError	保存失败，SOLIDWORKS 错误 	Save failed. SOLIDWORKS error 
+CATPartFilesRequireCATIAUseA	CATPart 附件只能在 CATIA 中使用，请换成参数件或 SLDPRT 附件。	CATPart files require CATIA. Use a parametric part or SLDPRT file.
+PartChangedOrChecksumMissingNo	零件已改动或缺少校验记录，未覆盖文件。	Part changed or checksum missing. No file overwritten.
+AttachmentChecksumFailed	附件校验失败。	Attachment checksum failed.
+UseAnEmptyPartTemplate	请使用空白零件模板。	Use an empty part template.
+TargetWindowChangedInsertionStopped	目标窗口已改变，插入中止。	Target window changed. Insertion stopped.
+TargetChangedConfirmAgain	目标已切换，请重新确认。	Target changed. Confirm again.
+CoordinatesQuantityOrPitchOutOf	坐标、数量或间距超出范围。	Coordinates, quantity or pitch out of range.
+CannotLoadSourcePartError	无法加载源零件，错误 	Cannot load source part. Error 
+UnsavedSourceOrDuplicateFilename	源零件有未保存修改或同名冲突。	Unsaved source or duplicate filename.
+AssemblyInsertionFailed	装配插入失败。	Assembly insertion failed.
+ComponentReferencePathMismatchStopped	组件实际引用路径不符，已中止。	Component reference path mismatch. Stopped.
+InstanceCoordinateMismatch	实例坐标不符。	Instance coordinate mismatch.
+AttachmentContainsNoVisibleBodies	附件没有可见实体。	Attachment contains no visible bodies.
+Copy599	副本	Copy
+TranslationFailed	平移失败。	Translation failed.
+InstancePositionOrOrientationChanged	实例位置或方向未保持。	Instance position or orientation changed.
+SomeAdditionsRemainCheckTheDesign	\n部分新增内容没有移除，请检查设计树。	\nSome additions remain. Check the design tree.
+TypeMetadataIsUnsupported	不支持类型元数据。	Type metadata is unsupported.
+SaveTheAssemblyFirstOrSelect	请先保存总成，或在「设置 → 文件位置」选择直接引用标准件库。	Save the assembly first, or select Settings → Files → Reference the catalog directly.
+CheckTheTargetFolderAndWrite	零件目标目录不可用，请检查路径和权限。	Check the target folder and write permissions.
+AssemblyPathOrSaveSettingsChanged	总成位置或保存设置已改变，请重新确认零件路径。	Assembly path or save settings changed. Confirm the part path again.
+ConflictingFolderOrLeftoverChecksumNo	存在同名目录或残留校验文件，未覆盖。请检查 	Conflicting folder or leftover checksum. No files overwritten. Check 
+OnlyCATPartOrSLDPRTFilesUp	仅接收 64 MB 以内的 CATPart 或 SLDPRT。	Only CATPart or SLDPRT files up to 64 MB are supported.
+ThisSpecificationIsAlreadyInThe	相同规格已在库中。	This specification is already in the library.
+IncompleteOrOversizedPackage	库包不完整或文件过大。	Incomplete or oversized package.
+Limit2000ItemsPerPackage	单包上限 2000 个条目。	Limit 2,000 items per package.
+OversizedAttachmentOrInvalidChecksum	附件过大或校验失败。	Oversized attachment or invalid checksum.
+AddItemsAndSkipDuplicatesKeep	新增 {0} 项，跳过重复 {1} 项。\n与现有代号相同的 {2} 项将保留为独立版本。\n包含 {3} 个原生零件，请只导入可信来源。	Add {0} items and skip {1} duplicates.\nKeep {2} matching codes as separate revisions.\nIncludes {3} native parts. Import only from trusted sources.
+ExistingFileDiffersFromTheBundled	同名文件与发行版不同，已保留。请检查 	Existing file differs from the bundled version and has been kept. Check 
+MacroVerificationFailed	宏文件校验未通过。	Macro verification failed.
+TargetChangedResetPicksAndRead	目标已切换，请清空后重新读取。	Target changed. Reset picks and read again.
+ExitEditModeFirst	请退出编辑状态。	Exit edit mode first.
+SelectOneItemInSOLIDWORKSBefore	请在 SOLIDWORKS 中单选一个对象，再点读取。	Select one item in SOLIDWORKS before reading.
+InvalidInstancePoseCheckMates	实例姿态有误，请检查约束。	Invalid instance pose. Check mates.
+DatumPlane	基准面	Datum plane
+SelectAFlatFaceOrReference	请选择平面或参考基准面。	Select a flat face or reference plane.
+DatumAxis	基准轴	Datum axis
+SelectACylinderCircularEdgeStraight	请选择圆柱面、圆形边线、直边或基准轴。	Select a cylinder, circular edge, straight edge or reference axis.
+SelectAResolvedTopLevelPart	请选择已解析的顶层零件。	Select a resolved top-level part.
+SaveTheSeedFirstVirtualParts	请先保存原件，虚拟零件暂不支持。	Save the seed first. Virtual parts are unsupported.
+SeedOrConfigurationChangedReadAgain	原件或配置已变化，请重新读取。	Seed or configuration changed. Read again.
+ResolveTheSourcePartBeforeAdding	无法添加实例，请先解析源零件。	Resolve the source part before adding instances.
+PositionOrConfigurationChanged	位置或配置发生变化。	Position or configuration changed.
+CheckTheNewItems	 请检查本次新增内容。	 Check the new items.
+TooManySelections	选择项过多。	Too many selections.
+ChooseAFlatPartFaceRather	请选取零件的实际平面，不选基准面。	Choose a flat part face rather than a datum plane.
+IsNotACircleOrCylinder	 项不是圆边或圆柱面，请重新选取。	 is not a circle or cylinder. Select again.
+ActivateAnSLDASMAssembly	请激活 SLDASM 装配。	Activate an SLDASM assembly.
+OriginalPartChangedSelectItAgain	原件已经变化，请重新选取。	Original part changed. Select it again.
+FullyResolveAndSaveTheOriginal	请先完整解析并保存原件。	Fully resolve and save the original first.
+CouldNotIsolateTheTargetInstance	未能单选目标实例。	Could not isolate the target instance.
+SOLIDWORKSDeclinedReplacementCheckTheFile	SOLIDWORKS 拒绝替换，请检查文件和配合。	SOLIDWORKS declined replacement. Check the file and mates.
+CouldNotIdentifyOneNewInstance	未能确认唯一的新实例。	Could not identify one new instance.
+PositionOrOtherReferencesChanged	位置或其他引用已变化。	Position or other references changed.
+OriginalPoseAndReferenceRestoredCheck640	已恢复原件位置和引用，请检查配合。	Original pose and reference restored. Check mates.
+OpenAnSLDASMAssembly	请打开 SLDASM 装配。	Open an SLDASM assembly.
+EmptyOrUnresolvedSubassembly	空或未解析子装配	Empty or unresolved subassembly
+AssemblyToolsUnavailableForThisConnection	当前连接未提供装配工具。	Assembly tools unavailable for this connection.
+SelectATopLevelComponentIn	换规格需要顶层装配实例。	Select a top-level component in an assembly to replace it.
+SelectASavedFullyLoadedPart	请选择已保存且完整加载的零件。	Select a saved, fully loaded part.
+WaitingForAssembly	等待连接装配	Waiting for assembly
+ReplaceSelected	替换所选实例	Replace selected
+ExportCSV	导出 CSV	Export CSV
+InsertBatch	批量插入	Insert batch
+AllDiameters	全部孔径	All diameters
+Positions	 处	 positions
+OpenACATProductOrSLDASMAssembly	请打开 CATProduct 或 SLDASM 装配。	Open a CATProduct or SLDASM assembly.
+NoItemsToCount	装配中没有可统计项。	No items to count.
+RowsQtyKnownGMissingMass	{0} 项  ·  {1} 件    已知 {2:0.###} g    缺单重 {3} 件	{0} rows  ·  Qty {1}    Known {2:0.###} g    Missing mass {3}
+MassUnknown	单重未知	Mass unknown
+ReadTheAssemblyTreeWithoutOpening	读取装配树，不打开外部模型。	Read the assembly tree without opening external files.
+DataIsCheckedAgainBeforeExport	导出前会再次核对。未解析项与缺失的重量请人工复核。	Data is checked again before export. Review unresolved parts and missing mass.
+SelectOneTopLevelPartIn	请在装配树单选一个顶层零件	Select one top-level part in the assembly tree
+OnlyTheSelectedInstanceChangesOrigin	仅替换选中实例，保留原点与方向。	Only the selected instance changes. Origin and orientation are kept.
+ReadTheSeedThenChooseThe	先读取原件，再选择新的款型、规格和材料。	Read the seed, then choose the new part, size and material.
+SameSpecificationAdjustParametersFirst	已是该规格，请调整参数。	Same specification. Adjust parameters first.
+KeepsTheLocalCoordinateSystemCheck	保留实例坐标系。更换后请复核安装面、约束和配合。	Keeps the local coordinate system. Check mounting faces, constraints and mates.
+SelectTheHolesToPopulate	请选择要放置的孔。	Select the holes to populate.
+ScanAFlatFaceOrCtrl	单选有孔的平面并扫描，或 Ctrl 多选圆边、孔壁后读取。	Scan a flat face or Ctrl-select circular edges or hole walls and click Read picks.
+Selected665	已选 	Selected 
+HolesSelectAndReadOneMounting	 个候选孔。请单选安装面并读取。	 holes. Select and read one mounting face.
+InsertBatch667	批量插入  ·  	Insert batch  ·  
+Pcs668	 件	 pcs
+AHoleIsSmallerThanThe	选中孔径小于螺杆直径，请核对选型。	A hole is smaller than the shank. Check part size.
+Candidates	 个候选  ·  去重后 	 candidates  ·  
+PositionsZ	 处   +Z 	 positions   +Z 
+ExcludeOuterEdgesBossesAndUnrelated	\n请排除外圆、凸台和无关孔。几何改变后需重读。	\nExclude outer edges, bosses and unrelated holes. Rescan after geometry changes.
+ExcelCSVCsv	Excel 可读 CSV|*.csv	Excel CSV|*.csv
+AssemblyChangedReadTheBOMAgain	装配内容变化，请重新读取明细。	Assembly changed. Read the BOM again.
+FileExistsChooseADifferentName	该文件已存在，请换一个文件名。	File exists. Choose a different name.
+Rows	 项  ·  	 rows  ·  
+UnlinkedGeometryInPart	零件内无链接几何	Unlinked geometry in part
+ReplaceOnly	仅替换 	Replace only 
+Original	\n原件 	\nOriginal 
+KeepOrigin	\n保留原点 	\nKeep origin 
+AndOrientationCheckMatesAndConstraints	 和方向。请复核配合及约束。	 and orientation. Check mates and constraints.
+ReplacedOneInstanceAndVerifiedIts	已替换 1 个实例并核对姿态，请检查后保存。	Replaced one instance and verified its pose. Review and save.
+AllPositionsAlreadyUseThisReference	同一引用已覆盖全部位置，未写入。	All positions already use this reference. Nothing added.
+Add684	新增 	Add 
+PcsSkip	 件，跳过 	 pcs, skip 
+Pcs686	 件。\n	 pcs.\n
+OnlyIdenticalReferencesAtTheSame	仅按相同引用原点去重。	Only identical references at the same origin are skipped.
+CheckThePartForExistingBodies	零件内请自行核对已有实体。	Check the part for existing bodies first.
+FirstPositions	\n前几处 	\nFirst positions 
+ConfirmThatUnrelatedHolesAreExcluded	\n请确认已排除非安装孔。	\nConfirm that unrelated holes are excluded.
+PcsReviewAndSave	 件，请检查后保存。	 pcs. Review and save.
+MountingPositionsChangedConfirmAgain	安装位置已变化，请重新确认。	Mounting positions changed. Confirm again.
+Place1100PartsWithin100000	单次放置 1–100 个孔，位置须在原点 100000 mm 内。	Place 1–100 parts within 100000 mm of the origin.
+NoHolesFoundScanAFlat	未找到圆孔，请选实际平面扫描，或按 Ctrl 多选圆边、圆柱孔壁后读取。	No holes found. Scan a flat face or Ctrl-select circular edges or cylindrical walls.
+ReadASavedAccessibleTopLevel	请重新读取已保存、可访问的顶层零件。	Read a saved, accessible top-level part again.
+DuplicateFilenameChangeSizeOrMaterial	新旧零件同名，请先更换规格或材料。	Duplicate filename. Change size or material first.
+PositionReferenceOrConfigurationChangedRead	原件位置、引用或配置已改变，请重新读取。	Position, reference or configuration changed. Read the seed again.
+EnabledChecksAtStartupAtMost	已开启。下次启动时检查，每 24 小时最多一次。	Enabled. Checks at startup, at most once every 24 hours.
+AutomaticChecksDisabledYouCanStill	已关闭自动检查。仍可手动检查。	Automatic checks disabled. You can still check manually.
+CannotSavePreferencesCheckProfilePermissions	无法保存偏好，请检查个人目录权限。	Cannot save preferences. Check profile permissions.
+CannotOpenBrowserVisit	无法启动浏览器，请访问 	Cannot open browser. Visit 
+CheckingGitHubReleases	正在查询 GitHub 正式版…	Checking GitHub releases…
+NewVersion	发现新版本 	New version 
+AvailableReviewChangesBeforeDownloading	，可查看说明并选择下载。	 available. Review changes before downloading.
+NoUpdateNeededLatestGitHubRelease	无需更新。GitHub 最新正式版为 	No update needed. Latest GitHub release is 
+CannotCheckNowTryAgainLater	暂时无法核对版本。请检查网络或稍后重试，离线功能不受影响。	Cannot check now. Try again later. Offline features remain available.
+ViewRelease	查看新版与下载	View release
+ZOUMA709	走马 	ZOUMA 
+AvailableViewDownload	 已发布  ·  查看与下载 ↗	 available  ·  View & download ↗
+LanguageLabel	语言 / Language	语言 / Language
+SystemDefault	跟随系统 / System default	跟随系统 / System default
+Simplified	简体中文	简体中文
+English	English	English
+LanguageTip	更改后，完全退出并重新打开走马即可生效，无需重启 CAD。	Restart ZOUMA to apply a change. CAD can stay open.
+LanguageSaved	已保存。请重启走马。 / Restart ZOUMA to apply.	Saved. Restart ZOUMA to apply. / 请重启走马。
+LanguageFailed	语言选项未保存，请检查个人目录权限。	Language not saved. Check profile folder permissions.
+Question	？\n	?\n
+Period	。	.
+AiEnglish	中文简短说明。	Reply concisely in English.
+ConfirmAction	确认	Confirm
+CancelAction	取消	Cancel
+CatAutoHelp	自动生成 Zouma011.CATScript，并尝试将下方目录添加到正在运行的 CATIA。	Create Zouma011.CATScript and add the folder below to the running CATIA session.
+CatFirstHelp	首次使用需手动将宏拖到工具栏。已有专用宏库可选「其他目录」。	Drag the macro to a toolbar once. Use Other folder for a custom library.
+CatVerify	检查并添加	Verify and add
+CatFileReady	文件已就绪	File ready
+CatFileHelp	可按 Alt + F8 查看宏，或点「检查并添加」核对目录。	Press Alt + F8 to find the macro or click Verify and add to check the folder.
+CatTestMacro	也可按 Alt + F8，选择 Zouma011.CATScript，点击「运行」。	Or press Alt + F8, select Zouma011.CATScript and click Run.
+CatSuccess	宏库已就绪。首次使用请在 CATIA 中拖出工具栏按钮。	Library ready. Drag the button to a toolbar once in CATIA.
+CatAdded	已添加到宏库	Library ready
+CatStartFirst	宏文件已生成。启动 CATIA 后点「检查并添加」。	Macro created. Start CATIA, then click Verify and add.
+CatMultiple	检测到多个 CATIA 会话。请在目标会话中手动添加下方目录。	Multiple CATIA sessions. Add this folder in the intended session.
+CatManual	宏文件已生成，未能确认宏库。请先在 CATIA 中查看目录列表。	File ready. Check the library list in CATIA before adding the folder.
+CatManualHelp	若未列出，复制目录，在 Alt + F8 → 宏库 → 目录 → 添加已有库 中粘贴。	If missing, copy the path and use Alt + F8 → Macro libraries → Directories → Add existing library.
+CatCopyFolder	复制目录	Copy path
+CatChooseFolder	其他目录…	Other folder…
+CatCopied	已复制宏库文件夹路径。	Macro folder path copied.
+CatRemoveNote	\n仅移除宏文件，保留 CATIA 中的目录设置和工具栏布局。	\nOnly the script is removed. CATIA library settings and toolbar layout are kept.

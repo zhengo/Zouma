@@ -22,10 +22,10 @@ partial class Desk {
   Button B(string n)=>Find<Button>(n);
   TextBlock Tt(string n)=>Find<TextBlock>(n);
   void On(string n,Action a)=>B(n).Click+=(sender,e)=>{
-    try{a();}catch(Exception ex){MessageBox.Show(form,ex.GetBaseException().Message,"走马",MessageBoxButton.OK,MessageBoxImage.Warning);}
+    try{a();}catch(Exception ex){MessageBox.Show(form,ex.GetBaseException().Message,Ui.T("ZOUMA151"),MessageBoxButton.OK,MessageBoxImage.Warning);}
   };
   void Open(string dir){
-   if(!Directory.Exists(dir))throw new DirectoryNotFoundException("目录不存在 "+dir);
+   if(!Directory.Exists(dir))throw new DirectoryNotFoundException(Ui.T("FolderNotFound")+dir);
    Process.Start("explorer.exe","\""+dir+"\"");
   }
   string Pick(string path,string label){
@@ -43,62 +43,46 @@ partial class Desk {
     Find<FrameworkElement>(name+"View").Visibility=active?Visibility.Visible:Visibility.Collapsed;
    }
    Find<ScrollViewer>("Scroll").ScrollToTop();B("SavePaths").Visibility=n=="Files"?Visibility.Visible:Visibility.Collapsed;
-   Message(n=="Cad"?"宏文件只负责启动面板。首次使用需在 CAD 内绑定按钮。":n=="Files"?"更改目录不会移动旧文件或重定向装配。":"若合 RUOHE 出品");
+   Message(n=="Cad"?Ui.T("MacrosLaunchThePanelAssignA"):n=="Files"?Ui.T("ChangingFoldersDoesNotMoveFiles"):Ui.T("ByRUOHE"));
   }
   foreach(string n in new[]{"Cad","Files","Updates","About"})On(n,()=>Tab(n));
-  string catDir=null;
+  CatMacroCard.Bind(form,profile,exe,path=>Pick(path,Ui.T("SelectARegisteredCATIAMacroFolder")+MacroInstall.Name),Message,CatLibrary.Register);
   void Info(string key,bool ready,bool conflict,string path){
-   var t=Tt(key+"Status");t.Text=conflict?"文件不一致":ready?"宏已就绪":"待配置";
+   var t=Tt(key+"Status");t.Text=conflict?Ui.T("FileMismatch"):ready?Ui.T("Ready"):Ui.T("NotSetUp");
    t.Foreground=Ink(conflict?"#9C492B":ready?"#007B70":"#697F91");
    Tt(key+"Path").Text=path;Tt(key+"Path").ToolTip=path;
    B(key+"Remove").IsEnabled=ready;
   }
   void Refresh(){
-   var own=MacroInstall.Registered(profile,exe);
-   catDir=own==""?MacroInstall.Suggest(profile):Path.GetDirectoryName(own);
-   string file=own!=""?own:Path.Combine(catDir,MacroInstall.Name);
-   bool ready=own!=""&&MacroInstall.Matches(file,exe);
-   Info("Cat",ready,!ready&&own!=""&&File.Exists(file),catDir==""?"请选择 CATIA 目录宏库":file);
-   B("CatOpen").IsEnabled=Directory.Exists(catDir);
-   B("CatMake").Content=ready?"更新宏":"写入目录宏库";
    bool swReady=SwFiles.Ready(exe);
    Info("Sw",swReady,!swReady&&File.Exists(SwFiles.Macro(exe)),SwFiles.Macro(exe));
    B("SwOpen").IsEnabled=Directory.Exists(SwFiles.Folder(exe));
-   B("SwMake").Content=swReady?"定位宏文件":"生成宏与图标";
+   B("SwMake").Content=swReady?Ui.T("LocateMacro"):Ui.T("CreateMacroIcon");
   }
-  On("CatMake",()=>{
-    string dir=Pick(catDir,"选择 CATIA 已添加的目录宏库，将写入 "+MacroInstall.Name);
-    if(dir==null)return;
-    MacroInstall.Install(profile,dir,exe);Refresh();Message("已写入宏库。请在 CATIA 中添加宏按钮。");
-  });
   On("SwMake",()=>{
     if(!SwFiles.Ready(exe)){SwFiles.Change(exe,false);Refresh();}
     Process.Start("explorer.exe","/select,\""+SwFiles.Macro(exe)+"\"");
-    Message("选择 Zouma010.swp，入口为 Zouma091.main。");
+    Message(Ui.T("SelectZouma011SwpAndMethodZouma091"));
   });
-  foreach(string key in new[]{"Cat","Sw"}){
-    On(key+"Open",()=>Open(key=="Cat"?catDir:SwFiles.Folder(exe)));
-    On(key+"Remove",()=>{
-     string path=key=="Cat"?MacroInstall.Registered(profile,exe):SwFiles.Macro(exe);
-     if(MessageBox.Show(form,"移除此版本的宏"+(key=="Sw"?"和图标":"")+"？\n"+path+"\n工具栏按钮需在 CAD 内移除。","走马",MessageBoxButton.OKCancel,MessageBoxImage.Question)!=MessageBoxResult.OK)return;
-     if(key=="Sw")SwFiles.Change(exe,true);else MacroInstall.Remove(profile,exe);
-     Refresh();Message("已移除宏，个人库和生成的零件保持原样。");
-    });
-  }
+  On("SwOpen",()=>Open(SwFiles.Folder(exe)));
+  On("SwRemove",()=>{
+   if(!Ui.Confirm(form,Ui.T("RemoveThisVersionSMacro")+Ui.T("AndIcon")+Ui.T("Question")+SwFiles.Macro(exe)+Ui.T("RemoveTheToolbarButtonInCAD"),Ui.T("ZOUMA151")))return;
+   SwFiles.Change(exe,true);Refresh();Message(Ui.T("MacroRemovedLibraryAndGeneratedParts"));
+  });
   var loc=Find<TextBox>("Location");loc.Text=data.Parts;
   var beside=Find<RadioButton>("Beside");beside.IsChecked=data.Beside;Find<RadioButton>("Fixed").IsChecked=!data.Beside;
   Tt("Profile").Text=profile;Tt("Account").Text="Windows  ·  "+Store.User;
-  Tt("Version").Text="走马  "+Assembly.GetExecutingAssembly().GetName().Version.ToString(2);
+  Tt("Version").Text=Ui.T("ZOUMA561")+Assembly.GetExecutingAssembly().GetName().Version.ToString(2);
   On("OpenProgram",()=>Open(Path.GetDirectoryName(exe)));
   On("OpenProfile",()=>Open(profile));
-  On("Choose",()=>loc.Text=Pick(loc.Text,"选择标准件库根目录")??loc.Text);
+  On("Choose",()=>loc.Text=Pick(loc.Text,Ui.T("SelectThePartsCatalogRootFolder"))??loc.Text);
   On("Default",()=>loc.Text=data.DefaultParts);
   On("SavePaths",()=>{
     if(!string.Equals(loc.Text,data.Parts,StringComparison.OrdinalIgnoreCase))data.SetParts(loc.Text);
     data.Beside=beside.IsChecked==true;
-    var msg=data.Beside?"已保存，装配零件跟随总成目录。":"已保存，装配直接引用标准件库。";
+    var msg=data.Beside?Ui.T("SavedPartsWillBeStoredBeside"):Ui.T("SavedAssembliesWillReferenceTheCatalog");
     Message(msg);Status(msg);
   });
-  Updates.Bind(form,profile);Tab("Cad");Refresh();form.ShowDialog();
+  Ui.Bind(form,profile);Updates.Bind(form,profile);Tab("Cad");Refresh();form.ShowDialog();
  }
 }

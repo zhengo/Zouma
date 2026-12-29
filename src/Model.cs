@@ -78,7 +78,7 @@ partial class Spec {
   if(!TextOK(name,80)||!Regex.IsMatch(code??"",@"\A[A-Z][A-Z0-9]{1,43}\z")||!TextOK(source,200)||!TextOK(standard,60)
     ||author!=null&&!TextOK(author,80)||asset!=null&&!Regex.IsMatch(asset,@"\A[A-F0-9]{64}\z")
     ||layers==null||layers.Count<1||layers.Count>48||layers.Any(t=>t==null||!t.Check()))
-    throw new InvalidDataException("条目格式或尺寸无效。代号用 2–44 位大写字母数字，形状、孔径及长度须在范围内。");
+    throw new InvalidDataException(Ui.T("InvalidItemOrDimensionsUseA"));
  }
  public string Key(){Defaults();return code+"R"+Store.Hash(Encoding.UTF8.GetBytes(Store.Json(new{code,name,standard,asset,layers,material,density,grams,format=3}))).Substring(0,10);}
  public string FileName()=>Key()+".CATPart";
@@ -91,7 +91,7 @@ class Family {
  public double length;
  public Spec own;
  public string Identity=>own?.Key()??id;
- public string Anchor=>id=="CYL"||id=="SET"?"原点位于螺头下表面中心，螺杆沿 −Z。":id=="TX"||id=="CSK"?"原点位于头顶面中心，螺杆沿 −Z。":own!=null?"使用库件原始坐标系。":id=="KEY"?"底面中心为原点，长度沿 Y 轴。":"底端面中心为原点，沿 +Z 拉伸。";
+ public string Anchor=>id=="CYL"||id=="SET"?Ui.T("OriginAtTheCenterUnderThe"):id=="TX"||id=="CSK"?Ui.T("OriginAtTheTopCenterOf"):own!=null?Ui.T("UsesTheOriginalPartCoordinateSystem"):id=="KEY"?Ui.T("OriginAtTheBottomCenterLength"):Ui.T("OriginAtTheBottomCenterExtrusion");
  public Family(string i,string n,string s,string g,string opts,double l=0,string desc=null) {
   id=i;label=n;gb=s;group=g;sizes=opts.Split(' ');length=l;note=desc??"参考公称尺寸 · 省略螺纹与倒角";
  }
@@ -115,8 +115,8 @@ class Family {
  };
  public Spec Make(int i,double L){
   if(own!=null)return own.Clone();
-  if(i<0||i>=sizes.Length)throw new Exception("请选择规格。");
-  if(length>0&&(!(L>=1&&L<=(id=="AL"?12000:1000))||Math.Abs(L-Math.Round(L,3))>1e-7))throw new Exception("长度范围 1–"+(id=="AL"?"12000":"1000")+" mm，最多三位小数。");
+  if(i<0||i>=sizes.Length)throw new Exception(Ui.T("SelectASize"));
+  if(length>0&&(!(L>=1&&L<=(id=="AL"?12000:1000))||Math.Abs(L-Math.Round(L,3))>1e-7))throw new Exception(Ui.T("LengthMustBe1")+(id=="AL"?"12000":"1000")+Ui.T("MmWithUpToThreeDecimals"));
   string size=sizes[i],mark=size+(length>0?"×"+F(L):"");
   string prefix=new Dictionary<string,string>{{"CYL","GB70P1"},{"SET","GB70P1WS"},{"CSK","GB70P3"},{"TX","GB2673P1"},{"NUT","GB6170"},{"PIN","GB119P1D"},{"KEY","GB1096A"},{"BRG","GB276B"}}.TryGetValue(id,out var k)?k:id;
   var s=new Spec{code=prefix+mark.Replace("×","X").Replace(".","P"),name=label+" "+mark,standard=gb,source=note};
@@ -128,7 +128,7 @@ class Family {
    double d=double.Parse(size.Substring(1));
    if(id=="NUT"){Add("六角螺母",new double[]{5.5,7,8,10,13,16}[i],new double[]{2.4,3.2,4.7,5.2,6.8,8.4}[i],d,"hex");}
    else {
-    if(L<d)throw new Exception("该螺钉长度需至少等于公称直径。");
+    if(L<d)throw new Exception(Ui.T("ScrewLengthMustBeAtLeast"));
     bool tx=id=="TX",cs=id=="CSK"||tx;
     double head=tx?new[]{5.5,8.4,9.3,11.3,15.8,18.3}[i]:cs?new[]{5.81,7.96,10.07,12.16,16.43,20.69}[i]:new[]{5.5,7,8,10,13,16}[i];
     double socket=tx?new[]{2.8,3.95,4.5,5.6,7.95,8.95}[i]:cs?new[]{2d,2.5,3,4,5,6}[i]:new[]{2.5,3,4,5,6,8}[i];
@@ -149,7 +149,7 @@ class Family {
     }
    }
   } else if(id=="PIN")Add("销",double.Parse(size),L);
-  else if(id=="KEY"){var a=Parse(size);if(L<=a[0])throw new Exception("键长须大于键宽。");Add("平键",a[0],a[1],0,"slot",L);}
+  else if(id=="KEY"){var a=Parse(size);if(L<=a[0])throw new Exception(Ui.T("KeyLengthMustExceedWidth"));Add("平键",a[0],a[1],0,"slot",L);}
   else if(id=="AL"){var a=Parse(size);Add("型材",a[0],L,a[0]*.2,"profile",a[1]);}
   else {
    var a=Parse(id=="BRG"?"10×26×8 12×28×8 15×32×9 17×35×10 20×42×12 10×30×9 12×32×10 15×35×11 17×40×12 20×47×14 25×52×15 30×62×16 35×72×17 40×80×18".Split(' ')[i]:size);
