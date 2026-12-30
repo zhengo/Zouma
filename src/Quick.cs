@@ -39,7 +39,7 @@ partial class Quick {
  TextBox Input(string id)=>C<TextBox>(id);
  Button B(string id)=>C<Button>(id);
  void Say(string id,string value){
-  var t=C<TextBlock>(id);t.Text=value;t.ToolTip=value;
+  var t=C<TextBlock>(id);if(t.Text==value)return;t.Text=value;t.ToolTip=value;
  }
  void Hint(string value,bool error=false){
   Say("Hint",value);C<TextBlock>("Hint").Foreground=Ink(error?"#AB4718":"#30536B");
@@ -49,7 +49,8 @@ partial class Quick {
  void On(string id,Action action)=>B(id).Click+=(s,e)=>{
   if(busy||!B(id).IsEnabled)return;
   try{
-   busy=true;db.ColorFailed=false;action();
+   busy=true;db.ColorFailed=false;db.InactiveCount=0;action();
+   if(db.InactiveCount>0)Hint(C<TextBlock>("Hint").Text+" "+Ui.F("InactiveComponents",db.InactiveCount),true);
    if(db.ColorFailed)Hint(C<TextBlock>("Hint").Text+" "+Ui.T("TintFailed"),true);
   }
   catch(OperationCanceledException ex){Hint(ex.Message);}
@@ -77,7 +78,7 @@ partial class Quick {
   On("Clear",Reset);B("Close").Click+=(s,e)=>window.Close();
   foreach(string id in new[]{"Hole","Face","Axis","Seed"})On(id,()=>Pick(id));
   On("Correct",FlipLast);On("DeleteLast",DeleteLast);On("Apply",Apply);
-  InitMount();InitScene();Reset();Mode(false);
+  InitCombined();InitMount();InitScene();Reset();Mode(false);
  }
  void ForgetTarget(){
   host=null;ClearReferences();
@@ -93,12 +94,12 @@ partial class Quick {
  }
  public void Mode(bool circle,bool lines=false,bool coordinates=false,string extra=""){
   if(AssemblyPage(extra)&&!InAssembly)return;
-  if(circle||coordinates||extra!=""){ForgetCorrection();correctedSide=null;}
+  if(circle||coordinates||extra!=""){C<CheckBox>("AddPattern").IsChecked=false;ForgetCorrection();correctedSide=null;}
   if((tool=="Batch")!=(extra=="Batch"))face=null;tool=extra;
   ring=circle;linear=lines;coords=coordinates;
   Show("HoleSection",!coords&&tool!="Swap");Show("CoordSection",coords);
   C<ScrollViewer>("Body").ScrollToTop();
-  Show("PlaceSection",!ring&&tool!="Bill");Show("RingSection",ring);Show("Linear",linear);Show("Circular",!linear);
+  Show("PlaceSection",!ring&&tool!="Bill");
   foreach(string id in new[]{"PlaceTab","CoordTab","RingTab","LineTab","BatchTab","SwapTab","BillTab"}){
    bool active=tool!=""?id==tool+"Tab":id==(coords?"CoordTab":!ring?"PlaceTab":linear?"LineTab":"RingTab");
    B(id).Background=Ink(active?"#1D415C":"#E6ECF2");B(id).Foreground=active?Brushes.White:Ink("#1C3A53");
@@ -133,8 +134,11 @@ partial class Quick {
     case "Seed":seed=Cad(()=>host.ReadSeed());break;case "Axis":axis=Cad(()=>host.Read(false));break;
    }
   }finally{Refresh();}
+  if(WithPattern&&hole!=null&&face!=null&&(id=="Hole"||id=="Face"))RevealParameters();
  }
+ int drawnCount=-1;
  void Draw(int n){
+  if(n==drawnCount)return;drawnCount=n;
   var dial=C<Canvas>("Dial");dial.Children.Clear();
   void Dot(double x,double y,double d,string fill,string stroke){
    var el=new Ellipse{Width=d,Height=d,Fill=Ink(fill),Stroke=Ink(stroke),StrokeThickness=1};
@@ -152,7 +156,7 @@ partial class Quick {
  }
  void Refresh(){
   if(changing)return;
-  MountUI();SeatUI();Show("SizeNotice",false);
+  MountUI();SeatUI();PatternUI();Show("SizeNotice",false);
   B("Apply").IsEnabled=B("Generate").IsEnabled=B("Copy").IsEnabled=false;
   Input("Pitch").IsEnabled=Input("Qty").Text.Trim()!="1";
   B("Hole").IsEnabled=B("Face").IsEnabled=!blocked&&family!=null;
@@ -161,19 +165,11 @@ partial class Quick {
   try{
    if(tool!=""){RefreshTools();return;}
    if(ring){
-    layout=null;
-    if(linear){
-     GridPlan();
-     if(seed==null){Hint(SeedHelp());return;}
-     layout.Plan(seed.frame,new Frame[0]);
-     Hint(Ui.T("CountIncludesTheSeedOccupiedPositions"));
-    }else{
-    if(!int.TryParse(Input("Total").Text,out total)||total<2||total>100){Draw(0);Say("Step","");throw new Exception(Ui.T("UseAWholeNumberFrom2"));}
-    Draw(total);Say("Step",Ui.F("StepUpToNew",360d/total,total-1));
-    if(seed==null||axis==null){Hint(seed==null?SeedHelp():Ui.T("SelectACylinderCircularEdgeOr"));return;}
-    layout=new Layout(axis,total);layout.Plan(seed.frame,new Frame[0]);
-    Hint(Ui.F("RadiusMm",seed.frame.Radius(axis))+(host.assembly?Ui.T("MeasuredFromSeedOrigin"):Ui.T("MeasuredFromSeedVolumeCenter")));
-    }
+    ReadLayout(linear);
+    if(seed==null){Hint(SeedHelp());return;}
+    if(layout==null){Hint(Ui.T("SelectACylinderCircularEdgeOr"));return;}
+    layout.Plan(seed.frame,new Frame[0]);
+    Hint(linear?Ui.T("CountIncludesTheSeedOccupiedPositions"):Ui.F("RadiusMm",seed.frame.Radius(axis))+(host.assembly?Ui.T("MeasuredFromSeedOrigin"):Ui.T("MeasuredFromSeedVolumeCenter")));
    }else{
     ReadPart();
     if(coords){
@@ -190,6 +186,7 @@ partial class Quick {
     if(hole!=null&&hole.dia>0&&spec.layers.First().label=="螺杆"&&hole.dia+.0001<spec.layers.First().width){
      Say("SizeText",Ui.F("ShankWarning",hole.dia,spec.layers.First().width));Show("SizeNotice",true);
     }
+    if(WithPattern)ReadLayout(ByLine);
     if(hole==null||face==null){Hint(CommandFirst?Ui.T(hole==null?"GuideHole":"GuideFace"):hole==null?Ui.T("SelectAHoleThenClickRead"):Ui.T("SelectAFaceNormalToThe"));return;}
     if(spec.code.StartsWith("GB70P1WS"))off-=spec.layers.FirstOrDefault(t=>t.label=="平垫")?.z??0;
     bool screw=spec.layers.First().label=="螺杆";
@@ -199,6 +196,11 @@ partial class Quick {
     ShowDirection(screw);
     if(usedHole==hole){
      Hint(Ui.T(correct!=null?"SeatRetained":"NextHole"));return;
+    }
+    if(WithPattern){
+     if(layout==null){Hint(Ui.T("SelectACylinderCircularEdgeOr"));return;}
+     Positions(pose,layout);Weight(layout.total);
+     Hint(Ui.F("CombinedSummary",layout.total));B("Apply").IsEnabled=!blocked;return;
     }
     Hint(Ui.T("Origin")+Frame.Fmt(pose.p)+(screw?" mm":Ui.T("MmPartZ")+Frame.Fmt(pose.z)));
    }
@@ -222,6 +224,7 @@ partial class Quick {
    Work(Ui.T("WorkingPlace"),()=>host.Insert(spec,qty,pitch,x,y,z,dest));
    Hint(Ui.T("Inserted")+qty+Ui.T("Into")+host.title+Ui.T("ReviewAndSave")+Record(dest));return;
   }
+  if(WithPattern){PlacePattern(dest);return;}
   Work(Ui.T("WorkingPlace"),()=>host.Place(spec,pose,dest));
   correct=(host as Host)?.Correction;removeLast=(host as Host)?.RemoveLast;
   if(correct!=null){

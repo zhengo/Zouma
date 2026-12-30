@@ -61,7 +61,7 @@ partial class Desk {
    foreach(string id in new[]{"Rho","FixedMass","Custom"})Field(id).TextChanged+=(a,b)=>{if(!changing&&id!="FixedMass")Field("FixedMass").Text="";Update(false);};
  }
  void LoadMaterials(Family f){
-   var part=f.own??f.Make(3,f.length);part.Defaults();
+   var part=f.own??f.Make(f.DefaultSize,f.length);part.Defaults();
    bool known=Spec.Choices.ContainsKey(part.material);
    Get<ComboBox>("Alloys").SelectedItem=known?part.material:"自定义";
    Field("Custom").Visibility=known?System.Windows.Visibility.Collapsed:System.Windows.Visibility.Visible;

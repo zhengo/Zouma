@@ -9,7 +9,7 @@ partial class FitCheck{
    string path=Path.GetFullPath(args.Length>1?"sfit.log":"fit.log");File.WriteAllText(path,root+"\r\n");
    void Log(string text)=>File.AppendAllText(path,text+"\r\n");
    try{
-    var s=Family.All()[0].Make(3,20);s.Defaults();
+    var s=Family.All()[0].Make(5,20);s.Defaults();
     Log(s.Title()+" "+s.Volume()+" mm3 "+s.Weight()+" g");
     if(args.Length>1){SwDemo(store,s,Log);return 0;}
     var c=new Catia(store);dynamic a=c.app,old=a.Documents.Count>0?a.ActiveDocument:null;

@@ -136,7 +136,7 @@ partial class Catia {
    if(!(volume>0&&area>0))throw new Exception(Ui.T("CannotReadBodyVolume"));
    return new Seed(item,new Frame(center),item.Name){volume=volume,area=area};
  }
- void PlaceVolumes(Spec s,int count,double pitch,V origin,Frame seat,List<Frame> batch,dynamic external){
+ void PlaceVolumes(Spec s,int count,double pitch,V origin,Frame seat,List<Frame> batch,dynamic external,HolePattern job){
    dynamic p=doc.Part,old=p.InWorkObject,body=null,group=null;
    dynamic root=null,parent=null;bool newRoot=false,newParent=false;
    int initial=p.Bodies.Count;
@@ -213,7 +213,14 @@ partial class Catia {
      if(TypeOf(placed)!="HybridShapeVolumeExplicit")throw new Exception(Ui.T("NoExplicitVolumeWasCreated"));
      Seed measured=MeasureSolid(doc,placed);
      solid.CheckCopy(measured,points[i]);Paint(placed,ActiveTint);
-     if(count==1&&seat!=null&&batch==null){
+     if(job!=null){
+      var occupied=new List<Seed>();
+      if(!Same(Locate(p.HybridBodies,measured,occupied),group))throw new Exception(Ui.T("FlipStale"));
+      var existing=occupied.Where(o=>measured.Similar(o)&&!Same(o.item,measured.item)).Select(o=>o.frame).ToList();
+      if(existing.Any(o=>(o.p-measured.frame.p).Length<.001))throw new Exception(Ui.T("OccupiedFirst"));
+      var plan=job.layout.Plan(measured.frame,existing);
+      job.count=1+(plan.Count==0?0:BodyCopies(measured,job.layout,plan));
+     }else if(count==1&&seat!=null&&batch==null){
       try{TrackVolume(parent,group,measured,seat);}catch{correct=null;removeLast=null;}
      }
     }
@@ -239,7 +246,7 @@ partial class Catia {
  static void Remove(dynamic doc,dynamic o){
    var sel=doc.Selection;sel.Clear();try{sel.Add(o);sel.Delete();}finally{sel.Clear();}
  }
- public string Insert(Spec s,int count,double pitch,double x,double y,double z,Frame seat=null,string approved=null,List<Frame> batch=null){
+ public string Insert(Spec s,int count,double pitch,double x,double y,double z,Frame seat=null,string approved=null,List<Frame> batch=null,HolePattern job=null){
    correct=null;removeLast=null;
    s.Validate();
    if(count<1||count>100||!(pitch>=0&&pitch<=100000)||count>1&&pitch==0&&batch==null||new[]{x,y,z}.Any(v=>!(Math.Abs(v)<=100000)))throw new Exception(Ui.T("CheckQuantity1100PitchAnd"));
@@ -262,7 +269,7 @@ partial class Catia {
       }
       doc.Product.Update();
       if(batch!=null)for(int j=0;j<count;j++)if(!batch[j].Same(Pose((dynamic)instances[j])))throw new Exception(Ui.T("PartMovedAfterUpdate"));
-      foreach(object inserted in instances)Paint(inserted,ActiveTint);
+      foreach(object inserted in instances)DisplayComponent(inserted);
       if(count==1&&seat!=null&&batch==null)TrackComponent(instances[0],seat);
       return file;
     }
@@ -271,7 +278,7 @@ partial class Catia {
       if(Store.Hash(File.ReadAllBytes(original))!=s.asset)throw new Exception(Ui.T("SourceChecksumFailed"));
       src=OpenFile(original,out owned);if(!owned)throw new Exception(Ui.T("CloseTheCatalogSourceBeforeRetrying"));
     }
-    PlaceVolumes(s,count,pitch,new V(x,y,z),seat,batch,src);
+    PlaceVolumes(s,count,pitch,new V(x,y,z),seat,batch,src,job);
     return s.Title();
    } catch(Exception ex){
      string error=ex.Message;

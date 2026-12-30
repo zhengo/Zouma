@@ -15,7 +15,7 @@ class Trials {
      var rows=Family.All();
      for(int j=0;j<rows.Count;j++){
       if(only>=0&&j!=only)continue;
-      if(kind=="Product"&&j>0)continue;Family f=rows[j];Spec s=f.Make(3,f.length);int n=j==0?3:1;
+      if(kind=="Product"&&j>0)continue;Family f=rows[j];Spec s=f.Make(f.DefaultSize,f.length);int n=j==0?3:1;
       try{
        string r=c.Insert(s,n,25,kind=="Part"?j%4*100:0,kind=="Part"?j/4*100:0,0);
        if(kind=="Product"){

@@ -51,8 +51,8 @@ static partial class ToolTrial{
     }
     var holes=c.Holes(true,out var plane);Log("axes "+string.Join(";",holes.Select(h=>h.Text)));
     var frames=Make(holes,plane);
-    var one=Family.All()[0].Make(3,20);one.Defaults();
-    var two=Family.All()[0].Make(3,30);two.Defaults();
+    var one=Family.All()[0].Make(5,20);one.Defaults();
+    var two=Family.All()[0].Make(5,30);two.Defaults();
     var first=c.Batch(one,frames,c.Destination(one));
     Need(c.Vacant(first,frames).Count==0,"no repeated holes");
     dynamic item=((object[])d.GetComponents(true)).First(o=>((dynamic)o).GetPathName()==first);

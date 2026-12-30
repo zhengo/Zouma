@@ -70,7 +70,7 @@ partial class Quick {
  string SeedLabel()=>Ui.T(host==null?"SeedUnknown":host.assembly?"SeedComponent":sw?"SeedSolid":"SeedVolume");
  string SeedHelp()=>Ui.F(CommandFirst?"GuidePickSeed":"GuideReadSeed",SeedLabel());
  void ClearReferences(){
-  ForgetCorrection();usedHole=null;correctedSide=null;Input("MountName").Clear();
+  C<CheckBox>("AddPattern").IsChecked=false;ForgetCorrection();usedHole=null;correctedSide=null;Input("MountName").Clear();
   ClearTools();hole=face=axis=null;seed=null;pose=null;layout=null;selected=new Datum3[3];
   Say("SwapName","");Say("SwapPose","");
   if(pointFromCAD){

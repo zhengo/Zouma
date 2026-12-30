@@ -35,6 +35,37 @@ partial class Desk {
    Click("SwapTab");Click("BillTab");Click("SwapRead");Click("BillRead");
    Need(!Visible("BillSection")&&!Visible("SwapSection")&&last==null,"hidden command guard");
    Need(Visible("BatchTab")&&Visible("Preselected")!=sw,"common");
+  void PatternScenarios(){
+    var option=Find<CheckBox>("AddPattern");
+    void Toggle(bool value){option.IsChecked=value;option.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));}
+    var kind=Find<ComboBox>("PatternKind");
+    var step=Find<TextBox>("Pitch1");
+    int before=model.writes;
+    Click("Hole");Click("Face");Toggle(true);
+    Need(!Btn("Apply").IsEnabled&&!Visible("SeedRow")&&Visible("Circular"),"axis required");
+    Click("Axis");Need(!Btn("Apply").IsEnabled,"axis through first hole");
+    model.center=true;Click("Axis");model.center=false;
+    Need(Btn("Apply").IsEnabled&&last==(sw?null:"Axis"),"axis picked");
+    Snap(w,sw?"swcombined.png":"combined.png");
+    Click("Apply");Need(model.writes==before+1&&model.lastCount==6&&!Btn("Apply").IsEnabled&&option.IsChecked==false,"place full ring");
+    Click("Hole");Toggle(true);kind.SelectedIndex=1;
+    step.Text="0";Need(!Btn("Apply").IsEnabled,"zero pitch");step.Text="30";
+    Click("Apply");Need(model.lastCount==4&&model.writes==before+2,"place row");
+    Click("Hole");Toggle(true);
+    var two=Find<CheckBox>("Two");two.IsChecked=true;
+    Find<ComboBox>("Dir2").SelectedIndex=0;Need(!Btn("Apply").IsEnabled,"parallel");
+    Find<ComboBox>("Dir2").SelectedIndex=1;
+    var n=Find<TextBox>("N2");n.Text="30";Need(!Btn("Apply").IsEnabled,"max 100");n.Text="3";
+    Snap(w,sw?"swcombinedGrid.png":"combinedGrid.png");
+    Click("Apply");Need(model.lastCount==12&&model.writes==before+3,"place grid");
+    two.IsChecked=false;step.Text="35";kind.SelectedIndex=0;
+    Click("Clear");Click("Hole");Click("Face");Toggle(true);
+    Click("RingTab");Need(Visible("SeedRow")&&!Visible("PatternRow")&&!Btn("Apply").IsEnabled,"standalone seed required");
+    Click("PlaceTab");Need(option.IsChecked==false,"no sticky pattern");
+    Click("Clear");last=null;model.writes=before;log("Combined: ring, row, grid, same-axis/parallel/limits rejected; tabs preserved "+sw+" OK");
+  }
+  PatternScenarios();
+
    Click("Hole");Click("Face");Need(Btn("Apply").IsEnabled&&last==(sw?null:"Face"),"hole and face");
    Click("Clear");Snap(w,sw?"swpart.png":"catpart.png");Click("Face");
    if(!sw){

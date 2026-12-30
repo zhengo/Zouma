@@ -99,10 +99,12 @@ class Family {
  static string F(double n)=>n.ToString("0.###",CultureInfo.InvariantCulture);
  static string D(double n)=>F(n).Replace(".","P");
  static double[] Parse(string line)=>line.Split('×').Select(n=>double.Parse(n,CultureInfo.InvariantCulture)).ToArray();
+ public int DefaultSize=>(id=="CYL"||id=="SET")?Array.IndexOf(sizes,"M6"):Math.Min(3,sizes.Length-1);
+ const string cylinder="M2 M2.5 "+bolts;
  const string bolts="M3 M4 M5 M6 M8 M10";
  public static List<Family> All()=>new List<Family>{
-  new Family("CYL","内六角圆柱头螺钉","GB/T 70.1-2008","紧固件",bolts,20),
-  new Family("SET","圆柱头螺钉 · 平弹垫","GB/T 70.1-2008 组合","紧固件",bolts,25,"含平垫与弹垫 · 弹垫按压平环简化，组合件按一个料号"),
+  new Family("CYL","内六角圆柱头螺钉","GB/T 70.1-2008","紧固件",cylinder,20),
+  new Family("SET","圆柱头螺钉 · 平弹垫","GB/T 70.1-2008 组合","紧固件",cylinder,25,"含平垫与弹垫 · 弹垫按压平环简化，组合件按一个料号"),
   new Family("CSK","内六角沉头螺钉","GB/T 70.3-2023","紧固件",bolts,20,"长度含头部 · 90° 锥面，省略圆角及螺纹"),
   new Family("TX","内梅花沉头螺钉","GB/T 2673.1-2025","紧固件",bolts,20,"内六角花形 · 长度含头部，槽形近似"),
   new Family("NUT","1 型六角螺母","GB/T 6170-2015","紧固件",bolts,0,"按公称直径留孔 · 无螺纹、倒角"),
@@ -125,15 +127,15 @@ class Family {
     s.layers.Add(new Layer{label=tag,width=w,depth=dep,height=h,shape=form,hole=hole,bore=bore,z=z,top=top,cut=cut});z+=h;
   }
   if(size.StartsWith("M")){
-   double d=double.Parse(size.Substring(1));
+   double d=double.Parse(size.Substring(1),CultureInfo.InvariantCulture);
    if(id=="NUT"){Add("六角螺母",new double[]{5.5,7,8,10,13,16}[i],new double[]{2.4,3.2,4.7,5.2,6.8,8.4}[i],d,"hex");}
    else {
     if(L<d)throw new Exception(Ui.T("ScrewLengthMustBeAtLeast"));
     bool tx=id=="TX",cs=id=="CSK"||tx;
-    double head=tx?new[]{5.5,8.4,9.3,11.3,15.8,18.3}[i]:cs?new[]{5.81,7.96,10.07,12.16,16.43,20.69}[i]:new[]{5.5,7,8,10,13,16}[i];
-    double socket=tx?new[]{2.8,3.95,4.5,5.6,7.95,8.95}[i]:cs?new[]{2d,2.5,3,4,5,6}[i]:new[]{2.5,3,4,5,6,8}[i];
+    double head=tx?new[]{5.5,8.4,9.3,11.3,15.8,18.3}[i]:cs?new[]{5.81,7.96,10.07,12.16,16.43,20.69}[i]:new[]{3.8,4.5,5.5,7,8,10,13,16}[i];
+    double socket=tx?new[]{2.8,3.95,4.5,5.6,7.95,8.95}[i]:cs?new[]{2d,2.5,3,4,5,6}[i]:new[]{1.5,2,2.5,3,4,5,6,8}[i];
     double h=tx?new[]{1.65,2.7,2.7,3.3,4.65,5}[i]:cs ? .62*d : d;
-    double t=tx?new[]{.7,1.14,1.12,1.39,2.15,2.41}[i]:cs?new[]{1.1,1.5,1.9,2.2,3,3.6}[i]:new[]{1.3,2,2.5,3,4,5}[i];
+    double t=tx?new[]{.7,1.14,1.12,1.39,2.15,2.41}[i]:cs?new[]{1.1,1.5,1.9,2.2,3,3.6}[i]:new[]{1,1.1,1.3,2,2.5,3,4,5}[i];
     z=-L;Add("螺杆",d,cs?L-h:L);
     if(cs){
      double slope=(head-d)/2;
@@ -142,10 +144,10 @@ class Family {
      var rim=s.layers.Last();rim.hole=socket;rim.bore=tx?"star":"hex";rim.cut=t;
     } else Add("圆柱头",head,h,socket,bore:"hex",cut:t);
     if(id=="SET"){
-     double flat=new[]{.5,.8,1,1.6,1.6,2}[i],spring=new[]{.8,1,1.3,1.6,2.1,2.5}[i];
+     double flat=new[]{.3,.5,.5,.8,1,1.6,1.6,2}[i],spring=new[]{.5,.65,.8,1,1.3,1.6,2.1,2.5}[i];
      z=-spring-flat;
-     Add("平垫",new double[]{7,9,10,12,16,20}[i],flat,new[]{3.2,4.3,5.3,6.4,8.4,10.5}[i]);
-     Add("弹垫",new[]{5.5,7.6,9.2,11.8,14.8,18.1}[i],spring,new[]{3.1,4.1,5.1,6.1,8.1,10.2}[i]);
+     Add("平垫",new double[]{5,6,7,9,10,12,16,20}[i],flat,new[]{2.2,2.7,3.2,4.3,5.3,6.4,8.4,10.5}[i]);
+     Add("弹垫",new[]{3.1,3.9,5.5,7.6,9.2,11.8,14.8,18.1}[i],spring,new[]{2.1,2.6,3.1,4.1,5.1,6.1,8.1,10.2}[i]);
     }
    }
   } else if(id=="PIN")Add("销",double.Parse(size),L);

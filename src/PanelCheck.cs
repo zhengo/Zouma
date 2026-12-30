@@ -10,7 +10,7 @@ partial class Desk {
  sealed partial class ModelDouble:IPanelHost {
   public bool current=true;
   public double bore=9;
-  public bool measuredBore;
+  public bool measuredBore,center;
   public int writes,lastCount;
   public bool swFile;
   public string title=>assembly?(swFile?"Test.SLDASM":"Test.CATProduct"):(swFile?"Test.SLDPRT":"Test.CATPart");
@@ -22,6 +22,7 @@ partial class Desk {
   public void Verify(){if(!current)throw new InvalidOperationException("文档已切换");}
   public Datum3 Read(bool plane){
    if(plane)return new Datum3(15*Frame.Z,Frame.Z,"plane");
+   if(center)return new Datum3(25*Frame.X,Frame.Z,"axis");
    var hole=new Datum3(5*Frame.X,Frame.Z,"hole",bore);
    if(measuredBore){hole.end1=5*Frame.X;hole.end2=hole.end1+15*Frame.Z;}
    return hole;
@@ -61,6 +62,8 @@ partial class Desk {
   q.TestHost=model;
   FieldOf("Search").Text="6204";Need(Menu("Option").SelectedItem.ToString()=="6204","bearing lookup");
   FieldOf("Search").Text="40X40x750";Need(Menu("Option").SelectedItem.ToString()=="40×40"&&FieldOf("Len").Text=="750","profile lookup");
+  FieldOf("Search").Text="M2.5x8";Need(Menu("Option").SelectedItem.ToString()=="M2.5"&&Label("FileName").StartsWith("GB70P1M2P5X8R"),"M2.5 lookup");
+  FieldOf("Search").Text="M2x6";Need(Menu("Option").SelectedItem.ToString()=="M2"&&Label("FileName").StartsWith("GB70P1M2X6R"),"M2 lookup");
   FieldOf("Search").Text="M8×35";Need(Menu("Option").SelectedItem.ToString()=="M8"&&FieldOf("Len").Text=="35","bolt lookup");
   Press("ClearSearch");Press("CoordTab");Need(Enabled("Apply"),"coordinates");
   Menu("Group").SelectedItem="紧固件";FieldOf("Search").Text="70.1";Need(Menu("PartType").Items.Count==2,"filter standard");
@@ -149,7 +152,7 @@ partial class Desk {
   Need(pick.Items.Count==2&&pick.Items.Cast<string>().Any(v=>v.Contains("测试 CAT")),"CAT attachment");
   ((ComboBox)native.window.FindName("Platform")).SelectedIndex=1;
   Need(pick.Items.Count==2&&pick.Items.Cast<string>().Any(v=>v.Contains("测试 SW")),"SW attachment");native.window.Close();
-  log("83 panel choices / default and saved platform / panel + swpanel + macro / native platform filtering OK");
+  log("87 panel choices / default and saved platform / panel + swpanel + macro / native platform filtering OK");
   log("panel / library hide and return X and button / revision / retained valid + invalid drafts / no results / coordinate guards / material / macro mode switch and restored document guard OK");
  }
 }

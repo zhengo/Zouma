@@ -126,8 +126,8 @@
         <Path Data="M44,1 H89 V9 H44 Z M44,21 H89 V29 H44 Z" Fill="#C9D9E0"/>
         <Path Data="M44,0 V30" Stroke="#008574" StrokeThickness="1.5"/>
         <Canvas Name="SectionBolt" Width="88" Height="30" RenderTransformOrigin="0.5,0.5">
-         <Path Data="M32,6 H44 V24 H32 L30,22 V8 Z M44,11 H74 L78,15 L74,19 H44 Z" Fill="#224965"/>
-         <Path Data="M30,12 H36 V18 H30 Z" Fill="#FFB156"/>
+         <Path Data="M32,6 H44 V24 H32 L30,22 V8 Z M44,11 H74 L78,15 L74,19 H44 Z" Fill="#7EA5BD" Stroke="#112F46" StrokeThickness="1.1"/>
+         <Path Data="M30,12 H36 V18 H30 Z" Fill="#FFB156" Stroke="#17374A" StrokeThickness="0.8"/>
         </Canvas>
        </Canvas>
        <TextBlock Name="DirectionText" VerticalAlignment="Center" TextWrapping="Wrap"/>
@@ -135,10 +135,17 @@
      </Border>
      </StackPanel>
     </StackPanel>
+    <Border Name="PatternRow" Margin="0,5,0,6" Background="#E3F1F0" Padding="9,5" CornerRadius="5">
+     <DockPanel MinHeight="23">
+      <CheckBox Name="AddPattern" FontWeight="SemiBold" Foreground="#005E58" VerticalAlignment="Center" Content="@@WithPattern@@" Margin="0,0,12,0"/>
+      <TextBlock Name="PatternNote" Foreground="#46646B" VerticalAlignment="Center" Text="@@FirstHoleNote@@" TextWrapping="Wrap"/>
+      <ComboBox Name="PatternKind" SelectedIndex="0" Visibility="Collapsed"><ComboBoxItem Content="@@Circular@@"/><ComboBoxItem Content="@@Linear@@"/></ComboBox>
+     </DockPanel>
+    </Border>
     <StackPanel Name="RingSection" Visibility="Collapsed">
      <CheckBox Name="Linked" Content="@@LinkedPattern@@" IsChecked="True" Visibility="Collapsed" ToolTip="@@LinkedTip@@" Margin="0,0,0,6"/>
      <TextBlock Name="PatternGuide" Text="@@SelectAnAssemblyInstanceOrGeometry@@" Margin="0,0,0,8" TextWrapping="Wrap"/>
-     <DockPanel Margin="0,0,0,6"><Button Name="Seed" Width="100" Content="@@ReadSeed@@"/><TextBlock Name="SeedText" Style="{StaticResource line}"/></DockPanel>
+     <DockPanel Name="SeedRow" Margin="0,0,0,6"><Button Name="Seed" Width="100" Content="@@ReadSeed@@"/><TextBlock Name="SeedText" Style="{StaticResource line}"/></DockPanel>
      <StackPanel Name="Linear">
      <Separator Margin="0,1,0,7"/>
      <StackPanel Name="Direction1" Margin="0,1,0,8">

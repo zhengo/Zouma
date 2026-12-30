@@ -34,7 +34,7 @@ partial class Quick {
   int n=NumberOf(1),m=second?NumberOf(2):1;
   layout=new Layout(u,n,Pitch(1),v,m,second?Pitch(2):0);
   int count=n*m;
-  Say("GridInfo",(second?Ui.F("Pcs",n,m,count):Ui.F("OneWayPcs",n))+Ui.F("UpToNew",count-1));
+  Say("GridInfo",(second?Ui.F("Pcs",n,m,count):Ui.F("OneWayPcs",n))+(WithPattern?"":Ui.F("UpToNew",count-1)));
   double strideX=126d/(n-1),strideY=second?66d/(m-1):0;
   double size=Min(13,Min(strideX,second?strideY:18)*.76);
   for(int j=0;j<m;j++)for(int i=0;i<n;i++){

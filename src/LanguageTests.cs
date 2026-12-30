@@ -110,7 +110,14 @@ partial class Desk {
   }
   find.Text="M6x20";model.bore=3.4;Press("Hole");Press("Face");
   Need(TextAt("SizeText").Contains(en?"smaller":"小于")&&TextAt("SizeText").Contains("3.4"),"inline size");
-  Shot(w,"Warning");Press("Apply");Need(model.writes==3,"hole direct write");
+  Shot(w,"Warning");
+  var add=(CheckBox)w.FindName("AddPattern");add.IsChecked=true;add.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
+  model.center=true;Press("Axis");model.center=false;
+  Need(ButtonAt("Apply")==Ui.T("PlacePattern")&&((Button)w.FindName("Apply")).IsEnabled,"combined");
+  Shot(w,"Combined");
+  ((ComboBox)w.FindName("PatternKind")).SelectedIndex=1;Shot(w,"CombinedGrid");
+  add.IsChecked=false;add.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
+  Press("Apply");Need(model.writes==3,"hole direct write");
   find.Clear();
   if(capture)Dialog(w,"Library",owner=>{
     Shot(owner,"Library");

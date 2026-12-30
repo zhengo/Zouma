@@ -90,7 +90,7 @@ partial class Desk{
    if(store.RecordResult(spec,sw,src)==""||File.ReadAllText(path)!="edited")throw new Exception("conflict");
   }
   if(File.ReadAllLines(Path.Combine(store.Parts,"零件索引.csv")).Length!=3)throw new Exception("index duplicate");
-  log("2 platforms / 11 families / 83 specs / project reference preserved / verified copy / index deduplication / conflict OK");
+  log("2 platforms / 11 families / 87 specs / project reference preserved / verified copy / index deduplication / conflict OK");
  }
 }
 #endif

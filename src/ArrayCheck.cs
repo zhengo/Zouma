@@ -11,7 +11,7 @@ class ArrayCheck{
   File.WriteAllText(log,root+"\r\n");void Log(string text)=>File.AppendAllText(log,text+"\r\n");
   try{
    if(!sw&&args.Length>2){V5.session=PanelSession.Accept(args[2]);System.Threading.Thread.Sleep(350);}
-   var store=new Store(root);var spec=Family.All()[0].Make(3,20);
+   var store=new Store(root);var spec=Family.All()[0].Make(5,20);
    var solid=sw?new Solid(store):null;
    dynamic app=sw?solid.app:V5.Connect();
    foreach(bool assembly in new[]{false,true}){

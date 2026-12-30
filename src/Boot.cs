@@ -13,8 +13,8 @@ using System.Threading.Tasks;
 
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly:System.Reflection.AssemblyVersion("0.11.0.0")]
-[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 Fix 5")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix5")]
+[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 Fix 6")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix6")]
 [assembly:System.Reflection.AssemblyCompany("若合 RUOHE")]
 [assembly:System.Reflection.AssemblyProduct("走马 ZOUMA")]
 class Boot{
@@ -48,6 +48,8 @@ class Boot{
 #if CHECKS
    profileRoot=LanguageTests.Root??profileRoot;
 #endif
+   // Small WPF viewports do not need a second hardware rendering context alongside CAD.
+   RenderOptions.ProcessRenderMode=System.Windows.Interop.RenderMode.SoftwareOnly;
    Ui.Start(profileRoot);
    if(args.Length==2&&args[0]=="--install-macro"){
     try{MacroInstall.Install(MacroInstall.Profile,args[1],System.Reflection.Assembly.GetExecutingAssembly().Location);return 0;}
@@ -173,7 +175,17 @@ partial class Desk {
    var legacy=new Store(Path.Combine(root,"legacy03"));int imported=legacy.Import("Legacy03.v5lib",m=>true);
    if(imported<1)throw new Exception("0.3 legacy package");Log("0.3 package migrated: "+imported);
   }
-  var item=specs[3];
+  var item=specs.Single(o=>o.code=="GB70P1M6X20");
+  foreach(var family in Family.All().Take(2)){
+   if(family.sizes[family.DefaultSize]!="M6")throw new Exception("default");
+   for(int j=0;j<2;j++){
+    Spec mini=family.Make(j,6);
+    var head=mini.layers[1];
+    if(mini.layers[0].width!=2+j*.5||head.hole!=1.5+j*.5||head.width!=(j==0?3.8:4.5)||head.cut!=(j==0?1:1.1))throw new Exception("mini screw");
+    if(family.id=="SET"&&Math.Abs(mini.layers[2].z+(j==0?.8:1.15))>1e-6)throw new Exception("mini washers");
+   }
+  }
+  Log("M2 / M2.5 with and without washers, default M6 OK");
   if(Math.Abs(item.Weight()-7.62842331264627)>1e-7)throw new Exception("Mass");
   d.Get<ComboBox>("Alloys").SelectedItem="304 不锈钢";
   if(d.active.Key()==item.Key()||d.active.density!=7.9)throw new Exception("Alloy");
@@ -222,7 +234,7 @@ partial class Desk {
     d.w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>{
       var owner=d.w.OwnedWindows.Cast<Window>().Single();Snap(owner,ai?"ai.png":"edit.png");owner.Close();
     }));
-    d.Editor(ai?specs[3]:null,ai);d.w.Hide();
+    d.Editor(ai?item:null,ai);d.w.Hide();
   }
   d.w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>{
    var owner=d.w.OwnedWindows.Cast<Window>().Single();

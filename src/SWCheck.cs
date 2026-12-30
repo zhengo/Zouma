@@ -10,9 +10,9 @@ static class SWCheck {
   void Log(string m)=>File.AppendAllText(file,m+"\r\n");
   try{
    db.Beside=false;var sw=new Solid(db);Log("SW "+sw.app.RevisionNumber()+" "+db.Root);
-   var rows=Family.All();var s=rows[0].Make(3,20);
+   var rows=Family.All();var s=rows[0].Make(rows[0].DefaultSize,20);
    {foreach(var f in rows){
-    try{var b=sw.Build(f.Make(3,f.length));var values=(double[])b.GetMassProperties(1);Log(f.id+" "+values[3]*1e9);}
+    try{var b=sw.Build(f.Make(f.DefaultSize,f.length));var values=(double[])b.GetMassProperties(1);Log(f.id+" "+values[3]*1e9);}
     catch(Exception e){Log("FAIL "+f.id+" "+e.Message);}
    }
    foreach(int k in new[]{1,2}){

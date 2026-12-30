@@ -10,7 +10,7 @@ using System.Windows.Controls;
 partial class Quick {
  List<Family> catalog,visible;
  Family family;
- string FileName=>sw?spec.Key()+".SLDPRT":spec.FileName();
+ string FileName=>drawn+(sw?".SLDPRT":".CATPart");
  static string F(double value)=>value.ToString(CultureInfo.InvariantCulture);
  static string Normalize(string value)=>(value??"").Replace(" ","").Replace("×","X").Replace("*","X").ToUpperInvariant();
  void InitPicker(){
@@ -105,10 +105,10 @@ partial class Quick {
   if(family==null){Refresh();return;}
   changing=true;
   var f=family;
-  Box("Option").ItemsSource=f.sizes;Box("Option").SelectedIndex=Math.Min(3,f.sizes.Length-1);
+  Box("Option").ItemsSource=f.sizes;Box("Option").SelectedIndex=f.DefaultSize;
   Show("LenRow",f.length>0);Say("LenLabel",f.id=="CSK"||f.id=="TX"?Ui.T("Overall"):f.id=="AL"?Ui.T("Cut"):Ui.T("Length"));
   Input("Len").Text=F(f.length);ApplySize();
-  baseline=f.own?.Clone()??f.Make(3,f.length);baseline.Defaults();
+  baseline=f.own?.Clone()??f.Make(f.DefaultSize,f.length);baseline.Defaults();
   Box("Material").ItemsSource=Spec.Choices.Keys.Concat(new[]{"自定义"}).ToList();
   bool custom=!Spec.Choices.ContainsKey(baseline.material);
   Box("Material").SelectedItem=custom?"自定义":baseline.material;Show("CustomRow",custom);
@@ -121,7 +121,17 @@ partial class Quick {
   if(changing)return;
   changing=true;Input("FixedMass").Clear();changing=false;Refresh();
  }
+ Family renderedFamily;
+ int renderedOption;
+ string renderedLength,renderedMaterial,renderedDensity,renderedWeight;
+ bool renderedPlatform;
  void ReadPart(){
+  int option=Box("Option").SelectedIndex;
+  string len=Input("Len").Text,material=Input("Custom").Text,density=Input("Rho").Text,grams=Input("FixedMass").Text;
+  if(spec!=null&&family!=null&&family==renderedFamily&&option==renderedOption&&len==renderedLength&&
+    material==renderedMaterial&&density==renderedDensity&&grams==renderedWeight&&sw==renderedPlatform){
+   B("Generate").IsEnabled=B("Copy").IsEnabled=true;Weight(1);return;
+  }
   spec=null;Show("Tiny",false);
   foreach(string id in new[]{"Mass","FileName","PartInfo","Anchor"})Say(id,"");
   if(family==null)throw new Exception(visible.Count>0?Ui.T("SelectAPartType"):(string)Box("Group").SelectedItem=="我的库"&&db.Items.Count==0?Ui.T("MyLibraryIsEmptyAddOr"):Ui.T("TryAnotherCategoryOrQueryOnly"));
@@ -133,6 +143,8 @@ partial class Quick {
   if(s.asset!=null&&s.sw!=sw)throw new Exception(Ui.T("SwitchToTheCADPlatformFor"));
   string key=s.Key();
   if(key!=drawn){preview.Render(s,true);drawn=key;}
+  renderedFamily=family;renderedOption=option;renderedLength=len;renderedMaterial=material;
+  renderedDensity=density;renderedWeight=grams;renderedPlatform=sw;
   spec=s;Show("Tiny",true);
   Say("Anchor",family.Anchor);
   Say("PartInfo",Ui.PartName(family,s.name)+"  ·  "+Ui.PartInfo(family,s.source));

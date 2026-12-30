@@ -88,7 +88,7 @@ partial class Catia {
     }
     if(added.Count>0)doc.Product.Update();
     for(int i=0;i<added.Count;i++)if(!plan[i].Same(Pose((dynamic)added[i])))throw new Exception(Ui.T("PoseChangedAfterUpdate"));
-    foreach(object v in added)Paint(v,ActiveTint);
+    foreach(object v in added)DisplayComponent(v);
     return added.Count;
    }catch(Exception e){
     try{for(int i=added.Count-1;i>=0;i--)Remove(doc,added[i]);}catch{throw new Exception(e.Message+Ui.T("RollbackIncompleteInspectNewInstances"));}throw;

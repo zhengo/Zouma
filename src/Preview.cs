@@ -20,7 +20,12 @@ class Preview {
    lights.Children.Add(new DirectionalLight(Color.FromRgb(210,219,233),new Vector3D(.55,.55,-1)));
    lights.Children.Add(new DirectionalLight(Color.FromRgb(132,154,180),new Vector3D(-.94,-.32,.4)));
    lights.Children.Add(new DirectionalLight(Color.FromRgb(84,91,112),new Vector3D(.1,-1,-.25)));
-   view.Children.Add(new ModelVisual3D{Content=lights});
+   lights.Freeze();view.Children.Add(new ModelVisual3D{Content=lights});
+   var ink=new MaterialGroup();
+   ink.Children.Add(new DiffuseMaterial(Brushes.Black));
+   ink.Children.Add(new EmissiveMaterial(new SolidColorBrush(Color.FromRgb(26,54,77))));
+   ink.Freeze();outline.Material=ink;outline.BackMaterial=ink;
+   view.Children.Add(new ModelVisual3D{Content=outline});
    Point start=default;
    view.MouseLeftButtonDown+=(s,e)=>{start=e.GetPosition(view);view.CaptureMouse();};
    view.MouseMove+=(s,e)=>{if(!view.IsMouseCaptured)return;var now=e.GetPosition(view);face=false;az-=(now.X-start.X)*.012;el=Max(-1.56,Min(1.56,el+(now.Y-start.Y)*.012));start=now;Camera();};
@@ -28,12 +33,57 @@ class Preview {
    view.MouseWheel+=(s,e)=>{zoom=Max(.04,Min(6,zoom*Pow(.85,e.Delta/120.0)));Camera();};
    view.SizeChanged+=(s,e)=>Camera();
  }
+ // Orthographic edge strips are depth-tested by WPF. Draw actual rims,
+ // corners and the two silhouettes of a cylinder, never tessellation seams.
+ readonly GeometryModel3D outline=new GeometryModel3D();
+ readonly List<Action<Vector3D,Action<Point3D,Point3D>>> contours=new List<Action<Vector3D,Action<Point3D,Point3D>>>();
+ void Border(Layer part,List<Point> a,List<Point> b,double z,double end,string shape){
+  if(a.Count==0)return;
+  var lo=a.Select(p=>new Point3D(part.x+p.X,part.y+p.Y,z)).ToArray();
+  var hi=b.Select(p=>new Point3D(part.x+p.X,part.y+p.Y,end)).ToArray();
+  var normals=new Vector3D[lo.Length];
+  for(int i=0;i<lo.Length;i++)
+   normals[i]=Vector3D.CrossProduct(lo[(i+1)%lo.Length]-lo[i],hi[i]-lo[i]);
+  contours.Add((dir,line)=>{
+   bool corners=shape=="hex"||shape=="rect"||shape=="profile";
+   for(int i=0;i<lo.Length;i++){
+    int j=(i+1)%lo.Length;
+    line(lo[i],lo[j]);line(hi[i],hi[j]);
+    if(corners||(Vector3D.DotProduct(normals[i],dir)>0)!=(Vector3D.DotProduct(normals[j],dir)>0))
+     line(lo[j],hi[j]);
+   }
+  });
+ }
+ void Edges(Vector3D dir){
+  if(contours.Count==0)return;
+  // A collapsed or just updated viewport has no measured width until layout.
+  double px=cam.Width/(view.ActualWidth>=1?view.ActualWidth:79);
+  double radius=px*(view.ActualWidth<150?.57:.49);
+  var mesh=new MeshGeometry3D();
+  var points=new Point3DCollection();var indices=new Int32Collection();
+  void Line(Point3D p,Point3D q){
+   var normal=Vector3D.CrossProduct(dir,q-p);
+   if(normal.LengthSquared<1e-15)return;
+   normal.Normalize();
+   var u=normal*radius;var v=Vector3D.CrossProduct(normal,dir)*radius*.38;
+   p+=dir*px*.17-v;q+=dir*px*.17+v;
+   int k=points.Count;
+   points.Add(p-u);points.Add(q-u);points.Add(q+u);points.Add(p+u);
+   indices.Add(k);indices.Add(k+1);indices.Add(k+2);
+   indices.Add(k);indices.Add(k+2);indices.Add(k+3);
+  }
+  foreach(var contour in contours)contour(dir,Line);
+  mesh.Positions=points;mesh.TriangleIndices=indices;mesh.Freeze();outline.Geometry=mesh;
+ }
+
+
  void Camera(){
    var dir=new Vector3D(Cos(el)*Cos(az),Cos(el)*Sin(az),Sin(el));
    double distance=Max(scale,1)*4;
    cam.Position=center+dir*distance;cam.LookDirection=-dir;cam.UpDirection=face?new Vector3D(0,1,0):new Vector3D(0,0,1);
    cam.NearPlaneDistance=.001;cam.FarPlaneDistance=distance*3;
-   cam.Width=Max(.01,(face?span:scale)*Max(1,view.ActualWidth/Max(1,view.ActualHeight))*zoom*1.23);
+   cam.Width=Max(.01,(face?span:scale)*Max(1,view.ActualWidth/Max(1,view.ActualHeight))*zoom*1.17);
+   Edges(dir);
  }
  public void Reset(bool end=false){face=end;az=end?-Math.PI/2:-1.06;el=end?Math.PI/2:.59;zoom=1;Camera();}
  static void Tri(MeshGeometry3D m,Point3D a,Point3D b,Point3D c) {
@@ -68,12 +118,16 @@ class Preview {
   }
  }
  public void Render(Spec s,bool reset){
-   scene.Children.Clear();s.Validate();
+   scene.Children.Clear();s.Validate();contours.Clear();outline.Geometry=null;
    foreach(var t in s.layers){
     double end=t.z+t.height;
     var low=Layer.Ring(t.shape,t.width,t.depth);var high=t.top>0?Layer.Ring(t.shape,t.top):low;
     var inner=t.hole>0?Layer.Ring(t.bore,t.hole):new List<Point>();
     var none=new List<Point>();
+    if(view.IsHitTestVisible&&s.layers.Count<=12){
+     Border(t,low,high,t.z,end,t.shape);
+     Border(t,inner,inner,t.cut>0?end-t.cut:t.z,end,t.bore);
+    }
     var mesh=new MeshGeometry3D();
     Wall(mesh,low,high,t.z,end,false);Wall(mesh,inner,inner,t.cut>0?end-t.cut:t.z,end,true);
     bool underSocket=t.top>0&&s.layers.Any(q=>q.cut>q.height&&Abs(q.z-end)<.00001);
@@ -85,7 +139,8 @@ class Preview {
     var color=t.label=="平垫"||t.label=="弹垫"?Color.FromRgb(203,156,85):s.code.StartsWith("SEAL")?Color.FromRgb(55,69,84):Color.FromRgb(150,174,197);
     mat.Children.Add(new DiffuseMaterial(new SolidColorBrush(color)));
     mat.Children.Add(new SpecularMaterial(new SolidColorBrush(Color.FromRgb(122,139,158)),36));
-    scene.Children.Add(new GeometryModel3D(mesh,mat){BackMaterial=mat,Transform=new TranslateTransform3D(t.x,t.y,0)});
+    var model=new GeometryModel3D(mesh,mat){BackMaterial=mat,Transform=new TranslateTransform3D(t.x,t.y,0)};
+    model.Freeze();scene.Children.Add(model);
    }
    var b=scene.Bounds;center=new Point3D(b.X+b.SizeX/2,b.Y+b.SizeY/2,b.Z+b.SizeZ/2);
    span=Max(b.SizeX,b.SizeY);scale=Sqrt(b.SizeX*b.SizeX+b.SizeY*b.SizeY+b.SizeZ*b.SizeZ);

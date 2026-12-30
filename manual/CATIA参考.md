@@ -21,8 +21,11 @@
 
 ## 尺寸与功能边界
 
-- 内六角圆柱头 M3–M10 按 [GB/T 70.1-2008](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=AA481BA038B2F9CE68879E6B087F4F73) 系列。平弹垫组合为同一零件，平垫及压平弹垫为参考环。原点在头下，螺杆指向 −Z。
+- 内六角圆柱头 M2、M2.5、M3、M4、M5、M6、M8、M10 按 [GB/T 70.1-2008](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=AA481BA038B2F9CE68879E6B087F4F73) 系列。平弹垫组合为同一零件，平垫及压平弹垫为参考环。原点在头下，螺杆指向 −Z。
 - 内六角沉头参考 [GB/T 70.3-2023 尺寸表](https://www.globalfastener.com/standards/detail.php?sid=MjQ4NDY%3D)。梅花沉头参考 [GB/T 2673.1-2025](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=9EA5472E7902A3BA4E13AB704BDC606F) 与[尺寸手册](https://www.kidrd.com/fastener-handbook/)。总长含头，原点在头顶。驱动槽、过渡、螺纹为简化表达。
 - [六角螺母](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=BDDE5AF77AC2FBC2D194289F10C69A4B)、[圆柱销](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=A232516C9A38BDB5380B71213BD276C5)、[普通平键](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=AF989792A444C725A4F3FFB90F183772)、[深沟球轴承](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E58A2862B90502BB3A7EF18F835504BD) 选取常用系列。轴承以外径、孔径和宽度表示。
 - 轴封、轴用卡箍、铝型材按参考外形布置，缺少密封唇、锁紧件、精确槽型及内部筋板。允许输入非优选长度。不能据此认定符合标准或可直接采购、加工。
 - CATIA 接口依据见 [HybridShapeFactory](https://catiadesign.org/_doc/V5Automation/generated/interfaces/GSMInterfaces/interface_HybridShapeFactory_27734.htm) 和 [工具栏宏](https://catiadesign.org/_doc/V5Automation/online/CAAScdInfUseCases/CAAInfAddingMacroInToolbar.htm)。对话接口见 [Codex App Server](https://developers.openai.com/codex/app-server/)。
+
+
+小规格参考 [GB/T 70.1 尺寸表](https://m.wqjgj.cn/product/luoding/neiliujiao/2479.html) 和[垫圈尺寸表](https://www.kidrd.com/fastener-handbook/)。M2、M2.5 头径分别为 3.8、4.5 mm，内六角对边分别为 1.5、2 mm。螺纹、倒角和弹垫开口按选型用途简化，具体以采购图纸为准。

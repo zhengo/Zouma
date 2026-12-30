@@ -17,8 +17,8 @@ static partial class ToolTrial {
    a.DisplayFileAlerts=false;
    a.Visible=false;
    a.RefreshDisplay=false;
-   var one=Family.All()[0].Make(3,20);one.Defaults();
-   var two=Family.All()[0].Make(3,30);two.Defaults();
+   var one=Family.All()[0].Make(5,20);one.Defaults();
+   var two=Family.All()[0].Make(5,30);two.Defaults();
    var frames=new[]{new Frame(new V(72,-6,40)){x=-Frame.Z,y=Frame.Y,z=Frame.X},new Frame(new V(72,12,8.823)){x=-Frame.Z,y=Frame.Y,z=Frame.X}}.ToList();
    Note("start CATPart");
    d=a.Documents.Add("Part");

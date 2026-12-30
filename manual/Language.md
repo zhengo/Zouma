@@ -36,7 +36,13 @@
 2. When you see **Library ready**, press Alt+F8 in CATIA and run Zouma011.CATScript. To add a toolbar button, open Tools → Customize → Commands → Macros and drag the script to your toolbar once.
 3. If you see **File ready**, click **Verify and add** with CATIA open. If needed, click **Copy path**. In the target CATIA session, use Alt+F8 → Macro libraries → Directories. If the folder is missing, choose Add existing library and paste the path.
 
-## Fix 5 · Direction and placement in CATIA
+## Fix 6 · Insert and pattern
+
+Select the first hole and mounting face. Check Pattern and choose a circular or linear layout. For a circle pick a separate center axis. For a grid enable the second direction and enter the two counts and pitches. The count includes the first hole. Click Insert and pattern once. To work with an existing part, use the separate pattern tabs.
+
+CATIA activates the new leaf occurrences without changing the assembly opening preference. Inactive older items stay inactive. Both socket head cap screw families now include M2 and M2.5.
+
+## Direction and placement in CATIA
 
 Check the active document and dimensions before inserting. Quick assembly commands run immediately. A small bore triggers an inline warning for single inserts. Batch placement still blocks undersized holes.
 

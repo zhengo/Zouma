@@ -73,7 +73,7 @@ partial class Desk {
      var row=new DockPanel();
      var thumb=new Viewport3D{Width=36,Height=38,Margin=new Thickness(0,0,9,0),IsHitTestVisible=false};
      if(f.own==null){
-       var tiny=new Preview(thumb);tiny.Render(f.Make(3,f.id=="AL"?60:f.length),true);
+       var tiny=new Preview(thumb);tiny.Render(f.Make(f.DefaultSize,f.id=="AL"?60:f.length),true);
        row.Children.Add(thumb);
      }else row.Children.Add(new TextBlock{Text=f.own.asset==null?"◇":"▣",FontSize=23,Width=45,VerticalAlignment=VerticalAlignment.Center,Foreground=Ink("#007E72")});
      var info=new StackPanel{VerticalAlignment=VerticalAlignment.Center};
@@ -88,7 +88,7 @@ partial class Desk {
    else{current=null;Text("Title").Text=Ui.T("NoMatchingParts");Text("Category").Text=Ui.Label(filter);Text("Std").Text=Ui.T("ChooseAnotherCategoryOrSelectAdd");Update(true);}
  }
  void SelectFamily(Family f){
-   changing=true;current=f;LoadMaterials(f);Size.ItemsSource=f.sizes;Size.SelectedIndex=Math.Min(3,f.sizes.Length-1);
+   changing=true;current=f;LoadMaterials(f);Size.ItemsSource=f.sizes;Size.SelectedIndex=f.DefaultSize;
    Field("Length").Text=f.length.ToString();Get<StackPanel>("LengthGroup").Visibility=f.length>0?Visibility.Visible:Visibility.Collapsed;
    Btn("Edit").Visibility=f.own!=null?Visibility.Visible:Visibility.Collapsed;
    Text("SizeLabel").Text=f.own!=null?Ui.T("PartCode"):f.id=="AL"?Ui.T("SectionWH"):f.id=="BRG"?Ui.T("BearingCode"):f.id=="KEY"?Ui.T("WidthHeight"):f.id=="SEAL"||f.id=="CLP"?Ui.T("IDODWidth"):Ui.T("NominalDiameter");

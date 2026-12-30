@@ -39,8 +39,8 @@ static partial class ToolTrial {
    Need(found.Count(h=>Math.Abs(h.dia-6.6)<.01)==6,"scanned face");
    multi=found;plane=flat;
    var frames=Make(multi,plane);
-   var one=Family.All()[0].Make(3,20);one.Defaults();
-   var two=Family.All()[0].Make(3,30);two.Defaults();
+   var one=Family.All()[0].Make(5,20);one.Defaults();
+   var two=Family.All()[0].Make(5,30);two.Defaults();
    string first=c.Batch(one,frames,c.Destination(one));
    Need(c.Vacant(first,frames).Count==0,"no repeated holes");
    d.Selection.Clear();d.Selection.Add(d.Product.Products.Item(2));

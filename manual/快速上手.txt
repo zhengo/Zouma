@@ -1,8 +1,10 @@
-走马 ZOUMA 0.11 Fix 5    /    CATIA V5 + SOLIDWORKS
+走马 ZOUMA 0.11 Fix 6    /    CATIA V5 + SOLIDWORKS
 若合 RUOHE 出品
 
 切换语言 / Language    设置 → 语言 / Language。选择后完全退出并重开走马。
 Choose Settings → Language. Restart ZOUMA to apply. See manual/Language.html.
+
+按孔放置可勾选「同时阵列」，以首孔为原件，输入含首件的数量后点「插入并阵列」。
 
 完整解压后，双击 Zouma.exe。请把整套文件放在方便长期使用、允许写入的目录。
 无需安装器。只有添加 CAD 工具栏按钮时才需要以下设置。
