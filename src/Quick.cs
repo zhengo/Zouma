@@ -75,7 +75,7 @@ partial class Quick {
   On("CoordTab",()=>Mode(false,false,true));
   On("LineTab",()=>Mode(true,true));
   On("PlaceTab",()=>Mode(false));On("RingTab",()=>Mode(true));
-  On("Clear",Reset);B("Close").Click+=(s,e)=>window.Close();
+  On("Clear",()=>{if(correct==null){Reset();return;}ForgetCorrection();hole=usedHole=null;correctedSide=null;seatMode=0;Refresh();});B("Close").Click+=(s,e)=>window.Close();
   foreach(string id in new[]{"Hole","Face","Axis","Seed"})On(id,()=>Pick(id));
   On("Correct",FlipLast);On("DeleteLast",DeleteLast);On("Apply",Apply);
   InitCombined();InitMount();InitScene();Reset();Mode(false);
@@ -94,8 +94,9 @@ partial class Quick {
  }
  public void Mode(bool circle,bool lines=false,bool coordinates=false,string extra=""){
   if(AssemblyPage(extra)&&!InAssembly)return;
-  if(circle||coordinates||extra!=""){C<CheckBox>("AddPattern").IsChecked=false;ForgetCorrection();correctedSide=null;}
+  if(circle||coordinates||extra!=""){seatMode=0;ForgetCorrection();correctedSide=null;}
   if((tool=="Batch")!=(extra=="Batch"))face=null;tool=extra;
+  Show("OtherTools",extra!="");
   ring=circle;linear=lines;coords=coordinates;
   Show("HoleSection",!coords&&tool!="Swap");Show("CoordSection",coords);
   C<ScrollViewer>("Body").ScrollToTop();
@@ -122,7 +123,7 @@ partial class Quick {
   try{ConnectHost();Request("Read"+i);selected[i]=Cad(()=>host.Read(false));}finally{Refresh();}
  }
  void Pick(string id){
-  if(id=="Hole"||id=="Face"){ForgetCorrection();correctedSide=null;}
+  if(id=="Hole"||id=="Face"){if(GroupAction)seatMode=0;ForgetCorrection();correctedSide=null;}
   switch(id){
    case "Hole":usedHole=null;hole=null;break;case "Face":face=null;if(tool=="Batch")batchPlane=null;break;
    case "Seed":seed=null;break;case "Axis":axis=null;break;
@@ -195,11 +196,13 @@ partial class Quick {
     pose=Frame.Seat(hole,face,ReverseSeat,off);
     ShowDirection(screw);
     if(usedHole==hole){
-     Hint(Ui.T(correct!=null?"SeatRetained":"NextHole"));return;
+     if(GroupAction){Weight(placedCount);Hint(Ui.F("CompactResult",placedCount));}
+     else Hint(Ui.T(correct!=null?"SeatRetained":"NextHole"));
+     return;
     }
     if(WithPattern){
      if(layout==null){Hint(Ui.T("SelectACylinderCircularEdgeOr"));return;}
-     Positions(pose,layout);Weight(layout.total);
+     Positions(pose,layout);Weight(layout.total);B("Apply").Content=Ui.F("QuickInsert",layout.total);
      Hint(Ui.F("CombinedSummary",layout.total));B("Apply").IsEnabled=!blocked;return;
     }
     Hint(Ui.T("Origin")+Frame.Fmt(pose.p)+(screw?" mm":Ui.T("MmPartZ")+Frame.Fmt(pose.z)));

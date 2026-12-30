@@ -31,14 +31,17 @@ partial class Desk {
    void Need(bool ok,string msg){if(!ok)throw new Exception("scene "+sw+" "+msg+" "+Txt("Hint"));}
    string last=null;model.pick=k=>{last=k;return true;};
    Need(!Visible("SwapTab")&&!Visible("BillTab"),"offline");
+   Click("Other");Need(Visible("OtherTools"),"tools open");
+   Click("ToggleSearch");Need(Visible("Filters"),"filters open");
+   Click("MaterialButton");Need(Visible("More")&&Find<Expander>("More").IsExpanded,"material opens");
+   Click("MaterialButton");Need(!Visible("More"),"material closes");
+   Click("ToggleSearch");Click("Other");Need(!Visible("OtherTools")&&!Visible("Filters"),"tools close");
    Click("Connect");Need(Txt("DocKind")==Ui.T("ScenePart")&&!Visible("SwapTab")&&!Visible("BillTab")&&!Btn("SwapRead").IsEnabled,"part");
    Click("SwapTab");Click("BillTab");Click("SwapRead");Click("BillRead");
    Need(!Visible("BillSection")&&!Visible("SwapSection")&&last==null,"hidden command guard");
    Need(Visible("BatchTab")&&Visible("Preselected")!=sw,"common");
   void PatternScenarios(){
-    var option=Find<CheckBox>("AddPattern");
-    void Toggle(bool value){option.IsChecked=value;option.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));}
-    var kind=Find<ComboBox>("PatternKind");
+    void Toggle(bool value)=>Click(value?"Seat1":"Seat0");
     var step=Find<TextBox>("Pitch1");
     int before=model.writes;
     Click("Hole");Click("Face");Toggle(true);
@@ -47,21 +50,21 @@ partial class Desk {
     model.center=true;Click("Axis");model.center=false;
     Need(Btn("Apply").IsEnabled&&last==(sw?null:"Axis"),"axis picked");
     Snap(w,sw?"swcombined.png":"combined.png");
-    Click("Apply");Need(model.writes==before+1&&model.lastCount==6&&!Btn("Apply").IsEnabled&&option.IsChecked==false,"place full ring");
-    Click("Hole");Toggle(true);kind.SelectedIndex=1;
+    Click("Apply");Need(model.writes==before+1&&model.lastCount==6&&!Btn("Apply").IsEnabled&&Visible("PatternRow"),"place full ring");
+    Click("Hole");Click("Seat2");
     step.Text="0";Need(!Btn("Apply").IsEnabled,"zero pitch");step.Text="30";
     Click("Apply");Need(model.lastCount==4&&model.writes==before+2,"place row");
-    Click("Hole");Toggle(true);
+    Click("Hole");Click("Seat3");
     var two=Find<CheckBox>("Two");two.IsChecked=true;
     Find<ComboBox>("Dir2").SelectedIndex=0;Need(!Btn("Apply").IsEnabled,"parallel");
     Find<ComboBox>("Dir2").SelectedIndex=1;
     var n=Find<TextBox>("N2");n.Text="30";Need(!Btn("Apply").IsEnabled,"max 100");n.Text="3";
     Snap(w,sw?"swcombinedGrid.png":"combinedGrid.png");
     Click("Apply");Need(model.lastCount==12&&model.writes==before+3,"place grid");
-    two.IsChecked=false;step.Text="35";kind.SelectedIndex=0;
+    two.IsChecked=false;step.Text="35";Click("Seat0");
     Click("Clear");Click("Hole");Click("Face");Toggle(true);
     Click("RingTab");Need(Visible("SeedRow")&&!Visible("PatternRow")&&!Btn("Apply").IsEnabled,"standalone seed required");
-    Click("PlaceTab");Need(option.IsChecked==false,"no sticky pattern");
+    Click("PlaceTab");Need(Visible("PatternRow"),"no sticky pattern");
     Click("Clear");last=null;model.writes=before;log("Combined: ring, row, grid, same-axis/parallel/limits rejected; tabs preserved "+sw+" OK");
   }
   PatternScenarios();

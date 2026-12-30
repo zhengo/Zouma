@@ -134,7 +134,7 @@ partial class Solid {
   if(!SwObject.Same(app.ActiveDoc,target)){var e=new OutInt();app.ActivateDoc3(target.GetTitle(),false,1,e);}
   if(!SwObject.Same(app.ActiveDoc,target))throw Fail(Ui.T("TargetWindowChangedInsertionStopped"));
  }
- public string Insert(Spec s,int n,double pitch,double x,double y,double z,Frame seat=null,string approved=null,List<Frame> batch=null){
+ public string Insert(Spec s,int n,double pitch,double x,double y,double z,Frame seat=null,string approved=null,List<Frame> batch=null,List<object> tracked=null){
   s.Validate();
   if(!SwObject.Same(app.ActiveDoc,target)||target==null)throw Fail(Ui.T("TargetChangedConfirmAgain"));
   if(n<1||n>100||!(pitch>=0&&pitch<=100000)||n>1&&pitch==0&&batch==null||new[]{x,y,z}.Any(v=>!(Math.Abs(v)<=100000)))throw Fail(Ui.T("CoordinatesQuantityOrPitchOutOf"));
@@ -177,6 +177,7 @@ partial class Solid {
    foreach(object v in created)Paint(v,assembly);
    target.GraphicsRedraw2();
    if(assembly&&batch!=null)for(int j=0;j<n;j++)if(!batch[j].Same(Pose((dynamic)created[j])))throw Fail(Ui.T("InstancePositionOrOrientationChanged"));
+   tracked?.AddRange(created);
    return file??s.name;
   }catch(Exception ex){
    bool clean=true;

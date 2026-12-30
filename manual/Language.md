@@ -36,9 +36,11 @@
 2. When you see **Library ready**, press Alt+F8 in CATIA and run Zouma011.CATScript. To add a toolbar button, open Tools → Customize → Commands → Macros and drag the script to your toolbar once.
 3. If you see **File ready**, click **Verify and add** with CATIA open. If needed, click **Copy path**. In the target CATIA session, use Alt+F8 → Macro libraries → Directories. If the folder is missing, choose Add existing library and paste the path.
 
-## Fix 6 · Insert and pattern
+## Fix 7 · Compact panel and group correction
 
-Select the first hole and mounting face. Check Pattern and choose a circular or linear layout. For a circle pick a separate center axis. For a grid enable the second direction and enter the two counts and pitches. The count includes the first hole. Click Insert and pattern once. To work with an existing part, use the separate pattern tabs.
+Use Ctrl+F for search and categories. Open Material & files for mass and file settings. Use ••• for batch holes, CATIA preselection and the assembly-only Replace and BOM tools.
+
+Select the first hole and mounting face. Choose Single, Circle, Linear or Grid. For a circle pick a separate center axis. For a grid enter the two counts and pitches. The count includes the first hole. Click Insert once. Use Flip group to reverse the new parts along their own axes. Delete group retains the references and settings. Next hole ends correction. Correct before making other edits. CATPart rebuilds the group, so feature references change. SOLIDWORKS group edits have not been verified on live models. To work with an existing part, use the separate pattern tabs.
 
 CATIA activates the new leaf occurrences without changing the assembly opening preference. Inactive older items stay inactive. Both socket head cap screw families now include M2 and M2.5.
 

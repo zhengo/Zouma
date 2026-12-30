@@ -1,5 +1,5 @@
 key	zh-Hans	en
-ZOUMA011QuickAssembly	走马 ZOUMA 0.11 Fix 6  ·  快速装配	ZOUMA 0.11 Fix 6  ·  Quick assembly
+ZOUMA011QuickAssembly	走马 ZOUMA 0.11 Fix 7  ·  快速装配	ZOUMA 0.11 Fix 7  ·  Quick assembly
 Library	库管理	Library
 AddEditModelWithAIImport	新增、编辑、AI 建模、导入和导出库件	Add, edit, model with AI, import or export parts
 ZOUMAQuickAssembly	走马 ZOUMA    /    快速装配	ZOUMA    /    Quick assembly
@@ -71,7 +71,7 @@ OrangeSeed	橙色为原件 · 示意	Orange = seed
 ReadAxis69	读取阵列轴	Read axis
 TotalIncludingSeed	整圈总数（含原件）	Total including seed
 OrangeSeed71	橙色为原件	Orange = seed
-ZOUMA011Settings	走马 ZOUMA 0.11 Fix 6  ·  设置	ZOUMA 0.11 Fix 6  ·  Settings
+ZOUMA011Settings	走马 ZOUMA 0.11 Fix 7  ·  设置	ZOUMA 0.11 Fix 7  ·  Settings
 RUOHEZOUMA	若合  RUOHE    /    走马	RUOHE    /    ZOUMA
 ZOUMA	走马 ZOUMA	ZOUMA
 CADShortcuts	CAD 入口	CAD shortcuts
@@ -375,7 +375,7 @@ MinimumPitchIs001Mm	间距至少 0.01 mm，倒序请勾选反向。	Minimum pitc
 Pcs	{0} × {1} = {2} 件	{0} × {1} = {2} pcs
 OneWayPcs	单向 {0} 件	One way · {0} pcs
 UpToNew	\n最多新增 {0} 件	\nUp to {0} new
-ZOUMA011CATIAShortcut	走马 ZOUMA 0.11 Fix 6  ·  CATIA 入口	ZOUMA 0.11 Fix 6  ·  CATIA shortcut
+ZOUMA011CATIAShortcut	走马 ZOUMA 0.11 Fix 7  ·  CATIA 入口	ZOUMA 0.11 Fix 7  ·  CATIA shortcut
 CheckTheZOUMAExecutableAndMacro	请检查走马程序和所选宏库目录。	Check the ZOUMA executable and macro library folder.
 RemoveTheShortcutFromThePrevious	本版入口已在其他宏库中。请先移除旧入口，再改用新目录。\n	Remove the shortcut from the previous library before changing folders.\n
 AScriptWithThisNameDiffers	已有同名脚本，内容与上次安装记录不符，未覆盖。\n	A script with this name differs from the installed copy. File preserved.\n
@@ -815,3 +815,36 @@ OmittedPositions	 已跳过 {0} 个已有位置。	 Skipped {0} occupied positio
 CombinedSummary	预计共 {0} 件，含当前孔。	{0} positions including this hole.
 OccupiedFirst	首件位置已有相同体积，请用独立阵列选择原件。	This location already has a matching volume. Use a separate pattern command.
 InactiveComponents	{0} 件未能激活显示，请右键该件，选「展示 → 激活端节点」，不要重复插入。	Could not activate {0} component(s). Use Representation → Activate Terminal Node on each. Do not insert again.
+SeatSingle	单件	Single
+SeatCircle	圆周	Circle
+SeatLine	直线	Linear
+SeatGrid	双向	Grid
+FixGroup	整组翻转	Flip group
+RemoveGroup	删除本组	Delete group
+OnlyGroup	只处理本次新增的 {0} 件，不含已有件。	Only the {0} new items are affected.
+KeepPattern	已删除本组。保留孔位、方向与阵列参数，可直接重插。	Group deleted. References, direction and layout retained.
+GroupFlipped	已翻转本组 {0} 件，原有件未修改。	Flipped {0} new items. Existing items unchanged.
+GroupStale	阵列或文档已变化，已停止。请在模型中核对本组。	The model or pattern has changed. Check the group in CAD.
+GroupFailed	请检查本组状态，避免重复插入。	Check this group in CAD before inserting again.
+GroupNotTracked	无法安全跟踪本组，请在 CAD 中调整。	This group cannot be tracked safely. Edit in CAD.
+PickMode	选择方式及更多命令	Selection options and more commands
+PartSearch	分类和搜索零件	Filter and search parts
+SeatOffset	偏移	Offset
+ShortMount	归属	Host
+MiniSelect	选取	Pick
+DirectionFromCAD	从 CAD 读取方向	Read direction from CAD
+ParamFlip	反向	Rev.
+CmdCompact	当前装配命令	Current command
+ShortPitch	间距 mm	Pitch mm
+ShortRead	读取	Read
+ShortInfo	安装基准	Mounting
+SeatNext	下一孔	Next hole
+StopEdit	变更文档、重新定位或切换操作后，将结束本次纠正。	Changing documents, references or commands ends correction.
+QuickInsert	插入并阵列 · {0} 件	Insert {0} parts
+ShortLib	库管理	Library
+MiniReset	清除定位	Reset
+ShortFile	材料与文件	Material & files
+ShortAssembly	走马 ZOUMA	ZOUMA
+CompactResult	已插入 {0} 件。翻转和删除只影响本组。	Inserted {0}. Flip or delete this group only.
+DirectionParts	方向	Axis
+HandSlot	仅移动本次新增项，已占位置不会重新分配。	Only new items move. Occupied positions stay unchanged.

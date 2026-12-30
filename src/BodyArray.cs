@@ -57,7 +57,7 @@ partial class Catia {
    s.VisProperties.SetShow(1);
   }finally{s.Clear();}
  }
- int BodyCopies(Seed seed,Layout layout,List<Frame> plan){
+ int BodyCopies(Seed seed,Layout layout,List<Frame> plan,HolePattern job=null){
   CheckDoc();
   dynamic p=doc.Part,h=p.HybridShapeFactory,old=p.InWorkObject;
   object owner=Locate(p.HybridBodies,seed,null);
@@ -107,7 +107,7 @@ partial class Catia {
      dynamic angular=pat.AngularRepartition;
      string name=p.Parameters.GetNameToUseInRelation(angular.InstancesCount);
      dynamic rule=p.Relations.CreateFormula("Zouma360","",angular.AngularSpacing,"360deg / "+name);
-     added.Add(rule);
+     added.Add(rule);if(job!=null)job.formula=rule;
     }
     p.Update();
     if((layout.circle&&!(bool)pat.RadialAlignment)||group.HybridShapes.Count!=before+supportCount+1||!Same(pat.ItemToCopy,seed.item))
@@ -182,7 +182,7 @@ partial class Solid {
   seed.Verify(list.FirstOrDefault(s=>SwObject.Same(s.item,seed.item)));
   return layout.Plan(seed.frame,list.Where(seed.Similar).Select(s=>s.frame));
  }
- int BodyCopies(Seed seed,Layout layout,List<Frame> plan){
+ int BodyCopies(Seed seed,Layout layout,List<Frame> plan,HolePattern job=null){
    var made=new List<object>();
    try{
     dynamic original=seed.item.Copy();

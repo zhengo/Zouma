@@ -62,7 +62,7 @@ partial class Quick {
     (Normalize(Ui.PartInfo(f,f.label)+"|"+Ui.PartInfo(f,f.gb)+"|"+f.label+"|"+f.gb+"|"+f.Identity+"|"+string.Join("|",f.sizes)).Contains(query)||MatchSize(f,query,out _)>=0)).ToList();
   int index=family==null?-1:visible.FindIndex(f=>f.Identity==family.Identity);
   changing=true;
-  Box("PartType").ItemsSource=visible.Select(f=>Ui.PartInfo(f,f.label)+"   ·   "+(f.own==null?Ui.Label(f.gb):f.Identity)).ToList();
+  Box("PartType").ItemsSource=visible.Select(f=>Ui.PartInfo(f,f.label)+(f.own==null?"":"   ·   "+f.Identity)).ToList();
   Box("PartType").SelectedIndex=index>=0||returning||visible.Count==0?index:0;
   Box("PartType").IsEnabled=visible.Count>0;
   changing=false;
@@ -146,6 +146,8 @@ partial class Quick {
   renderedFamily=family;renderedOption=option;renderedLength=len;renderedMaterial=material;
   renderedDensity=density;renderedWeight=grams;renderedPlatform=sw;
   spec=s;Show("Tiny",true);
+  Say("SpecRef",s.standard);
+  B("MaterialButton").ToolTip=Ui.Material(s.material)+" · "+s.WeightText(1);
   Say("Anchor",family.Anchor);
   Say("PartInfo",Ui.PartName(family,s.name)+"  ·  "+Ui.PartInfo(family,s.source));
   Say("FileName",FileName);B("Generate").IsEnabled=B("Copy").IsEnabled=true;

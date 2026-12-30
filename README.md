@@ -6,20 +6,22 @@
 
 **[查看已发布的正式版](https://github.com/zhengo/Zouma/releases)**　·　[发行记录与校验值](https://github.com/zhengo/Zouma/releases)　·　[CATIA V5 图文教程](manual/CATIA.md)　·　[SOLIDWORKS 图文教程](manual/SOLIDWORKS.md)
 
-> **[下载 Windows 0.11 Fix 6 预发布版](https://github.com/zhengo/Zouma/releases/download/v0.11.0-preview.i18n.fix6/Zouma011BilingualFix6.zip)** · [发行记录与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.11.0-preview.i18n.fix6)。建议在模型副本试用。0.10 仍是正式版。GitHub 的 “Code → Download ZIP” 提供源码，需要自己编译。允许个人及企业免费使用，禁止销售软件本身。详见 [许可](LICENSE)。
+> **[下载 Windows 0.11 Fix 7 预发布版](https://github.com/zhengo/Zouma/releases/download/v0.11.0-preview.i18n.fix7/Zouma011BilingualFix7.zip)** · [发行记录与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.11.0-preview.i18n.fix7)。建议在模型副本试用。0.10 仍是正式版。GitHub 的 “Code → Download ZIP” 提供源码，需要自己编译。允许个人及企业免费使用，禁止销售软件本身。详见 [许可](LICENSE)。
 
-## Fix 6 · 按孔放置与阵列
+## Fix 7 · 紧凑面板与整组纠正
 
-- 「按孔放置」新增「同时阵列」。选好首孔和安装面，设定圆周或一至两个直线方向，点「插入并阵列」。数量包含首件，独立阵列入口保留。CATPart 优先创建原生参数阵列。
-- CATIA 总成内，插入、阵列和换规格后只激活本次新放入的零件。可保留「请勿在打开时激活默认形状」选项。旧件可右键选「展示 → 激活端节点」。
-- 内六角圆柱头螺钉和带平弹垫组合新增 M2、M2.5，可搜 M2.5x8。11 个系列共 87 个基础规格，原有 83 个规格和默认 M6 保持不变。
-- 给螺钉预览加上轮廓与槽口边线。走马采用软件渲染，调整定位参数时复用已校验的零件数据。不会改变 CAD 的显卡设置。
+- 小面板宽 344 个 Windows 逻辑像素。点放大镜或按 Ctrl+F 打开分类和搜索。点「材料与文件」查看重量和文件。点「•••」找批量识孔、CATIA 预选开关，以及总成专用的换规格和 BOM。
+- 在「按孔放置」下选单件、圆周、直线或双向。仍可用独立阵列页复制已有件。
+- 插入并阵列后，底部出现「整组翻转」「删除本组」「下一孔」。翻转改变安装朝向，沿各自的孔轴重新计算偏移。再次翻转可恢复。删除仅处理本次新增件，保留定位和参数。要改变阵列延伸方向，请删除本组后改方向再插。
+- 请在切换命令、重新选孔、修改规格或为新件添加约束前纠正。CATPart 翻转会重建本次规格组。总成只移动新增实例，不删除源文件。无法确认对象时停止纠正，请在 CAD 内检查。阵列不做干涉检查。
 
 ### 试用和验证
 
-完整解压 ZIP，完全退出旧面板，打开新版 Zouma.exe 一次。已绑定的 Zouma011.CATScript 继续使用。SOLIDWORKS 宏使用新解压目录的文件。0.10.0 仍为正式版。
+完整解压 ZIP，退出旧面板，打开新版 Zouma.exe 一次。已绑定的 Zouma011.CATScript 继续使用。SOLIDWORKS 宏请使用新目录中的文件。0.10.0 仍为正式版。
 
-CATIA V5-6R2021 B31 独立试件验证了圆周 6 件、单排 3 件、双向 3×2、重复首件回滚、保存重开、小规格和仅激活新增实例。通过双语面板、启动和模拟装配检查。SOLIDWORKS 实机写入、CATIA R18、真实鼠标后选、生产总成性能尚未验证。程序及宏未签名。请先用模型副本试用。
+CATIA V5-6R2021 B31 在独立试件上验证圆周 6 件、单排 3 件、双向 3×2、翻转、删除重插、保存重开和总成跳过已有 4 件只处理新增 3 件。通过双语启动与面板回归。SOLIDWORKS 仅做启动和模拟面板测试，未实测写入及整组纠正。CATIA R18、真实鼠标后选和生产总成性能待验证。程序和宏未签名，请先用副本。
+
+![整组翻转与删除](docs/group.png)
 
 ![按孔同时阵列](docs/combined.png)
 

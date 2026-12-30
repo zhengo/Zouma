@@ -63,7 +63,7 @@ partial class Quick {
  bool ReverseSeat=>sw?Tick("Flip"):correctedSide??automatic??false;
  double seatOffset;
  void ForgetCorrection(){
-  correct=null;removeLast=null;opposite=null;Show("DeleteLast",false);
+  placedCount=0;correct=null;removeLast=null;opposite=null;Show("DeleteLast",false);
   Show("Correct",false);Show("Flip",true);Input("Offset").IsEnabled=true;
  }
  void SeatUI(){
@@ -91,12 +91,12 @@ partial class Quick {
  void DeleteLast(){
   if(removeLast==null||usedHole==null||hole!=usedHole)return;
   VerifyTarget();
-  var remove=removeLast;
+  bool group=GroupAction;var remove=removeLast;
   try{
    Work(Ui.T("WorkingDelete"),()=>{remove();return true;});
    usedHole=null;
   }finally{ForgetCorrection();Refresh();}
-  Hint(Ui.T("RemovedPlacement"));
+  Hint(Ui.T(group?"KeepPattern":"RemovedPlacement"));
  }
  void FlipLast(){
   VerifyTarget();
@@ -104,8 +104,8 @@ partial class Quick {
   Action<Frame> commit=correct;Frame target=opposite;
   try{
    Work(Ui.T("WorkingFlip"),()=>{commit(target);return true;});
-   correctedSide=!ReverseSeat;
-   opposite=pose;pose=target;Refresh();Hint(Ui.T("Flipped"));
+   if(sw)C<CheckBox>("Flip").IsChecked=!ReverseSeat;else correctedSide=!ReverseSeat;
+   opposite=pose;pose=target;Refresh();Hint(GroupAction?Ui.F("GroupFlipped",placedCount):Ui.T("Flipped"));
   }catch{ForgetCorrection();Refresh();throw;}
  }
  void RunPattern(){

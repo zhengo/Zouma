@@ -13,8 +13,8 @@ using System.Threading.Tasks;
 
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly:System.Reflection.AssemblyVersion("0.11.0.0")]
-[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 Fix 6")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix6")]
+[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 Fix 7")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix7")]
 [assembly:System.Reflection.AssemblyCompany("若合 RUOHE")]
 [assembly:System.Reflection.AssemblyProduct("走马 ZOUMA")]
 class Boot{
@@ -86,7 +86,7 @@ class Boot{
 #if CHECKS
 partial class Desk {
  static void Snap(Window win,string file){
-   var view=(FrameworkElement)win.Content;view.Measure(new Size(win.Width,win.SizeToContent==SizeToContent.Height?double.PositiveInfinity:win.Height));
+   win.UpdateLayout();var view=(FrameworkElement)win.Content;view.InvalidateMeasure();view.Measure(new Size(win.Width,win.SizeToContent==SizeToContent.Height?double.PositiveInfinity:win.Height));
    double height=win.SizeToContent==SizeToContent.Height?Math.Ceiling(view.DesiredSize.Height):win.Height;
    view.Arrange(new Rect(0,0,win.Width,height));view.UpdateLayout();
    if(Environment.GetEnvironmentVariable("ZTEST_LAYOUT_ONLY")=="1")return;

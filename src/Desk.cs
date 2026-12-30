@@ -37,7 +37,9 @@ partial class Desk {
     using(var st=Assembly.GetExecutingAssembly().GetManifestResourceStream(key+".xaml"))
     using(var reader=new StreamReader(st))return reader.ReadToEnd();
   }
-  return (Window)XamlReader.Parse(Ui.Xaml(Read(name)).Replace("<!--THEME-->","<Window.Resources>"+Read("Theme")+"</Window.Resources>"));
+  string theme=Read("Theme");
+  if(name=="Panel")theme=theme.Replace("Value=\"9,6\"","Value=\"4,4\"").Replace("Value=\"6,4\"","Value=\"4,3\"").Replace("Value=\"6,5\"","Value=\"4,3\"").Replace("Value=\"29\"","Value=\"26\"");
+  return (Window)XamlReader.Parse(Ui.Xaml(Read(name)).Replace("<!--THEME-->","<Window.Resources>"+theme+"</Window.Resources>"));
  }
  public Desk(Store db,bool platform=false){
    data=db;sw=platform;w=Load("Main");w.MaxHeight=SystemParameters.WorkArea.Height;w.MaxWidth=SystemParameters.WorkArea.Width;

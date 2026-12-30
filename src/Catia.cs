@@ -216,10 +216,15 @@ partial class Catia {
      if(job!=null){
       var occupied=new List<Seed>();
       if(!Same(Locate(p.HybridBodies,measured,occupied),group))throw new Exception(Ui.T("FlipStale"));
-      var existing=occupied.Where(o=>measured.Similar(o)&&!Same(o.item,measured.item)).Select(o=>o.frame).ToList();
+      var existing=occupied.Where(o=>measured.Similar(o)&&!Same(o.item,measured.item)&&(job.ignore==null||!job.ignore.Any(v=>Same(v,o.item)))).Select(o=>o.frame).ToList();
       if(existing.Any(o=>(o.p-measured.frame.p).Length<.001))throw new Exception(Ui.T("OccupiedFirst"));
-      var plan=job.layout.Plan(measured.frame,existing);
-      job.count=1+(plan.Count==0?0:BodyCopies(measured,job.layout,plan));
+      var all=job.layout.Plan(measured.frame,new Frame[0]);
+      bool Free(Frame frame)=>!existing.Any(o=>(o.p-frame.p).Length<.001);
+      if(job.slots==null)job.slots=Enumerable.Range(0,all.Count).Where(k=>Free(all[k])).ToArray();
+      var plan=job.slots.Select(k=>all[k]).ToList();
+      if(!plan.All(Free))throw new Exception(Ui.T("MountingPositionsChangedConfirmAgain"));
+      job.parent=parent;job.group=group;
+      job.count=1+(plan.Count==0?0:BodyCopies(measured,job.layout,plan,job));
      }else if(count==1&&seat!=null&&batch==null){
       try{TrackVolume(parent,group,measured,seat);}catch{correct=null;removeLast=null;}
      }
@@ -246,7 +251,7 @@ partial class Catia {
  static void Remove(dynamic doc,dynamic o){
    var sel=doc.Selection;sel.Clear();try{sel.Add(o);sel.Delete();}finally{sel.Clear();}
  }
- public string Insert(Spec s,int count,double pitch,double x,double y,double z,Frame seat=null,string approved=null,List<Frame> batch=null,HolePattern job=null){
+ public string Insert(Spec s,int count,double pitch,double x,double y,double z,Frame seat=null,string approved=null,List<Frame> batch=null,HolePattern job=null,List<object> tracked=null){
    correct=null;removeLast=null;
    s.Validate();
    if(count<1||count>100||!(pitch>=0&&pitch<=100000)||count>1&&pitch==0&&batch==null||new[]{x,y,z}.Any(v=>!(Math.Abs(v)<=100000)))throw new Exception(Ui.T("CheckQuantity1100PitchAnd"));
@@ -270,6 +275,7 @@ partial class Catia {
       doc.Product.Update();
       if(batch!=null)for(int j=0;j<count;j++)if(!batch[j].Same(Pose((dynamic)instances[j])))throw new Exception(Ui.T("PartMovedAfterUpdate"));
       foreach(object inserted in instances)DisplayComponent(inserted);
+      tracked?.AddRange(instances);
       if(count==1&&seat!=null&&batch==null)TrackComponent(instances[0],seat);
       return file;
     }
