@@ -2,7 +2,7 @@
 
 # 走马 ZOUMA · 智能零件库与快速装配
 
-在 CATIA V5 与 SOLIDWORKS 之间切换，用同一个 Windows 小面板选型、预览、定位和阵列。适合需要反复放置标准件、维护常用外采件的机械设计师和设计团队。
+在法兰上放好第一颗螺钉，选中心孔作轴，就能沿圆周排齐其余几颗。走马把选型、预览、定位和阵列放在一个 Windows 面板里，在 CATIA V5 与 SOLIDWORKS 之间切换时也能沿用同一套操作。适合反复放置标准件、维护常用外采件的设计师和团队。
 
 **[下载走马 0.10 免安装版](https://github.com/zhengo/Zouma/releases/download/v0.10.0/Zouma010.zip)**　·　[发行记录与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.10.0)　·　[CATIA V5 图文教程](manual/CATIA.md)　·　[SOLIDWORKS 图文教程](manual/SOLIDWORKS.md)
 
@@ -109,3 +109,10 @@ try {
 欢迎在 [Issues](https://github.com/zhengo/Zouma/issues) 提交脱敏的复现步骤、版本及建议。请勿公开客户模型、图纸、账号或本机路径。
 
 若合 RUOHE 出品　·　一推即合，万件随行。
+
+<details>
+<summary>项目分享图</summary>
+
+![走马项目分享图](docs/project-cover.png)
+
+</details>
