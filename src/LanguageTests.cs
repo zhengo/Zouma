@@ -57,7 +57,7 @@ partial class Desk {
   }
   Log("Windows "+Ui.WindowsLanguage()+" display "+(LanguageTests.Display??"native")+" pref "+Ui.Preference(root)+" result "+Ui.Language+" format "+CultureInfo.CurrentCulture.Name);
   Need(Ui.Language==desired&&ButtonAt("Settings")==(en?"Settings":"设置"),"startup "+w.Title);
-  Need(TextAt("Hint").Contains(en?"Read axis":"读取孔轴"),TextAt("Hint"));
+  Need(TextAt("Hint")==Ui.T(test=="Chinese"?"GuideHole":"SelectAHoleThenClickRead"),TextAt("Hint"));
   var cat=Family.All();
   Need(new Store(root).Items.Single().name=="旧库测试 20" && !new Store(root).Beside,"old library");
   foreach(var family in cat){

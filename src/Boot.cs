@@ -13,8 +13,8 @@ using System.Threading.Tasks;
 
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly:System.Reflection.AssemblyVersion("0.11.0.0")]
-[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 本地预览")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix2")]
+[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 Fix 3")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix3")]
 [assembly:System.Reflection.AssemblyCompany("若合 RUOHE")]
 [assembly:System.Reflection.AssemblyProduct("走马 ZOUMA")]
 class Boot{
@@ -106,14 +106,16 @@ partial class Desk {
   if(specs.Select(s=>s.Key()).Distinct().Count()!=specs.Count)throw new Exception("Names");
   Log(specs.Count+" unique specs / render / roundtrip");
   if(specs.Any(s=>!(s.Volume()>0&&s.Weight()>0)))throw new Exception("Volume");
-  var q=new Quick(db,false);Snap(q.window,"quick.png");
+  var q=new Quick(db,false){TestHost=new ModelDouble{assembly=true}};
+  void Connect(Quick panel)=>((Button)panel.window.FindName("Connect")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  Connect(q);Snap(q.window,"quick.png");
   ((Button)q.window.FindName("UpdateLink")).Content="走马 0.11.0 已发布  ·  查看与下载 ↗";
   var strip=(Border)q.window.FindName("UpdateStrip");strip.Visibility=Visibility.Visible;
   Snap(q.window,"notice.png");strip.Visibility=Visibility.Collapsed;
-  var swDoc=new Quick(db,true);Snap(swDoc.window,"solidworks.png");swDoc.Mode(false,false,true);Snap(swDoc.window,"swxyz.png");swDoc.window.Close();q.Mode(false,false,true);Snap(q.window,"xyz.png");q.Mode(true);Snap(q.window,"array.png");
+  var swDoc=new Quick(db,true){TestHost=new ModelDouble{assembly=true,swFile=true}};Connect(swDoc);Snap(swDoc.window,"solidworks.png");swDoc.Mode(false,false,true);Snap(swDoc.window,"swxyz.png");swDoc.window.Close();q.Mode(false,false,true);Snap(q.window,"xyz.png");q.Mode(true);Snap(q.window,"array.png");
   q.window.Close();q=new Quick(db,false);
   q.Mode(true,true);Snap(q.window,"row.png");
-  q.window.Close();q=new Quick(db,false);
+  q.window.Close();q=new Quick(db,false){TestHost=new ModelDouble()};Connect(q);
   var two=(CheckBox)q.window.FindName("Two");two.IsChecked=true;q.Mode(true,true);Snap(q.window,"grid.png");
   if(!((TextBlock)q.window.FindName("GridInfo")).Text.Contains("12 件"))throw new Exception("Grid UI");
   ((ComboBox)q.window.FindName("Dir2")).SelectedIndex=0;
@@ -139,6 +141,7 @@ partial class Desk {
   MacroInstall.Check(Path.Combine(root,"macro"));
   SwFiles.Check(Path.Combine(root,"portable"));Log("SWP and toolbar icon / idempotent / conflict guard / removal OK");
   ToolChecks(db,Log);
+  CheckScenes(new Store(Path.Combine(root,"scenes")),Log);
   if(File.Exists("Legacy010.v5lib")&&new Store(Path.Combine(root,"legacy010")).Import("Legacy010.v5lib",m=>true)<1)throw new Exception("0.10 migration");
   Updates.Check(Path.Combine(root,"reminder"));Log("opt in/out, cooldown, version order, redirect checks OK");
   if(File.Exists("Legacy09.v5lib")){if(new Store(Path.Combine(root,"legacy09")).Import("Legacy09.v5lib",m=>true)<1)throw new Exception("legacy 0.9");Log("0.9 package OK");}

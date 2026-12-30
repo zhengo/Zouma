@@ -58,23 +58,25 @@ partial class Quick {
   if(busy||!window.IsVisible||!window.IsEnabled){
    Application.Current.Windows.OfType<Window>().LastOrDefault(w=>w.IsVisible&&w.IsEnabled)?.Activate();return false;
   }
-  window.WindowState=WindowState.Normal;window.Activate();
-  if(args.Length==1&&args[0]=="show")return true;
-  if(args[0]=="/swpanel"&&args.Length<=2){
+  window.WindowState=WindowState.Normal;
+  if(args.Length==1&&args[0]=="show"){window.Activate();Observe();return true;}
+  // Finish the session handoff before activation can trigger a connection.
+  busy=true;
+  try{
+   if(args[0]=="/swpanel"&&args.Length<=2){
     int pid=PanelChannel.ProcessId(args);
     if(!sw)Box("Platform").SelectedIndex=1;
     else if(pid!=0&&pid!=Solid.MacroPid){ForgetTarget();Refresh();}
     Solid.MacroPid=pid;
   }else if(args[0]=="/panel"&&args.Length<=3){
     if(args.Length==3){
-     busy=true;
-     try{V5.session=PanelSession.Accept(args[2]);expected=args[1];}
-     finally{busy=false;}
+     V5.session=PanelSession.Accept(args[2]);expected=args[1];
     }
     if(sw)Box("Platform").SelectedIndex=0;
     else if(args.Length==3){ForgetTarget();Refresh();}
   }else return false;
-  if(host!=null)try{host.Verify();}catch{ForgetTarget();Refresh();}
+  }finally{busy=false;}
+  window.Activate();Observe();
   return true;
  }
 }

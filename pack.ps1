@@ -1,8 +1,8 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
-$bundle='release/Zouma011BilingualFix2'
-$zip='release/Zouma011BilingualFix2.zip'
-$source='archive/Zouma011BilingualFix2Source.zip'
+$bundle='release/Zouma011BilingualFix3'
+$zip='release/Zouma011BilingualFix3.zip'
+$source='archive/Zouma011BilingualFix3Source.zip'
 foreach($f in @($bundle,$zip,$source)){if(Test-Path -LiteralPath $f){throw "Existing release: $f"}}
 & ./build.ps1
 & ./manuals.ps1
@@ -11,7 +11,7 @@ Copy-Item app/Zouma.exe,LICENSE,版本说明.md,manual/快速上手.txt $bundle
 Copy-Item src/Zouma011.swp,src/Zouma011.bmp "$bundle/CAD/SOLIDWORKS"
 $guide=@('CATIA','SOLIDWORKS','使用说明','CATIA参考','Language')
 foreach($n in $guide){Copy-Item "manual/$n.html" "$bundle/manual"}
-$images=@('entry','quick','solidworks','xyz','swxyz','array','grid','desk','updates','holes','swap','bom','language-en','language-zh','batch-en')
+$images=@('catpart','entry','quick','solidworks','xyz','swxyz','array','grid','desk','updates','holes','swap','bom','language-en','language-zh','batch-en')
 foreach($n in $images){Copy-Item "docs/$n.png" "$bundle/docs"}
 Copy-Item docs/index.html "$bundle/docs"
 Compress-Archive -LiteralPath $bundle -DestinationPath $zip

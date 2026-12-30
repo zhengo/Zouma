@@ -2,7 +2,7 @@
  <!--THEME-->
  <DockPanel Background="#F5F7FA">
   <Border DockPanel.Dock="Top" Background="#13283C" Padding="13,9">
-   <DockPanel><Button Name="Library" Content="@@Library@@" DockPanel.Dock="Right" VerticalAlignment="Center" Background="#31536B" Foreground="White" Padding="10,5" ToolTip="@@AddEditModelWithAIImport@@"/><Control Width="36" Height="36" Template="{StaticResource Logo}"/><StackPanel Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Foreground="#FFBF65" FontWeight="SemiBold" Name="AppTitle" Text="@@ZOUMAQuickAssembly@@"/><TextBlock Foreground="White" Name="Doc" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/></StackPanel></DockPanel>
+   <DockPanel><Button Name="Library" Content="@@Library@@" DockPanel.Dock="Right" VerticalAlignment="Center" Background="#31536B" Foreground="White" Padding="10,5" ToolTip="@@AddEditModelWithAIImport@@"/><Control Width="36" Height="36" Template="{StaticResource Logo}"/><StackPanel Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Foreground="#FFBF65" FontWeight="SemiBold" Name="AppTitle" Text="@@ZOUMAQuickAssembly@@"/><DockPanel Margin="0,2,0,0"><TextBlock Name="DocKind" Foreground="#47E1C7" FontWeight="SemiBold" Margin="0,0,7,0" Visibility="Collapsed"/><TextBlock Foreground="White" Name="Doc" TextTrimming="CharacterEllipsis"/></DockPanel></StackPanel></DockPanel>
   </Border>
   <Border DockPanel.Dock="Top" Name="UpdateStrip" Visibility="Collapsed" Padding="8,4" Background="#DCF3EF"><DockPanel>
    <Button Name="UpdateHide" Content="@@Later@@" DockPanel.Dock="Right" Background="Transparent" Foreground="#486777"/>
@@ -23,11 +23,12 @@
      <Button Name="PlaceTab" Margin="0,0,4,0" Content="@@ByHole@@"/><Button Name="CoordTab" Margin="0,0,4,0" Content="@@ByXYZ@@"/>
      <Button Name="RingTab" Margin="0,0,4,0" Content="@@Circular@@"/><Button Name="LineTab" Content="@@Linear@@"/>
     </UniformGrid>
-    <UniformGrid Rows="1" Margin="0,-4,0,10">
+    <UniformGrid Name="ToolRow" Rows="1" Margin="0,-4,0,8">
      <Button Name="BatchTab" Content="@@BatchHoles@@" Margin="0,0,4,0"/>
-     <Button Name="SwapTab" Content="@@Replace@@" Margin="0,0,4,0"/>
-     <Button Name="BillTab" Content="@@BOM@@"/>
+     <Button Name="SwapTab" Visibility="Collapsed" Content="@@Replace@@" Margin="0,0,4,0"/>
+     <Button Name="BillTab" Visibility="Collapsed" Content="@@BOM@@"/>
     </UniformGrid>
+    <CheckBox Name="Preselected" Content="@@ReadExisting@@" ToolTip="@@ReadExistingHelp@@" Foreground="#50697D" Margin="1,0,0,9"/>
     <StackPanel Name="BillSection" Visibility="Collapsed">
      <Border Background="White" CornerRadius="6" Padding="12">
       <StackPanel>
@@ -80,7 +81,7 @@
       <TextBlock Name="SwapPose" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,7,0,3"/>
      </StackPanel>
      <StackPanel Name="CoordSection">
-      <TextBlock Text="@@FirstOriginMm@@" FontWeight="SemiBold" Margin="0,6"/>
+      <DockPanel Margin="0,0,0,5"><Button DockPanel.Dock="Right" Name="Point" Padding="12,4" Content="@@PointPick@@"/><TextBlock Text="@@FirstOriginMm@@" FontWeight="SemiBold" Margin="0,6"/></DockPanel>
       <UniformGrid Rows="1">
        <DockPanel><TextBlock Width="17" Text="X" VerticalAlignment="Center"/><TextBox Name="X" Text="0"/></DockPanel>
        <DockPanel Margin="10,0,0,0"><TextBlock Width="17" Text="Y" VerticalAlignment="Center"/><TextBox Name="Y" Text="0"/></DockPanel>
@@ -105,7 +106,8 @@
      </StackPanel>
     </StackPanel>
     <StackPanel Name="RingSection" Visibility="Collapsed">
-     <TextBlock Text="@@SelectAnAssemblyInstanceOrGeometry@@" Margin="0,0,0,8" TextWrapping="Wrap"/>
+     <CheckBox Name="Linked" Content="@@LinkedPattern@@" IsChecked="True" Visibility="Collapsed" ToolTip="@@LinkedTip@@" Margin="0,0,0,6"/>
+     <TextBlock Name="PatternGuide" Text="@@SelectAnAssemblyInstanceOrGeometry@@" Margin="0,0,0,8" TextWrapping="Wrap"/>
      <DockPanel Margin="0,0,0,6"><Button Name="Seed" Width="100" Content="@@ReadSeed@@"/><TextBlock Name="SeedText" Style="{StaticResource line}"/></DockPanel>
      <StackPanel Name="Linear">
      <Separator Margin="0,1,0,7"/>

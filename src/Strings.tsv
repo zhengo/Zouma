@@ -12,7 +12,7 @@ Settings	设置	Settings
 LanguageCADShortcutsFileLocationsAnd	语言、CAD 入口、文件位置与版本更新	Language, CAD shortcuts, file locations and updates
 Connect	连接文档	Connect
 ReadTheActiveDocumentAgainAnd	重新读取当前活动文档，清除旧定位	Read the active document again and clear previous picks
-SelectConnectAfterSwitchingPlatformsCompatible	切换后点「连接文档」。清除原平台定位，保留通用规格。	Select Connect after switching platforms. Compatible sizes are retained.
+SelectConnectAfterSwitchingPlatformsCompatible	切换时清除原平台定位，保留通用规格。请核对文档。	Check the document after switching. Compatible sizes are retained.
 ByHole	按孔放置	By hole
 ByXYZ	坐标插入	By XYZ
 Circular	圆周阵列	Circular
@@ -468,7 +468,7 @@ MultipleSOLIDWORKSSessionsDetectedKeepOnly	检测到多个 SOLIDWORKS 会话，�
 MultipleCATIASessionsDetectedRunThe	检测到多个 CATIA 会话，请从目标窗口的 0.11 宏启动。	Multiple CATIA sessions detected. Run the 0.11 macro from the target window.
 CheckPlacementSaveTheDocumentManually	\n\n请核对位置。写入后由你保存文档。	\n\nCheck placement. Save the document manually after insertion.
 ZOUMAConfirm	走马  ·  确认	ZOUMA  ·  Confirm
-ConnectsOnReadOrInsert	读取或插入时连接当前文档	Connects on read or insert
+ConnectsOnReadOrInsert	未连接 · 请打开零件或总成	Open a part or assembly
 ConnectedOpenADocument	已连接此窗口  ·  请打开文档	Connected · Open a document
 Connected	已连接  ·  	Connected  ·  
 CheckActiveWindowOnRead	读取时核对当前窗口	Check active window on read
@@ -718,3 +718,48 @@ CatCopyFolder	复制目录	Copy path
 CatChooseFolder	其他目录…	Other folder…
 CatCopied	已复制宏库文件夹路径。	Macro folder path copied.
 CatRemoveNote	\n仅移除宏文件，保留 CATIA 中的目录设置和工具栏布局。	\nOnly the script is removed. CATIA library settings and toolbar layout are kept.
+ScenePart	零件	Part
+SceneAssembly	总成	Assembly
+SeedUnknown	当前文档中的原件	seed in the active document
+SeedComponent	顶层零件实例	top-level part instance
+SeedSolid	实体或实体上的面	solid body or one of its faces
+SeedVolume	几何集中的显式体积	explicit volume in a geometrical set
+GuidePickSeed	先点「选原件」，再到 CATIA 选择{0}。	Click Pick seed, then select the {0} in CATIA.
+GuideReadSeed	在模型中选择{0}，再点「读取原件」。	Select the {0} in CAD, then click Read seed.
+ReadExisting	读取已有选择（先在 CATIA 中选）	Read existing selection in CATIA
+ReadExistingHelp	默认先点面板按钮，再到 CATIA 选择。勾选后直接读取已有选择。	Click a panel button to start picking. Check this box to use a preselection instead.
+PointRead	读取点	Read point
+PointPick	选取点	Pick point
+HolePick	选孔轴	Pick hole
+FacePick	选安装面	Pick face
+AxisPick	选阵列轴	Pick axis
+SeedPick	选原件	Pick seed
+ScanPick	选面扫描	Pick scan face
+MultiPick	多选孔	Pick holes
+DirPick	选方向	Pick dir.
+PickInstructions	安装基准   /   先点下方按钮，再在 CATIA 中选择	Click a button below, then pick in CATIA
+PromptDir	在 CATIA 中选择直线、直边或圆柱轴向。	In CATIA, pick a line, straight edge or cylinder.
+PromptHole	在 CATIA 中选择孔壁、圆边或轴线。	In CATIA, pick a hole wall, circular edge or axis.
+PromptFace	在 CATIA 中选择平面或基准面。	In CATIA, pick a planar face or datum plane.
+PromptAxis	在 CATIA 中选择中心孔、圆边或阵列轴线。	In CATIA, pick the central bore, circular edge or axis.
+PromptSeed	在 CATIA 中选择{0}。	In CATIA, select the {0}.
+PromptPoint	在 CATIA 中选择一个顶点或几何点。	In CATIA, select a vertex or geometric point.
+PromptScan	在 CATIA 中选择带孔的平面。	In CATIA, select a planar face with holes.
+PromptMulti	在 CATIA 中选择多个孔壁或圆边，完成后确认。	In CATIA, select hole walls or circular edges, then validate.
+CancelPick	按 Esc 取消。	Press Esc to cancel.
+PickCancelled	已取消选取，未执行插入或替换。	Pick cancelled. Nothing was inserted or replaced.
+PickFallback	交互选取未启动。可勾选「读取已有选择」后重试。	Could not start picking. Try Read existing selection.
+GuideHole	点「选孔轴」，再到 CATIA 选择孔壁或圆边。	Click Pick hole, then select a hole wall or circular edge in CATIA.
+GuideFace	点「选安装面」，再到 CATIA 选择与孔轴垂直的平面。	Click Pick face, then select a face normal to the hole axis in CATIA.
+GuideSwap	点「选原件」，再到 CATIA 选择一个顶层零件实例。	Click Pick seed, then select a top-level part instance in CATIA.
+GuideScan	点「选面扫描」选择带孔的平面，或点「多选孔」逐个选孔并确认。	Click Pick scan face for a flat face, or Pick holes and validate the selection.
+GuideBatchFace	 个候选孔。请点「选安装面」并选择平面。	 holes. Click Pick face and select a plane.
+LinkedPattern	优先生成 CATIA 参数阵列	Prefer a native CATIA pattern
+LinkedTip	关闭后在原几何集内生成独立副本。已有部分位置被占用时也使用副本。	Uncheck to create independent copies in the source set. Occupied positions also require copies.
+ConfirmLinked	在原几何集中创建可编辑的 CATIA 参数阵列。原件及辅助几何保留并隐藏。	Create an editable CATIA pattern in the source set. Keep the seed and construction geometry hidden.
+ConfirmSameGroup	在原几何集中生成独立显式体积，只补空位，不建参数阵列。	Create independent explicit volumes in the source set at vacant positions only.
+EditPattern	原件已有 CATIA 参数阵列。请在模型树中双击该阵列修改参数。	This seed already drives a CATIA pattern. Double-click it in the tree to edit its parameters.
+PatternInputs	请检查原件和阵列所在的几何图形集。	Check the seed and pattern in their geometrical set.
+TryIndependent	 已撤回本次阵列。可取消勾选参数阵列，改用同组副本。	 Pattern rolled back. Uncheck the native option to create copies in the same set.
+InspectSet	 未确认清理完整，请先检查原几何图形集。	Cleanup could not be verified. Inspect the source set before continuing.
+PatternUndone	 已撤回本次副本。	New copies rolled back.

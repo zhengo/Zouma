@@ -7,6 +7,8 @@ using static System.Math;
 // A layout contains the original. Every transform is relative to the same seed.
 sealed class Layout {
  public readonly Datum3 axis;
+ public bool independent;
+ public bool Linked(int additions)=>!independent&&additions==total-1;
  public readonly int columns,rows;
  public readonly V a,b;
  public readonly bool reverse;

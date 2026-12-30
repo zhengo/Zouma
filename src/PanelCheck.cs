@@ -11,7 +11,7 @@ partial class Desk {
   public bool current=true,accepted;
   public int writes,lastCount;
   public bool swFile;
-  public string title=>assembly?(swFile?"Test.SLDASM":"Test.CATProduct"):"Test.SLDPRT";
+  public string title=>assembly?(swFile?"Test.SLDASM":"Test.CATProduct"):(swFile?"Test.SLDPRT":"Test.CATPart");
   public string full=>title;
   public bool assembly{get;set;}
   public Frame frame;

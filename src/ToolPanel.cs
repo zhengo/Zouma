@@ -25,7 +25,8 @@ partial class Quick {
   On("SelectAll",()=>Mark(true));On("SelectNone",()=>Mark(false));
   Box("Diameter").SelectionChanged+=(s,e)=>{if(!listing)Mark(true);};
   On("SwapRead",()=>{
-   swap=null;Refresh();ConnectHost();if(!host.assembly)throw new Exception(Ui.T("SelectATopLevelComponentIn"));
+   swap=null;Refresh();ConnectHost();if(!InAssembly)throw new Exception(Ui.T("SelectATopLevelComponentIn"));
+   Request("SwapRead");
    var item=host.ReadSeed();if(!File.Exists(item.path))throw new Exception(Ui.T("SelectASavedFullyLoadedPart"));
    swap=item;Refresh();
   });
@@ -48,6 +49,7 @@ partial class Quick {
   ConnectHost();batch=null;face=batchPlane=null;
   listing=true;Rows.Children.Clear();var box=Box("Diameter");box.Items.Clear();
   try{
+   Request(scan?"Scan":"Multi");
    var found=Actions.Holes(scan,out var plane);batchPlane=face=plane;
    var groups=found.GroupBy(Dia).OrderByDescending(g=>g.Count()).ToList();
    box.Items.Add(new ComboBoxItem{Content=Ui.T("AllDiameters"),Tag=""});
@@ -70,7 +72,7 @@ partial class Quick {
  }
  void ReadBill(){
   ClearBill();Refresh();ConnectHost();
-  if(!host.assembly)throw new Exception(Ui.T("OpenACATProductOrSLDASMAssembly"));
+  if(!InAssembly)throw new Exception(Ui.T("OpenACATProductOrSLDASMAssembly"));
   var rows=BomItem.Group(Actions.Bill(Box("BillScope").SelectedIndex==1));
   if(rows.Count==0)throw new Exception(Ui.T("NoItemsToCount"));
   bill=rows;snapshot=BomItem.Csv(rows,host.title,Scope);
@@ -94,14 +96,14 @@ partial class Quick {
    Say("SwapName",swap?.name??Ui.T("SelectOneTopLevelPartIn"));
    Say("SwapPose",swap==null?Ui.T("OnlyTheSelectedInstanceChangesOrigin"):Ui.T("Origin")+Frame.Fmt(swap.frame.p)+"    +Z "+Frame.Fmt(swap.frame.z));
    ReadPart();
-   if(swap==null){Hint(Ui.T("ReadTheSeedThenChooseThe"));return;}
+   if(swap==null){Hint(Ui.T(CommandFirst?"GuideSwap":"ReadTheSeedThenChooseThe"));return;}
    if(SwapGuard.Equal(Path.GetFileName(swap.path),FileName))throw new Exception(Ui.T("SameSpecificationAdjustParametersFirst"));
    Hint(Ui.T("KeepsTheLocalCoordinateSystemCheck"));
   }else{
    batch=null;B("Apply").Content=Ui.T("InsertBatch");ReadPart();
    var a=Checks.Where(c=>c.IsChecked==true).Select(c=>(Datum3)c.Tag).ToList();
-   if(a.Count==0){Hint(Checks.Any()?Ui.T("SelectTheHolesToPopulate"):Ui.T("ScanAFlatFaceOrCtrl"));return;}
-   if(face==null){Hint(Ui.T("Selected665")+a.Count+Ui.T("HolesSelectAndReadOneMounting"));return;}
+   if(a.Count==0){Hint(Checks.Any()?Ui.T("SelectTheHolesToPopulate"):Ui.T(CommandFirst?"GuideScan":"ScanAFlatFaceOrCtrl"));return;}
+   if(face==null){Hint(Ui.T("Selected665")+a.Count+Ui.T(CommandFirst?"GuideBatchFace":"HolesSelectAndReadOneMounting"));return;}
    double off=Num(Input("Offset").Text);
    if(spec.code.StartsWith("GB70P1WS"))off-=spec.layers.FirstOrDefault(t=>t.label=="平垫")?.z??0;
    batch=HoleSet.Seats(a,face,C<CheckBox>("Flip").IsChecked==true,off);
@@ -113,11 +115,12 @@ partial class Quick {
   B("Apply").IsEnabled=true;
  }
  void ApplyTools(){
+  if(AssemblyPage(tool)&&!InAssembly)throw new Exception(Ui.T("OpenACATProductOrSLDASMAssembly"));
   if(tool=="Bill"){
    string Review()=>BomItem.Csv(BomItem.Group(Actions.Bill(Box("BillScope").SelectedIndex==1)),host.title,Scope);
    var dlg=new SaveFileDialog{Filter=Ui.T("ExcelCSVCsv"),FileName="BOM"+DateTime.Now.ToString("yyyyMMddHHmmss"),OverwritePrompt=false};
    if(dlg.ShowDialog(window)!=true)return;
-   CheckSession();host.Verify();
+   VerifyTarget();
    if(snapshot!=Review()){ClearBill();Refresh();throw new Exception(Ui.T("AssemblyChangedReadTheBOMAgain"));}
    if(File.Exists(dlg.FileName))throw new IOException(Ui.T("FileExistsChooseADifferentName"));
    BomItem.Save(dlg.FileName,snapshot);Hint(Ui.T("Exported")+bill.Count+Ui.T("Rows")+dlg.FileName);return;
@@ -127,14 +130,14 @@ partial class Quick {
   if(tool=="Swap"){
    SwapGuard.Validate(swap,path);
    if(!Approve(head+Ui.T("ReplaceOnly")+swap.name+Ui.T("Original")+swap.path+Ui.T("KeepOrigin")+Frame.Fmt(swap.frame.p)+Ui.T("AndOrientationCheckMatesAndConstraints")))return;
-   CheckSession();host.Verify();window.IsEnabled=false;
+   VerifyTarget();window.IsEnabled=false;
    string file=Actions.Swap(swap,spec,path);
    string report=Record(file);Reset();Hint(Ui.T("ReplacedOneInstanceAndVerifiedIts")+report);return;
   }
   var free=Actions.Vacant(path,batch);
   if(free.Count==0)throw new Exception(Ui.T("AllPositionsAlreadyUseThisReference"));
   if(!Approve(head+Ui.T("Add684")+free.Count+Ui.T("PcsSkip")+(batch.Count-free.Count)+Ui.T("Pcs686")+(host.assembly?Ui.T("OnlyIdenticalReferencesAtTheSame"):Ui.T("CheckThePartForExistingBodies"))+Ui.T("FirstPositions")+string.Join("  ",free.Take(4).Select(f=>Frame.Fmt(f.p)))+Ui.T("ConfirmThatUnrelatedHolesAreExcluded")))return;
-  CheckSession();host.Verify();window.IsEnabled=false;
+  VerifyTarget();window.IsEnabled=false;
   string dest=Actions.Batch(spec,free,path);
   string msg=Record(path==null?null:dest);Reset();Hint(Ui.T("Inserted")+free.Count+Ui.T("PcsReviewAndSave")+msg);
  }

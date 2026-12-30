@@ -6,9 +6,11 @@
 
 [切换语言 / Change language](Language.md)
 
+在 SLDPRT 中隐藏换规格与 BOM，连接到 SLDASM 后才显示。SOLIDWORKS 继续在模型中先选取，再到面板读取。
+
 ## 1. 准备一个空装配
 
-1. 在 Windows 上确认已安装 .NET Framework 4.8 和 SOLIDWORKS。取得公开预览包 `Zouma011BilingualFix2.zip`，右键「全部解压」到长期可写的文件夹，例如 `D:\Tools`。打开 `Zouma011BilingualFix2`，应同时看到 `Zouma.exe`、`CAD`、`manual` 等。请勿在压缩包内运行。
+1. 在 Windows 上确认已安装 .NET Framework 4.8 和 SOLIDWORKS。取得公开预览包 `Zouma011BilingualFix3.zip`，右键「全部解压」到长期可写的文件夹，例如 `D:\Tools`。打开 `Zouma011BilingualFix3`，应同时看到 `Zouma.exe`、`CAD`、`manual` 等。请勿在压缩包内运行。
 2. 单独启动一个 SOLIDWORKS 会话。先试一下「文件 → 新建 → 零件」，确认有可用的默认零件模板，然后关闭空零件。再用「文件 → 新建 → 装配体」，取消初始插入零部件提示。
 3. 在一个空的测试目录保存为 `ZoumaDemo.SLDASM`。保持它是活动文档。退出草图、装配内零件编辑和只读模式。以后默认把新增的装配引用件存到这个目录。
 

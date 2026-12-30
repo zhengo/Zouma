@@ -18,7 +18,7 @@ partial class Quick {
   Box("Platform").SelectionChanged+=(a,b)=>{
    sw=Box("Platform").SelectedIndex==1;
    if(sw)Solid.MacroPid=0;
-   Reset();ReloadCatalog(true);
+   ForgetTarget();ReloadCatalog(true);Observe();
    try{File.WriteAllText(Path.Combine(db.Root,"platform.txt"),sw?"SW":"V5");}
    catch(Exception e){Hint(Ui.T("PlatformPreferenceCouldNotBeSaved")+e.Message,true);}
   };
@@ -146,7 +146,7 @@ partial class Quick {
   finally{
    window.Show();window.Activate();
    ReloadCatalog(true);
-   if(host!=null)try{host.Verify();}catch{ForgetTarget();Refresh();Hint(Ui.T("DocumentChangedOrUnavailableReadReferences"),true);}
+   if(host!=null)try{VerifyTarget();}catch{Hint(Ui.T("DocumentChangedOrUnavailableReadReferences"),true);}
   }
  }
  void Generate(){
