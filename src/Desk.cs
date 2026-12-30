@@ -38,7 +38,7 @@ partial class Desk {
     using(var reader=new StreamReader(st))return reader.ReadToEnd();
   }
   string theme=Read("Theme");
-  if(name=="Panel")theme=theme.Replace("Value=\"9,6\"","Value=\"4,4\"").Replace("Value=\"6,4\"","Value=\"4,3\"").Replace("Value=\"6,5\"","Value=\"4,3\"").Replace("Value=\"29\"","Value=\"26\"");
+  if(name=="Panel")theme=theme.Replace("Value=\"9,6\"","Value=\"4,4\"").Replace("Value=\"6,4\"","Value=\"4,3\"").Replace("Value=\"29\"","Value=\"26\"");
   return (Window)XamlReader.Parse(Ui.Xaml(Read(name)).Replace("<!--THEME-->","<Window.Resources>"+theme+"</Window.Resources>"));
  }
  public Desk(Store db,bool platform=false){

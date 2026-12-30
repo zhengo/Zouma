@@ -8,7 +8,7 @@ using System.Linq;
 using System.Security.Principal;
 
 static class PanelChannel {
- public static string Name=>"Zouma011-"+System.Diagnostics.Process.GetCurrentProcess().SessionId+"-"+WindowsIdentity.GetCurrent().User.Value;
+ public static string Name=>"ZoumaStable-"+System.Diagnostics.Process.GetCurrentProcess().SessionId+"-"+WindowsIdentity.GetCurrent().User.Value;
  public static int ProcessId(string[] a){
   if(a.Length!=2||a[0]!="/swpanel")return 0;
   if(!int.TryParse(a[1],out int pid)||pid<=0)throw new ArgumentException(Ui.T("InvalidSOLIDWORKSProcessID"));

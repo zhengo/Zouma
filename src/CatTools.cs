@@ -62,7 +62,7 @@ partial class Catia:ITools {
  }
  public List<Frame> Vacant(string file,List<Frame> desired){
   CheckDoc();if(kind!="ProductDocument")return desired;
-  var used=new List<Frame>();dynamic ps=doc.Product.Products;
+  var used=new List<Frame>();dynamic ps=Owner.Products;
   for(int i=1;i<=ps.Count;i++){
    dynamic comp=ps.Item(i);
    if(SwapGuard.Equal(BomItem.Try(()=>comp.ReferenceProduct.Parent.FullName),file))used.Add(Pose(comp));
@@ -88,6 +88,18 @@ partial class Catia:ITools {
    if(!used.Contains(candidate))return candidate;
   }
  }
+ // CATIA may ignore a rename on a nested occurrence. Rename the matching
+ // immediate child of its owning reference, after verifying identity and label.
+ void RenameInstance(dynamic component,string name){
+  if((string)component.Name==name)return;
+  dynamic owner=ParentOf(component);
+  if(Same(owner,doc.Product)){component.Name=name;return;}
+  string prior=component.Name;
+  dynamic entry=owner.ReferenceProduct.Products.Item(prior);
+  if((string)entry.Name!=prior||!Same(entry.ReferenceProduct,component.ReferenceProduct))
+   throw new Exception(Ui.T("OccurrenceNameMismatch"));
+  entry.Name=name;
+ }
  public string Swap(Seed old,Spec spec,string file){
   CheckDoc();SwapGuard.Validate(old,file);
   if(kind!="ProductDocument"||!IsDirect(old.item))throw new Exception(Ui.T("SelectATopLevelInstance"));
@@ -103,7 +115,7 @@ partial class Catia:ITools {
    dynamic open=app.Documents.Item(k);
    if(SwapGuard.Equal(open.Name,Path.GetFileName(file))&&(!open.Saved||!SwapGuard.Equal(open.FullName,file)))throw new Exception(Ui.T("TheTargetHasUnsavedChangesOr"));
   }
-  dynamic ps=doc.Product.Products;
+  dynamic ps=ParentOf(old.item).Products;
   int start=ps.Count;
   string originalName=old.item.Name,originalNumber=old.item.PartNumber;
   var used=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -119,7 +131,7 @@ partial class Catia:ITools {
    swapped=ps.ReplaceComponent(old.item,file,false);
    if(swapped==null)throw new Exception(Ui.T("CADDidNotReturnAReplacement"));
    string expectedName=InstanceName(originalName,originalNumber,(string)swapped.PartNumber,used);
-   if((string)swapped.Name!=expectedName)swapped.Name=expectedName;
+   RenameInstance(swapped,expectedName);
    if(!old.frame.Same(Pose(swapped)))Put(swapped,old.frame);
    doc.Product.Update();
    if((string)swapped.Name!=expectedName)throw new Exception(Ui.T("OccurrenceNameMismatch"));
@@ -132,7 +144,7 @@ partial class Catia:ITools {
    string note=Ui.T("CheckTheAssemblyAndUndoIf");
    if(swapped!=null)try{
      CheckDoc();dynamic restored=ps.ReplaceComponent(swapped,old.path,false);
-     if((string)restored.Name!=originalName)restored.Name=originalName;
+     RenameInstance(restored,originalName);
      if(!old.frame.Same(Pose(restored)))Put(restored,old.frame);
      doc.Product.Update();
      if((string)restored.Name==originalName&&old.frame.Same(Pose(restored))&&SwapGuard.Equal((string)restored.ReferenceProduct.Parent.FullName,old.path))note=Ui.T("OriginalPoseAndReferenceRestoredCheck");

@@ -11,6 +11,13 @@ partial class Desk {
   public V Point()=>new V(18.45,-2,37);
  }
  static void CheckScenes(Store db,Action<string> log){
+  var parent=new Frame(Frame.X*100){x=Frame.Y,y=-Frame.X};
+  var child=parent.Compose(new Frame(Frame.X*20));
+  var local=new Frame(Frame.X*10){x=-Frame.Y,y=Frame.X};
+  var expected=new Frame(Frame.X*100+Frame.Y*30);
+  if(!child.Compose(local).Same(expected)||!child.Inverse().Compose(expected).Same(local))
+   throw new Exception("nested occurrence transform");
+  log("nested assembly rotation / translation / local inverse OK");
   var plane=new Datum3(2*Frame.Z,-Frame.Z,"plane");
   var bore=new Datum3(new V(),Frame.Z,"bore",6.6){end1=2*Frame.Z,end2=-8*Frame.Z};
   if(bore.ReverseForBore(plane)!=true||bore.ReverseForBore(new Datum3(new V(),Frame.Z,"crossing"))!=null||
@@ -30,8 +37,12 @@ partial class Desk {
    string Txt(string id)=>Find<TextBlock>(id).Text;
    void Need(bool ok,string msg){if(!ok)throw new Exception("scene "+sw+" "+msg+" "+Txt("Hint"));}
    string last=null;model.pick=k=>{last=k;return true;};
-   Need(!Visible("SwapTab")&&!Visible("BillTab"),"offline");
+   Need(!Visible("BranchRow")&&!Visible("SwapTab")&&!Visible("BillTab"),"offline");
+   Need(Btn("BatchTab").Parent==Btn("PlaceTab").Parent&&Btn("CoordTab").Parent==Find<FrameworkElement>("ToolRow"),"frequent actions");
    Click("Other");Need(Visible("OtherTools"),"tools open");
+   Click("CoordTab");Need(Visible("OtherTools")&&Visible("CoordSection"),"XYZ via more");
+   Click("BatchTab");Need(!Visible("OtherTools")&&Visible("BatchSection"),"direct batch");
+   Click("PlaceTab");Click("Other");
    Click("ToggleSearch");Need(Visible("Filters"),"filters open");
    Click("MaterialButton");Need(Visible("More")&&Find<Expander>("More").IsExpanded,"material opens");
    Click("MaterialButton");Need(!Visible("More"),"material closes");

@@ -78,10 +78,10 @@ partial class Quick {
   On("Clear",()=>{if(correct==null){Reset();return;}ForgetCorrection();hole=usedHole=null;correctedSide=null;seatMode=0;Refresh();});B("Close").Click+=(s,e)=>window.Close();
   foreach(string id in new[]{"Hole","Face","Axis","Seed"})On(id,()=>Pick(id));
   On("Correct",FlipLast);On("DeleteLast",DeleteLast);On("Apply",Apply);
-  InitCombined();InitMount();InitScene();Reset();Mode(false);
+  InitBranch();InitCombined();InitMount();InitScene();Reset();Mode(false);
  }
  void ForgetTarget(){
-  host=null;ClearReferences();
+  host=null;ResetBranch();ClearReferences();
   Input("Offset").Text="0";C<CheckBox>("Flip").IsChecked=false;
   Say("Doc",Ui.T("ConnectsOnReadOrInsert"));
   B("Connect").Content=Ui.T("Connect");
@@ -96,7 +96,7 @@ partial class Quick {
   if(AssemblyPage(extra)&&!InAssembly)return;
   if(circle||coordinates||extra!=""){seatMode=0;ForgetCorrection();correctedSide=null;}
   if((tool=="Batch")!=(extra=="Batch"))face=null;tool=extra;
-  Show("OtherTools",extra!="");
+  Show("OtherTools",coordinates||AssemblyPage(extra));
   ring=circle;linear=lines;coords=coordinates;
   Show("HoleSection",!coords&&tool!="Swap");Show("CoordSection",coords);
   C<ScrollViewer>("Body").ScrollToTop();
@@ -218,7 +218,7 @@ partial class Quick {
  }
  void Apply(){
   ConnectHost();
-  if(!ring&&(tool==""||tool=="Batch"))SetMount();
+  if(!ring&&(tool==""||tool=="Batch")){UpdateBranch(writing:true);SetMount();}
   if(tool!=""){ApplyTools();return;}
   if(ring){RunPattern();return;}
   string dest=Cad(()=>host.Destination(spec));

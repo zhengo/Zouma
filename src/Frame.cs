@@ -35,6 +35,11 @@ class Frame {
   if(!(Abs(V.DotProduct(V.CrossProduct(b.x,b.y),b.z)-1)<1e-5)||sw&&Abs(a[12]-1)>1e-6)throw new Exception(Ui.T("MirroredOrScaledPartsAreUnsupported"));
   return b;
  }
+ public Frame Compose(Frame f)=>new Frame(p+Rotate(f.p)){x=Rotate(f.x),y=Rotate(f.y),z=Rotate(f.z)};
+ public Frame Inverse(){
+  var r=new Frame(new V()){x=new V(x.X,y.X,z.X),y=new V(x.Y,y.Y,z.Y),z=new V(x.Z,y.Z,z.Z)};
+  r.p=-r.Rotate(p);return r;
+ }
  public V Rotate(V v)=>v.X*x+v.Y*y+v.Z*z;
  public Datum3 Map(Datum3 a)=>new Datum3(p+Rotate(a.point),Rotate(a.axis),a.label,a.dia){
   end1=a.end1.HasValue?p+Rotate(a.end1.Value):(V?)null,

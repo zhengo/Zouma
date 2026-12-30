@@ -1,5 +1,5 @@
 key	zh-Hans	en
-ZOUMA011QuickAssembly	走马 ZOUMA 0.11 Fix 7  ·  快速装配	ZOUMA 0.11 Fix 7  ·  Quick assembly
+ZOUMA011QuickAssembly	走马 · 快速装配	ZOUMA · Quick assembly
 Library	库管理	Library
 AddEditModelWithAIImport	新增、编辑、AI 建模、导入和导出库件	Add, edit, model with AI, import or export parts
 ZOUMAQuickAssembly	走马 ZOUMA    /    快速装配	ZOUMA    /    Quick assembly
@@ -17,6 +17,7 @@ ByHole	按孔放置	By hole
 ByXYZ	坐标插入	By XYZ
 Circular	圆周阵列	Circular
 Linear	直线阵列	Linear
+BatchTabLabel	批量识孔	Batch
 BatchHoles	批量识孔	Batch holes
 Replace	换规格	Replace
 BOM	BOM 明细	BOM
@@ -71,8 +72,8 @@ OrangeSeed	橙色为原件 · 示意	Orange = seed
 ReadAxis69	读取阵列轴	Read axis
 TotalIncludingSeed	整圈总数（含原件）	Total including seed
 OrangeSeed71	橙色为原件	Orange = seed
-ZOUMA011Settings	走马 ZOUMA 0.11 Fix 7  ·  设置	ZOUMA 0.11 Fix 7  ·  Settings
-RUOHEZOUMA	若合  RUOHE    /    走马	RUOHE    /    ZOUMA
+ZOUMA011Settings	走马 · 设置	ZOUMA · Settings
+RUOHEZOUMA	合璧 duorb 出品	by duorb
 ZOUMA	走马 ZOUMA	ZOUMA
 CADShortcuts	CAD 入口	CAD shortcuts
 Files	文件位置	Files
@@ -80,13 +81,13 @@ Updates	版本更新	Updates
 About	关于走马	About
 SaveSettings	保存设置	Save settings
 InstallMacro	一键添加宏	Add macro
-InToolsCustomizeCommandsMacrosDrag	在「工具 → 自定义 → 命令 → 宏」中，将 Zouma011.CATScript 拖到工具栏。	In Tools → Customize → Commands → Macros, drag Zouma011.CATScript to a toolbar.
+InToolsCustomizeCommandsMacrosDrag	在「工具 → 自定义 → 命令 → 宏」中，将 Zouma.CATScript 拖到工具栏。	In Tools → Customize → Commands → Macros, drag Zouma.CATScript to a toolbar.
 YouCanAlsoRunItWith	也可以按 Alt + F8 运行该宏。	You can also run it with Alt + F8.
 RemoveMacro	移除宏	Remove macro
 OpenFolder	打开目录	Open folder
 CreateMacroIcon	生成宏与图标	Create macro & icon
 OpenAPartOrAssemblyGo	打开零件或装配，在「工具 → 自定义 → 命令 → 宏」中拖出「新建宏按钮」。	Open a part or assembly. Go to Tools → Customize → Commands → Macro and drag New Macro Button to a toolbar.
-SelectZouma011SwpMethodZouma091Main	选择 Zouma011.swp，方法选 Zouma091.main，图标选同目录的 BMP。	Select Zouma011.swp, method Zouma091.main and the BMP icon in the same folder.
+SelectZouma011SwpMethodZouma091Main	选择 Zouma.swp，方法选 Zouma091.main，图标选同目录的 BMP。	Select Zouma.swp, method Zouma091.main and the BMP icon in the same folder.
 AssemblyReferences	装配中的零件引用	Assembly references
 SaveBesideTheAssembly	跟随总成保存	Save beside the assembly
 SaveYourAssemblyFirstItReferences	先保存总成。项目文件夹保留装配引用，同时在标准件库登记副本。	Save your assembly first. It references local files, with a copy registered in the catalog.
@@ -99,7 +100,7 @@ Browse	更改目录	Browse
 PersonalLibraryPreferences	个人库与偏好	Personal library & preferences
 CheckNow	检查更新	Check now
 ZOUMA011	走马 ZOUMA   ·   0.11	ZOUMA   ·   0.11
-WindowsPortableLocalPreview	Windows 免安装版   /   双语内测	Windows portable   /   Bilingual preview
+WindowsPortableLocalPreview	Windows 免安装版   /   正式版	Windows portable   /   Stable release
 Releases	发行记录	Releases
 SelectCheckNowToFindThe	点「检查更新」查询最新版本。	Select Check now to find the latest version.
 CheckForUpdatesAtStartup	启动时检查并提醒我有新版本	Check for updates at startup
@@ -107,7 +108,7 @@ OnByDefaultChecksAtMost	默认开启，可随时关闭。开启后，每 24 小�
 ChecksConnectToGitHub	检查时会连接 GitHub	Checks connect to GitHub
 OnlyTheLatestOfficialZhengoZouma	只查询 zhengo/Zouma 的最新正式版，不发送模型、图纸、个人库或账号信息。离线时可继续使用走马。	Only the latest official zhengo/Zouma release is requested. No CAD models, drawings, personal libraries or account data are sent. ZOUMA works offline.
 ExtractTheNewZIPToA	升级时请下载新版 ZIP 并解压到新目录，保留旧版和已引用的零件。个人库可通过导出、导入库包迁移。	Extract the new ZIP to a separate folder. Keep the old version and referenced parts. Export and import a library package to migrate your parts.
-ZOUMAByRUOHE	若合 RUOHE｜走马	ZOUMA by RUOHE
+ZOUMAByRUOHE	合璧 duorb 出品	by duorb
 OneClickPartsInPlace	一推即合，万件随行。	One click. Parts in place.
 WindowsPortable	Windows  ·  免安装版	Windows  ·  Portable
 CATIAV5SOLIDWORKSCommercialUseAllowed	CATIA V5   /   SOLIDWORKS     ·     允许商用，禁止售卖软件，详见 LICENSE	CATIA V5   /   SOLIDWORKS   ·   Commercial use allowed. Resale prohibited. See LICENSE.
@@ -160,7 +161,7 @@ Cylinder	圆柱	Cylinder
 Circle	圆边	Circle
 Line	直线	Line
 PickACylinderCircularEdgeOr	请选择圆柱面、圆边或直线轴。	Pick a cylinder, circular edge or straight axis.
-SelectOnePartDirectlyUnderThe	请选根装配下的一个零件实例。	Select one part directly under the root assembly.
+SelectOnePartDirectlyUnderThe	请选装配中的一个零件实例。	Select one part in the assembly.
 TheSeedMovedOrWasRemoved	原件已移动或删除，请重新读取。	The seed moved or was removed. Read it again.
 PoseChangedAfterUpdate	更新后姿态不一致。	Pose changed after update.
 RollbackIncompleteInspectNewInstances	 回退未完成，请检查新增实例。	 Rollback incomplete. Inspect new instances.
@@ -170,7 +171,7 @@ TooManyFacesCtrlSelectThe	该零件面数过多，请用 Ctrl 多选需要的孔
 SelectFewerItems	选择范围过大，请缩小选区。	Select fewer items.
 Item	第 	Item 
 CouldNotBeMeasuredSelectCircular	 项无法测量，请只选择圆边或圆柱孔壁。	 could not be measured. Select circular edges or cylindrical hole walls only.
-SelectATopLevelInstance	请选择当前装配的顶层实例。	Select a top-level instance.
+SelectATopLevelInstance	请选择装配中的零件实例。	Select a part instance.
 SaveChangesToTheOriginalPart	原零件有未保存的修改，请先保存。	Save changes to the original part first.
 TheTargetHasUnsavedChangesOr	目标文件有未保存修改或同名冲突。	The target has unsaved changes or a name conflict.
 CADDidNotReturnAReplacement	CAD 未返回替换实例。	CAD did not return a replacement instance.
@@ -375,7 +376,7 @@ MinimumPitchIs001Mm	间距至少 0.01 mm，倒序请勾选反向。	Minimum pitc
 Pcs	{0} × {1} = {2} 件	{0} × {1} = {2} pcs
 OneWayPcs	单向 {0} 件	One way · {0} pcs
 UpToNew	\n最多新增 {0} 件	\nUp to {0} new
-ZOUMA011CATIAShortcut	走马 ZOUMA 0.11 Fix 7  ·  CATIA 入口	ZOUMA 0.11 Fix 7  ·  CATIA shortcut
+ZOUMA011CATIAShortcut	走马 · CATIA 入口	ZOUMA · CATIA shortcut
 CheckTheZOUMAExecutableAndMacro	请检查走马程序和所选宏库目录。	Check the ZOUMA executable and macro library folder.
 RemoveTheShortcutFromThePrevious	本版入口已在其他宏库中。请先移除旧入口，再改用新目录。\n	Remove the shortcut from the previous library before changing folders.\n
 AScriptWithThisNameDiffers	已有同名脚本，内容与上次安装记录不符，未覆盖。\n	A script with this name differs from the installed copy. File preserved.\n
@@ -527,7 +528,7 @@ CouldNotConnectToTheMacro	宏未连接到启动窗口，请重新运行宏或直
 FolderNotFound	目录不存在 	Folder not found · 
 MacrosLaunchThePanelAssignA	宏文件只负责启动面板。首次使用需在 CAD 内绑定按钮。	Macros launch the panel. Assign a toolbar button in CAD once.
 ChangingFoldersDoesNotMoveFiles	更改目录不会移动旧文件或重定向装配。	Changing folders does not move files or redirect assembly links.
-ByRUOHE	若合 RUOHE 出品	By RUOHE
+ByRUOHE	合璧 duorb 出品	by duorb
 FileMismatch	文件不一致	File mismatch
 Ready	宏已就绪	Ready
 NotSetUp	待配置	Not set up
@@ -536,7 +537,7 @@ UpdateMacro	更新宏	Update macro
 LocateMacro	定位宏文件	Locate macro
 SelectARegisteredCATIAMacroFolder	选择 CATIA 已添加的目录宏库，将写入 	Select a registered CATIA macro folder for 
 MacroInstalledAddAToolbarButton	已写入宏库。请在 CATIA 中添加宏按钮。	Macro installed. Add a toolbar button in CATIA.
-SelectZouma011SwpAndMethodZouma091	选择 Zouma011.swp，入口为 Zouma091.main。	Select Zouma011.swp and method Zouma091.main.
+SelectZouma011SwpAndMethodZouma091	选择 Zouma.swp，入口为 Zouma091.main。	Select Zouma.swp and method Zouma091.main.
 RemoveThisVersionSMacro	移除此版本的宏	Remove this version’s macro
 AndIcon	和图标	 and icon
 RemoveTheToolbarButtonInCAD	\n工具栏按钮需在 CAD 内移除。	\nRemove the toolbar button in CAD separately.
@@ -702,12 +703,12 @@ Period	。	.
 AiEnglish	中文简短说明。	Reply concisely in English.
 ConfirmAction	确认	Confirm
 CancelAction	取消	Cancel
-CatAutoHelp	自动生成 Zouma011.CATScript，并尝试将下方目录添加到正在运行的 CATIA。	Create Zouma011.CATScript and add the folder below to the running CATIA session.
+CatAutoHelp	自动生成 Zouma.CATScript，并尝试将下方目录添加到正在运行的 CATIA。	Create Zouma.CATScript and add the folder below to the running CATIA session.
 CatFirstHelp	首次使用需手动将宏拖到工具栏。已有专用宏库可选「其他目录」。	Drag the macro to a toolbar once. Use Other folder for a custom library.
 CatVerify	检查并添加	Verify and add
 CatFileReady	文件已就绪	File ready
 CatFileHelp	已固定宏入口。完全退出走马后，双击新版预览程序即可更新启动路径。	To update the target, quit ZOUMA and open the new preview EXE once.
-CatTestMacro	也可按 Alt + F8，选择 Zouma011.CATScript，点击「运行」。	Or press Alt + F8, select Zouma011.CATScript and click Run.
+CatTestMacro	也可按 Alt + F8，选择 Zouma.CATScript，点击「运行」。	Or press Alt + F8, select Zouma.CATScript and click Run.
 CatSuccess	宏库已就绪。首次使用请在 CATIA 中拖出工具栏按钮。	Library ready. Drag the button to a toolbar once in CATIA.
 CatAdded	已添加到宏库	Library ready
 CatStartFirst	宏文件已生成。启动 CATIA 后点「检查并添加」。	Macro created. Start CATIA, then click Verify and add.
@@ -721,7 +722,7 @@ CatRemoveNote	\n仅移除宏文件，保留 CATIA 中的目录设置和工具栏
 ScenePart	零件	Part
 SceneAssembly	总成	Assembly
 SeedUnknown	当前文档中的原件	seed in the active document
-SeedComponent	顶层零件实例	top-level part instance
+SeedComponent	零件实例	part instance
 SeedSolid	实体或实体上的面	solid body or one of its faces
 SeedVolume	原件上的面或树中的显式体积	face of an explicit volume or the volume in the tree
 GuidePickSeed	先点「选原件」，再到 CATIA 选择{0}。	Click Pick seed, then select the {0} in CATIA.
@@ -751,7 +752,7 @@ PickCancelled	已取消选取，未执行插入或替换。	Pick cancelled. Noth
 PickFallback	交互选取未启动。可勾选「读取已有选择」后重试。	Could not start picking. Try Read existing selection.
 GuideHole	点「选孔轴」，再到 CATIA 选择孔壁或圆边。	Click Pick hole, then select a hole wall or circular edge in CATIA.
 GuideFace	点「选安装面」，再到 CATIA 选择与孔轴垂直的平面。	Click Pick face, then select a face normal to the hole axis in CATIA.
-GuideSwap	点「选原件」，再到 CATIA 选择一个顶层零件实例。	Click Pick seed, then select a top-level part instance in CATIA.
+GuideSwap	点「选原件」，再到 CATIA 选择一个零件实例。	Click Pick seed, then select a part instance in CATIA.
 GuideScan	点「选面扫描」选择带孔的平面，或点「多选孔」逐个选孔并确认。	Click Pick scan face for a flat face, or Pick holes and validate the selection.
 GuideBatchFace	 个候选孔。请点「选安装面」并选择平面。	 holes. Click Pick face and select a plane.
 LinkedPattern	优先生成 CATIA 参数阵列	Prefer a native CATIA pattern
@@ -827,7 +828,7 @@ GroupFlipped	已翻转本组 {0} 件，原有件未修改。	Flipped {0} new ite
 GroupStale	阵列或文档已变化，已停止。请在模型中核对本组。	The model or pattern has changed. Check the group in CAD.
 GroupFailed	请检查本组状态，避免重复插入。	Check this group in CAD before inserting again.
 GroupNotTracked	无法安全跟踪本组，请在 CAD 中调整。	This group cannot be tracked safely. Edit in CAD.
-PickMode	选择方式及更多命令	Selection options and more commands
+PickMode	坐标插入及更多命令	By XYZ and more commands
 PartSearch	分类和搜索零件	Filter and search parts
 SeatOffset	偏移	Offset
 ShortMount	归属	Host
@@ -848,3 +849,15 @@ ShortAssembly	走马 ZOUMA	ZOUMA
 CompactResult	已插入 {0} 件。翻转和删除只影响本组。	Inserted {0}. Flip or delete this group only.
 DirectionParts	方向	Axis
 HandSlot	仅移动本次新增项，已占位置不会重新分配。	Only new items move. Occupied positions stay unchanged.
+
+BranchFollow	跟随激活总成	Follow active
+BranchHelp	跟随蓝底总成。取消后插入根总成。坐标相对目标总成。	Follow the blue active assembly. Clear for root. XYZ is local to the target.
+BranchPick	指定	Pick
+BranchPin	锁定	Lock
+BranchHold	保持当前插入总成，断开连接后解除。	Keep this assembly until disconnected.
+BranchShare	若该总成被复用，所有实例都会同步变化。	Shared assemblies change in every occurrence.
+PromptAssembly	在树中选择要锁定的总成。	Pick an assembly in the tree to lock it.
+NoBranch	无法确认目标，请指定总成或取消跟随。	Target unavailable. Pick an assembly or clear Follow.
+UnknownBranch	待指定	Pick target
+BranchSave	未保存跟随偏好。	Could not save follow preference.
+BranchChanged	目标总成已变化。请核对目标和坐标后再插入。	Target changed. Check assembly and coordinates before inserting.

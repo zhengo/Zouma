@@ -83,17 +83,21 @@ partial class Desk {
   if(File.Exists(data))Need(values.ToString()==File.ReadAllText(data),"catalog or CAD property changes");
   else File.WriteAllText(data,values.ToString());
   Need(((ComboBox)w.FindName("Platform")).SelectedIndex==(test=="Chinese"?0:1),"existing platform preference");
+  Need(w.Title==(en?"ZOUMA · Quick assembly":"走马 · 快速装配"),"compact title");
+  Log("Title "+w.Title+" width "+w.Width);
   Shot(w,"Start");
   var model=new ModelDouble{assembly=true,sample=data,swFile=test!="Chinese"};
   q.TestHost=model;
   void Press(string name)=>Click(w,name);
+  Need(((Button)w.FindName("BatchTab")).IsVisible&&!((Button)w.FindName("CoordTab")).IsVisible,"primary batch");
+  Press("Other");Need(((Button)w.FindName("CoordTab")).IsVisible,"more coordinates");
   Press("CoordTab");var qty=(TextBox)w.FindName("Qty");qty.Text="101";
   Need(TextAt("Hint").StartsWith(en?"Quantity":"数量"),TextAt("Hint"));Shot(w,"Invalid");qty.Text="1";
   Press("Apply");Need(model.writes==1,"direct coordinate "+TextAt("Hint"));
   Press("RingTab");Press("Seed");Press("Axis");Shot(w,"Circular");Press("Apply");
   Need(model.writes==2&&model.lastCount==5,"direct circle");
   Press("LineTab");var two=(CheckBox)w.FindName("Two");two.IsChecked=true;two.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));Shot(w,"Linear");
-  Press("BatchTab");Press("Scan");Need(ButtonAt("Apply").Contains("6"),"batch");Shot(w,"Batch");
+  Press("BatchTab");Need(!((Button)w.FindName("CoordTab")).IsVisible,"collapse after changing command");Press("Scan");Need(ButtonAt("Apply").Contains("6"),"batch");Shot(w,"Batch");
   Press("SwapTab");Press("SwapRead");Shot(w,"Swap");
   Press("BillTab");Press("BillRead");Need(TextAt("BillTotal").Contains(en?"Known":"已知"),"BOM");Shot(w,"BOM");
   Press("PlaceTab");
@@ -125,8 +129,8 @@ partial class Desk {
     Dialog(owner,"Assistant",x=>Shot(x,"AI"));
   });
   Dialog(w,"Settings",owner=>{
-    ((TextBlock)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma011.CATScript";
-    ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma011\CAD\SOLIDWORKS\Zouma011.swp";
+    ((TextBlock)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma.CATScript";
+    ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma011\CAD\SOLIDWORKS\Zouma.swp";
     ((TextBox)owner.FindName("Location")).Text=@"D:\Tools\Zouma011\标准件库";
     ((TextBlock)owner.FindName("Account")).Text="Windows · Demo";
     ((TextBlock)owner.FindName("Profile")).Text=@"%LOCALAPPDATA%\Zouma\Library011";
@@ -134,6 +138,19 @@ partial class Desk {
     Need(box.Items.Count==3&&box.SelectedIndex==Array.IndexOf(Ui.Options,Ui.Preference(root)),"saved option");
     foreach(string key in new[]{"Cad","Color","Files","Updates","About"}){
      Click(owner,key);Shot(owner,key);
+     if(key=="About"){
+      string credit=en?"by duorb":"合璧 duorb 出品";
+      int credits=0;
+      void Inspect(DependencyObject item){
+       if(item is TextBlock tb&&tb.IsVisible){
+        Need(!tb.Text.Contains("若合")&&!tb.Text.ToLowerInvariant().Contains("ruohe"),"legacy credit");
+        if(tb.Text==credit)credits++;
+       }
+       for(int i=0;i<VisualTreeHelper.GetChildrenCount(item);i++)Inspect(VisualTreeHelper.GetChild(item,i));
+      }
+      owner.UpdateLayout();Inspect(owner);Need(credits==3,"header, card and footer: "+credits);
+      Log("About "+credit+" x "+credits);
+     }
     }
     if(set>=0){
      box.SelectedIndex=set;

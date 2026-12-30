@@ -10,7 +10,7 @@ using System.Windows.Forms;
 static class MacroInstall {
  // Separate release channels. Keep existing preview toolbar bindings intact.
  // Production reserves Zouma.CATScript and a separate launch record.
- public const string Name="Zouma011.CATScript";
+ public const string Name="Zouma.CATScript";
  static string Title=>Ui.T("ZOUMA011CATIAShortcut");
  const string Body=@"Language=""VBSCRIPT""
 Sub CATMain()
@@ -48,7 +48,7 @@ Sub CATMain()
   On Error GoTo 0
 End Sub";
  public static string Profile {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Zouma","Library011");}}
- static string Receipt(string profile){return Path.Combine(profile,"macro011.txt");}
+ static string Receipt(string profile){return Path.Combine(profile,"macro-stable.txt");}
  static string[] Record(string profile){
    string record=Receipt(profile);
    if(File.Exists(record)){
@@ -69,7 +69,7 @@ End Sub";
  static byte[] Encode(string path)=>Encoding.ASCII.GetBytes(Body.Replace("\r","").Replace("@PATH@",path).Replace("\n","\r\n")+"\r\n");
  static byte[] Legacy(string exe)=>Encode(Expression(exe));
  static byte[] Script(string profile){
-   // This path is fixed for the lifetime of the preview channel. The EXE can move.
+   // This path is fixed for the lifetime of the stable channel. The EXE can move.
    return Encode(Expression(Receipt(profile))+@"
   Dim route
   Set fs = CreateObject(""Scripting.FileSystemObject"")
@@ -93,11 +93,11 @@ End Sub";
  }
  static string Build=>System.Reflection.Assembly.GetExecutingAssembly().GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>().InformationalVersion;
  static Version Rank(string build){
-   var m=Regex.Match(build??"", @"^(\d+)\.(\d+)\.(\d+)-preview\.i18n(?:\.fix(\d+))?$");
+   var m=Regex.Match(build??"", @"^(\d+)\.(\d+)\.(\d+)$");
    if(!m.Success)return null;
-   return new Version(int.Parse(m.Groups[1].Value),int.Parse(m.Groups[2].Value),int.Parse(m.Groups[3].Value),m.Groups[4].Success?int.Parse(m.Groups[4].Value):0);
+   return new Version(int.Parse(m.Groups[1].Value),int.Parse(m.Groups[2].Value),int.Parse(m.Groups[3].Value),0);
  }
- // Update an already installed, unmodified preview only. Never register CAD libraries here.
+ // Update an already installed, unmodified stable macro only. Never register CAD libraries here.
  internal static bool Follow(string profile,string exe,string version){
    try{
     var saved=Record(profile);
@@ -113,7 +113,7 @@ End Sub";
    }catch{return false;}
  }
  internal static void FollowInstalled(string profile)=>Follow(profile,System.Reflection.Assembly.GetExecutingAssembly().Location,Build);
- public static string DefaultFolder(string profile)=>Path.Combine(profile,"CAD","CATIA");
+ public static string DefaultFolder(string profile)=>Path.Combine(profile,"CAD","CATIA","Stable");
  public static string TargetFolder(string profile){
    var old=Record(profile);
    if(old[0]!=""&&Directory.Exists(old[0])&&Owned(profile,Path.Combine(old[0],Name),old[1]))return old[0];
@@ -197,9 +197,9 @@ End Sub";
    Install(profile,dir,exe);Install(profile,dir,exe);
    if(!Matches(profile,file,exe)||Suggest(profile)!=dir||!File.ReadAllText(file).Contains("OpenTextFile"))throw new Exception("macro generation");
    var bytes=File.ReadAllBytes(file);var time=File.GetLastWriteTimeUtc(file);
-   if(!Follow(profile,other,"0.11.0-preview.i18n.fix1000")||Follow(profile,exe,Build)||!Matches(profile,file,other)
+   if(!Follow(profile,other,"0.11.1")||Follow(profile,exe,Build)||!Matches(profile,file,other)
       ||File.GetLastWriteTimeUtc(file)!=time||!EqualFile(file,bytes))throw new Exception("stable macro / downgrade");
-   if(Follow(profile,exe,"0.12.0"))throw new Exception("stable channel isolation");
+   if(Follow(profile,exe,"0.12.0-preview.i18n.fix1"))throw new Exception("stable channel isolation");
    if(Remove(profile,exe)||!Remove(profile,other)||File.Exists(file))throw new Exception("macro ownership");
    Install(profile,dir,exe);File.WriteAllText(file,"manual changes");
    if(Follow(profile,other,Build))throw new Exception("manual macro protected");

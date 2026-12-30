@@ -63,7 +63,7 @@ partial class Quick {
    b.Foreground=active?Ink("#006F63"):Ink("#425E70");
    b.FontWeight=active?FontWeights.SemiBold:FontWeights.Normal;
   }
-  bool more=tool!=""||!sw&&Tick("Preselected");
+  bool more=coords||AssemblyPage(tool)||!sw&&Tick("Preselected");
   B("Other").Background=more?Ink("#20536B"):Ink("#E6ECF2");
   B("Other").Foreground=more?Brushes.White:Ink("#1C3A53");
   B("ToggleSearch").Background=Input("Search").Text!=""||Box("Group").SelectedIndex>0?Ink("#B9E9DE"):Ink("#E6ECF2");

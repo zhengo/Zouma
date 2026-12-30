@@ -106,16 +106,17 @@ partial class Catia {
    if(obj.Name!=name||!IsDirect(obj)||!Same(reference,obj.ReferenceProduct)||!start.Same(Pose(obj)))
     throw new Exception(Ui.T("FlipStale"));
   }
-  int size=doc.Product.Products.Count;
+  dynamic owner=ParentOf(obj);
+  int size=owner.Products.Count;
   try{
    int constraints=doc.Product.Connections("CATIAConstraints").Count;
    int publications=doc.Product.Publications.Count;
    removeLast=()=>{
     Guard();
-    if(doc.Product.Products.Count!=size||doc.Product.Connections("CATIAConstraints").Count!=constraints||
+    if(owner.Products.Count!=size||doc.Product.Connections("CATIAConstraints").Count!=constraints||
        doc.Product.Publications.Count!=publications)throw new Exception(Ui.T("FlipStale"));
     removeLast=null;correct=null;RemoveTracked(item);doc.Product.Update();
-    if(doc.Product.Products.Count!=size-1||IsDirect(obj))throw new Exception(Ui.T("InspectRemoval"));
+    if(owner.Products.Count!=size-1||ContainsNode(owner,obj))throw new Exception(Ui.T("InspectRemoval"));
    };
   }catch{removeLast=null;}
   correct=next=>{

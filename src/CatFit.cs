@@ -13,10 +13,10 @@ partial class Catia {
   if(s.Count2!=1)throw new Exception(Ui.T("SelectOneItemInCATIABefore"));
   return s.Item2(1);
  }
- static Frame Pose(dynamic obj)=>Frame.From(((V5)obj.Position).Values("GetComponents",12),false);
- static void Put(dynamic obj,Frame f){
+ static Frame LocalPose(dynamic obj)=>Frame.From(((V5)obj.Position).Values("GetComponents",12),false);
+ static void PutLocal(dynamic obj,Frame f){
   obj.Position.SetComponents((object)f.Matrix(false).Cast<object>().ToArray());
-  if(!f.Same(Pose(obj)))throw new Exception(Ui.T("InstancePositionOrAngleMismatch"));
+  if(!f.Same(LocalPose(obj)))throw new Exception(Ui.T("InstancePositionOrAngleMismatch"));
  }
  public Datum3 Pick(bool plane){
    return MeasureItem(SelectionItem(),plane);
@@ -29,7 +29,7 @@ partial class Catia {
      if(leaf==null||leaf.Name=="InvalidLeafProduct")throw new Exception(Ui.T("SelectGeometryOnAPartIn"));
      try{m=spa.GetMeasurableInContext(item.Reference,leaf);}
      catch{
-       if(!IsDirect(leaf))throw new Exception(Ui.T("ThisVersionCannotReadNestedAssembly"));
+
        return Pose(leaf).Map(Measure((V5)spa.GetMeasurable(item.Reference),plane));
      }
    }else m=spa.GetMeasurable(item.Reference);
@@ -56,9 +56,7 @@ partial class Catia {
    }catch{throw new Exception(Ui.T("PickACylinderCircularEdgeOr"));}
  }
  bool IsDirect(dynamic item){
-   dynamic parts=doc.Product.Products;
-   for(int i=1;i<=parts.Count;i++)if(Same(parts.Item(i),item))return true;
-   return false;
+  try{if(Same(item,doc.Product))return false;World(item,true);return true;}catch{return false;}
  }
  public Seed PickSeed(){
    if(kind=="PartDocument")return PickBody();
@@ -72,7 +70,7 @@ partial class Catia {
    if(kind=="PartDocument")return BodyPlan(seed,layout);
   CheckDoc();
   if(!IsDirect(seed.item)||!seed.frame.Same(Pose(seed.item)))throw new Exception(Ui.T("TheSeedMovedOrWasRemoved"));
-  var occupied=new List<Frame>();dynamic list=doc.Product.Products;
+  var occupied=new List<Frame>();dynamic list=ParentOf(seed.item).Products;
   for(int i=1;i<=list.Count;i++){dynamic c=list.Item(i);if(Same(c.ReferenceProduct,seed.item.ReferenceProduct))occupied.Add(Pose(c));}
    return layout.Plan(seed.frame,occupied);
  }
@@ -83,7 +81,7 @@ partial class Catia {
    var added=new List<object>();
    try{
     foreach(var f in plan){
-     dynamic ins=doc.Product.Products.AddComponent(seed.item.ReferenceProduct);
+     dynamic ins=ParentOf(seed.item).Products.AddComponent(seed.item.ReferenceProduct);
      added.Add(ins);Put(ins,f);
     }
     if(added.Count>0)doc.Product.Update();

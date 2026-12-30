@@ -49,13 +49,20 @@
     <DockPanel Margin="0,0,0,6">
      <Button DockPanel.Dock="Right" Name="Other" Width="30" Margin="4,0,0,0" Padding="1,2" Content="•••" ToolTip="@@PickMode@@"/>
      <UniformGrid Rows="1" Height="28">
-      <Button Name="PlaceTab" Content="@@ByHole@@" Margin="0,0,3,0"/><Button Name="CoordTab" Content="@@ByXYZ@@" Margin="0,0,3,0"/>
+      <Button Name="PlaceTab" Content="@@ByHole@@" Margin="0,0,3,0"/><Button Name="BatchTab" Content="@@BatchTabLabel@@" ToolTip="@@BatchHoles@@" Margin="0,0,3,0"/>
       <Button Name="RingTab" Content="@@Circular@@" Margin="0,0,3,0"/><Button Name="LineTab" Content="@@Linear@@"/>
      </UniformGrid>
     </DockPanel>
+    <DockPanel Name="BranchRow" Visibility="Collapsed" Margin="0,0,0,5">
+     <CheckBox Name="FollowAssembly" VerticalAlignment="Center" Content="@@BranchFollow@@" ToolTip="@@BranchHelp@@"/>
+     <Button Name="PickAssembly" DockPanel.Dock="Right" Content="@@BranchPick@@" Padding="4,2" ToolTip="@@PromptAssembly@@"/>
+     <CheckBox Name="PinAssembly" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="5,0,6,0" Content="@@BranchPin@@" ToolTip="@@BranchHold@@"/>
+     <TextBlock Name="AssemblyPath" Margin="6,0,0,0" TextTrimming="CharacterEllipsis" Foreground="#00796D" VerticalAlignment="Center" FontWeight="SemiBold"/>
+    </DockPanel>
+    <TextBlock Name="SharedBranch" Text="@@BranchShare@@" Visibility="Collapsed" TextWrapping="Wrap" FontSize="11" Foreground="#995300" Margin="0,0,0,4"/>
     <StackPanel Name="OtherTools" Visibility="Collapsed">
     <UniformGrid Name="ToolRow" Rows="1" Margin="0,0,0,5">
-     <Button Name="BatchTab" Content="@@BatchHoles@@" Margin="0,0,4,0"/>
+     <Button Name="CoordTab" Content="@@ByXYZ@@" Margin="0,0,4,0"/>
      <Button Name="SwapTab" Visibility="Collapsed" Content="@@Replace@@" Margin="0,0,4,0"/>
      <Button Name="BillTab" Visibility="Collapsed" Content="@@BOM@@"/>
     </UniformGrid>

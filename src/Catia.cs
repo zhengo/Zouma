@@ -14,7 +14,7 @@ partial class Catia {
  public Catia(Store data){store=data;app=V5.Connect();}
  public void Target(){
    if(app.Documents.Count<1)throw new Exception(Ui.T("OpenACATProductOrCATPart"));
-   doc=app.ActiveDocument;kind=TypeOf(doc);title=doc.Name;
+   branch=null;doc=app.ActiveDocument;kind=TypeOf(doc);title=doc.Name;
    if(kind!="PartDocument"&&kind!="ProductDocument")throw new Exception(Ui.T("SwitchToASupportedPartOr"));
  }
  static void Lines(dynamic f,IList<Point> pts,double dx=0,double dy=0){
@@ -261,8 +261,9 @@ partial class Catia {
    var instances=new List<object>();bool owned=false;
    try {
     if(product){
+      World(Owner,true);
       string file=Prepare(s,Destination(s,approved));src=OpenFile(file,out owned);
-      doc.Activate();dynamic ps=doc.Product.Products,reference=null;
+      doc.Activate();dynamic ps=Owner.Products,reference=null;
       for(int i=0;i<count;i++){
        dynamic ins=i==0?ps.AddExternalComponent(src):ps.AddComponent(reference);
        instances.Add(ins);if(i==0){
@@ -270,7 +271,8 @@ partial class Catia {
          if(!string.Equals((string)reference.Parent.FullName,file,StringComparison.OrdinalIgnoreCase))throw new IOException(Ui.T("CATIAReferencePathMismatchInsertionStopped"));
        }
        if(batch!=null)seat=batch[i];
-       if(seat==null)Move(ins,x+pitch*i,y,z);else Put(ins,seat);
+       if(!Same(ParentOf(ins),Owner))throw new Exception(Ui.T("NoBranch"));
+       if(seat==null)PutLocal(ins,new Frame(new V(x+pitch*i,y,z)));else Put(ins,seat);
       }
       doc.Product.Update();
       if(batch!=null)for(int j=0;j<count;j++)if(!batch[j].Same(Pose((dynamic)instances[j])))throw new Exception(Ui.T("PartMovedAfterUpdate"));

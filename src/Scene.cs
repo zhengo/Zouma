@@ -31,7 +31,7 @@ partial class Quick {
   busy=true;
   try{
    if(host!=null){
-    try{VerifyTarget();return;}catch{ /* stale references have been cleared */ }
+    try{VerifyTarget();UpdateBranch(passive:true);return;}catch{ /* stale references have been cleared */ }
    }
    ConnectHost();Refresh();
   }catch(Exception e){Hint(e.Message,true);}
@@ -42,11 +42,12 @@ partial class Quick {
   catch{BlockDocument(true);ForgetTarget();Refresh();throw;}
  }
  void DescribeScene(){
+  UpdateBranch(passive:true);
   bool assembly=InAssembly;
   foreach(string key in new[]{"SwapTab","BillTab","BillRead","SwapRead"})B(key).IsEnabled=assembly;
   Show("SwapTab",assembly);Show("BillTab",assembly);
   C<System.Windows.Controls.Primitives.UniformGrid>("ToolRow").Columns=assembly?3:1;
-  B("BatchTab").Margin=new Thickness(0,0,assembly?4:0,0);
+  B("CoordTab").Margin=new Thickness(0,0,assembly?4:0,0);
   Show("DocKind",host!=null);
   Say("DocKind",host==null?"":Ui.T(host.assembly?"SceneAssembly":"ScenePart"));
   Show("Preselected",!sw&&tool!="Bill");
@@ -85,6 +86,7 @@ partial class Quick {
   Request("Point");
   V v=Cad(()=>picker.Point());
   VerifyTarget();
+  if(Tree!=null){if(!UpdateBranch())throw new Exception(Ui.T("NoBranch"));v=Cad(()=>Tree.LocalPoint(v));}
   Input("X").Text=F(v.X);Input("Y").Text=F(v.Y);Input("Z").Text=F(v.Z);
   pointFromCAD=true;Refresh();
  }
@@ -121,6 +123,7 @@ partial class Host:ICatPicker {
 partial class Catia {
  internal static object[] Filters(string id,bool assembly){
   switch(id){
+   case "Assembly":return new object[]{"Product"};
    case "Scan":return new object[]{"PlanarFace"};
    case "Face":return new object[]{"PlanarFace","Plane"};
    case "Point":return new object[]{"Vertex","Point"};

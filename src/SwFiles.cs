@@ -3,8 +3,8 @@ using System.IO;
 using System.Reflection;
 using System.Linq;
 static class SwFiles {
- public const string Name="Zouma011.swp";
- static readonly string[] Files={Name,"Zouma011.bmp"};
+ public const string Name="Zouma.swp";
+ static readonly string[] Files={Name,"Zouma.bmp"};
  public static string Folder(string exe)=>Path.Combine(Path.GetDirectoryName(exe),"CAD","SOLIDWORKS");
  public static string Macro(string exe)=>Path.Combine(Folder(exe),Name);
  static byte[] Content(string name){

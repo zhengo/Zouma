@@ -55,7 +55,7 @@ partial class Catia {
   }finally{s.Clear();}
  }
  internal void TrackInstances(List<object> items,List<Frame> current,Func<Frame,List<Frame>> targets,GroupEdit edit){
-  dynamic product=doc.Product;
+  dynamic product=ParentOf((dynamic)items[0]);
   var refs=items.Select(o=>(object)((dynamic)o).ReferenceProduct).ToList();
   var names=items.Select(o=>(string)((dynamic)o).Name).ToList();
   int size=product.Products.Count, constraints=product.Connections("CATIAConstraints").Count, pubs=product.Publications.Count;

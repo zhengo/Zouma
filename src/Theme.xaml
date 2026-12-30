@@ -8,7 +8,61 @@
    </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style TargetType="TextBox"><Setter Property="Padding" Value="6,4"/><Setter Property="BorderBrush" Value="#C0CDD7"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
-  <Style TargetType="ComboBox"><Setter Property="Padding" Value="6,5"/><Setter Property="MinHeight" Value="29"/></Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="HorizontalContentAlignment" Value="Left"/>
+   <Setter Property="Padding" Value="5,0"/>
+   <Setter Property="MinHeight" Value="29"/>
+   <Setter Property="Background" Value="White"/>
+   <Setter Property="BorderBrush" Value="#C0CDD7"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+   <Style.Triggers>
+    <Trigger Property="IsEditable" Value="False">
+     <Setter Property="Template"><Setter.Value>
+      <ControlTemplate TargetType="ComboBox">
+       <Grid x:Name="Root" SnapsToDevicePixels="True">
+        <Border x:Name="Field" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+         <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="19"/></Grid.ColumnDefinitions>
+          <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" IsHitTestVisible="False" ClipToBounds="True" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"/>
+          <Path x:Name="Arrow" Grid.Column="1" Data="M0,0 L4,4 L8,0" Stroke="#506476" StrokeThickness="1.4" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         </Grid>
+        </Border>
+        <ToggleButton x:Name="DropButton" ClickMode="Press" Focusable="False" IsTabStop="False" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+         <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template>
+        </ToggleButton>
+        <Popup Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+         <Border Background="White" BorderBrush="#C0CDD7" BorderThickness="1" MinWidth="{Binding ActualWidth,ElementName=Root}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+          <ScrollViewer x:Name="DropDownScrollViewer" CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" SnapsToDevicePixels="True">
+           <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Cycle"/>
+          </ScrollViewer>
+         </Border>
+        </Popup>
+       </Grid>
+       <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Field" Property="BorderBrush" Value="#7893A5"/></Trigger>
+        <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Field" Property="BorderBrush" Value="#007F74"/></Trigger>
+        <Trigger Property="IsDropDownOpen" Value="True">
+         <Setter TargetName="Field" Property="BorderBrush" Value="#007F74"/>
+         <Setter TargetName="Arrow" Property="Stroke" Value="#007F74"/>
+        </Trigger>
+        <Trigger Property="IsEnabled" Value="False">
+         <Setter TargetName="Field" Property="Background" Value="#F1F4F7"/>
+         <Setter TargetName="Field" Property="BorderBrush" Value="#D9E1E8"/>
+         <Setter Property="Foreground" Value="#708394"/>
+        </Trigger>
+       </ControlTemplate.Triggers>
+      </ControlTemplate>
+     </Setter.Value></Setter>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style TargetType="ComboBoxItem">
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Padding" Value="5,3"/>
+   <Setter Property="MinHeight" Value="25"/>
+  </Style>
   <Style x:Key="line" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Foreground" Value="#516B81"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="Margin" Value="8,0,0,0"/></Style>
   <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#007F74"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
   <Style x:Key="Hint" TargetType="TextBlock"><Setter Property="Foreground" Value="#596F81"/><Setter Property="FontSize" Value="12"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="20"/></Style>

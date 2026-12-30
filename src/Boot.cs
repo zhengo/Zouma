@@ -13,9 +13,9 @@ using System.Threading.Tasks;
 
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly:System.Reflection.AssemblyVersion("0.11.0.0")]
-[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 Fix 7")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix7")]
-[assembly:System.Reflection.AssemblyCompany("若合 RUOHE")]
+[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11.0 Fix 8")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0")]
+[assembly:System.Reflection.AssemblyCompany("合璧 duorb")]
 [assembly:System.Reflection.AssemblyProduct("走马 ZOUMA")]
 class Boot{
  internal static Quick StartPanel(Store db,string[] args){
@@ -58,7 +58,7 @@ class Boot{
    if(args.Length==1&&args[0]=="--macro"){MacroInstall.Prompt(System.Reflection.Assembly.GetExecutingAssembly().Location);return 0;}
    bool cat=args.Length>0&&(args[0]=="/panel"||args[0]=="/from");
    var channel=PanelChannel.Name;
-   string mutex=@"Local\ZoumaDesk011"+System.Security.Principal.WindowsIdentity.GetCurrent().User.Value;
+   string mutex=@"Local\ZoumaDeskStable"+System.Security.Principal.WindowsIdentity.GetCurrent().User.Value;
 #if CHECKS
    if(LanguageTests.Root!=null){channel+="-"+System.Diagnostics.Process.GetCurrentProcess().Id;mutex=@"Local\"+channel;}
 #endif
@@ -239,8 +239,8 @@ partial class Desk {
   d.w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>{
    var owner=d.w.OwnedWindows.Cast<Window>().Single();
    Snap(owner,"settings.png");
-   ((TextBlock)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma011.CATScript";
-   ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma011\CAD\SOLIDWORKS\Zouma011.swp";
+   ((TextBlock)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma.CATScript";
+   ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma011\CAD\SOLIDWORKS\Zouma.swp";
    ((TextBlock)owner.FindName("SwStatus")).Text="宏已就绪";
    ((Button)owner.FindName("SwMake")).Content="定位宏文件";
    Snap(owner,"entry.png");

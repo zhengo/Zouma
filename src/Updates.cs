@@ -87,7 +87,7 @@ internal static class Updates {
   if(!BeginDay(root,t)||BeginDay(root,t.AddHours(23))||!BeginDay(root,t.AddHours(24)))throw new Exception("daily");
   Set(root,false);if(Enabled(root)||BeginDay(root,t.AddDays(3)))throw new Exception("opt-out");Set(root,true);if(!BeginDay(root,t.AddDays(3)))throw new Exception("resume");
   Version Read(string s)=>Parse(new Uri(s,UriKind.RelativeOrAbsolute));
-  if(Available(new Version(0,10,0,0))||!Available(new Version(0,11,0,0))||!Available(new Version(0,12,0,0)))throw new Exception("preview ordering");
+  if(Available(new Version(0,10,0,0))||Available(new Version(0,11,0,0))||!Available(new Version(0,12,0,0)))throw new Exception("stable ordering");
   if(Read("/zhengo/Zouma/releases/tag/v0.11.0")<=Read(Releases+"/tag/v0.9.9")||
      Read(Releases+"/tag/v0.12.0")<=Read(Releases+"/tag/v0.11.9"))throw new Exception("version");
   foreach(var s in new[]{Releases+"/tag/v0.11.0-beta","https://example.org/zhengo/Zouma/releases/tag/v1.0.0",Releases+"/tag/v1.0.0?x=1","/other/Zouma/releases/tag/v1.0.0"}){
