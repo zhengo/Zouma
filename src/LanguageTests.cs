@@ -92,7 +92,7 @@ partial class Desk {
   Need(TextAt("Hint").StartsWith(en?"Quantity":"数量"),TextAt("Hint"));Shot(w,"Invalid");qty.Text="1";
   Press("Apply");Need(confirm.Contains(en?"Insert at the root":"插入根装配")&&model.writes==0,"confirmation "+confirm);
   Press("RingTab");Press("Seed");Press("Axis");Shot(w,"Circular");Press("Apply");
-  Need(confirm.Contains(en?"around circle":"整圈"),"circle");
+  Need(model.writes==1&&model.lastCount==5,"direct circle");
   Press("LineTab");var two=(CheckBox)w.FindName("Two");two.IsChecked=true;two.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));Shot(w,"Linear");
   Press("BatchTab");Press("Scan");Need(ButtonAt("Apply").Contains("6"),"batch");Shot(w,"Batch");
   Press("SwapTab");Press("SwapRead");Shot(w,"Swap");
@@ -140,7 +140,7 @@ partial class Desk {
      Shot(owner,"Changed");
     }
   });
-  Need(model.writes==0,"unexpected write");Log("PASS");
+  Need(model.writes==1,"unexpected write");Log("PASS");
  }
 }
 #endif

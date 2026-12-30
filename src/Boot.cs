@@ -13,8 +13,8 @@ using System.Threading.Tasks;
 
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly:System.Reflection.AssemblyVersion("0.11.0.0")]
-[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 Fix 3")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix3")]
+[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 Fix 4")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix4")]
 [assembly:System.Reflection.AssemblyCompany("若合 RUOHE")]
 [assembly:System.Reflection.AssemblyProduct("走马 ZOUMA")]
 class Boot{
@@ -73,6 +73,7 @@ class Boot{
 #if CHECKS
     LanguageTests.Attach(q);
 #endif
+    if(args.Length==0)MacroInstall.FollowInstalled(profileRoot);
     q.EnableReminder();app.Run(q.window);
     m.ReleaseMutex();
    }
@@ -151,6 +152,7 @@ partial class Desk {
    if(n7<1)throw new Exception("0.7 package");Log("0.7 package migrated: "+n7);
   }
   Log("macro install / repeat / redirect / removal / foreign script guard OK");
+  Log("CATScript legacy migration, unchanged bytes and timestamp, downgrade guard and channel isolation OK");
   Log("suggested macro directory: "+MacroInstall.Suggest(MacroInstall.Profile));
   var routes=new Store(Path.Combine(root,"paths"));
   foreach(bool isSw in new[]{false,true}){

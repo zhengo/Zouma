@@ -96,6 +96,7 @@ partial class Quick {
   if(length!=null)Input("Len").Text=length;
  }
  void SelectPart(){
+  if(correct!=null)ForgetCorrection();
   int i=Box("PartType").SelectedIndex;
   family=i<0?null:visible[i];
   Show("PartDetails",family!=null);Show("Empty",family==null);
@@ -116,6 +117,7 @@ partial class Quick {
   changing=false;Refresh();
  }
  void Changed(){
+  if(!changing&&correct!=null)ForgetCorrection();
   if(changing)return;
   changing=true;Input("FixedMass").Clear();changing=false;Refresh();
  }
@@ -153,7 +155,8 @@ partial class Quick {
   string path=db.CatalogPath(spec,sw);
   if(!Ui.Confirm(window,Ui.T("CreateOrReuseThisCatalogFile")+path,Ui.T("ZOUMACreateFile")))return;
   CheckSession();window.IsEnabled=false;
-  string result=CreateHost().Generate(spec);
+  var generator=Cad(()=>CreateHost());
+  string result=Work(Ui.T("WorkingPlace"),()=>generator.Generate(spec));
   Hint(Ui.T("Created")+result+db.RecordResult(spec,sw,result));
  }
  void CheckSession(){

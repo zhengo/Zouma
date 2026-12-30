@@ -9,6 +9,10 @@
    <Button Name="UpdateLink" Background="Transparent" Foreground="#00695E" FontWeight="SemiBold"/>
   </DockPanel></Border>
   <StackPanel DockPanel.Dock="Bottom" Margin="13,3,13,12">
+   <StackPanel Name="ProgressArea" Visibility="Collapsed" Margin="0,2,0,10">
+    <TextBlock Name="ProgressText" Foreground="#006D62" TextWrapping="Wrap" FontWeight="SemiBold"/>
+    <ProgressBar IsIndeterminate="True" Height="4" Foreground="#008A79" Background="#D3E8E6" BorderThickness="0" Margin="0,6,0,0"/>
+   </StackPanel>
    <TextBlock Name="Hint" MaxHeight="108" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" Margin="0,0,0,9" LineHeight="18" Foreground="#344E65"/>
    <DockPanel><Button Content="@@Reset@@" Name="Clear" Width="76" ToolTip="@@ClearPicksSeedDirectionsAndOffset@@"/><Button Content="@@Close@@" Name="Close" DockPanel.Dock="Right" Width="64"/><Button Name="Apply" Style="{StaticResource Primary}" Margin="7,0" Content="@@Insert@@"/></DockPanel>
   </StackPanel>
@@ -102,7 +106,20 @@
      <TextBlock Name="PlaceLabel" FontWeight="SemiBold" Text="@@PickOneReferenceInCADThen@@" Margin="0,6,0,6"/>
      <DockPanel Name="SingleHole" Margin="0,0,0,6"><Button Name="Hole" Width="100" Content="@@ReadAxis@@"/><TextBlock Name="HoleText" Style="{StaticResource line}"/></DockPanel>
      <DockPanel><Button Name="Face" Width="100" Content="@@ReadFace@@"/><TextBlock Name="FaceText" Style="{StaticResource line}"/></DockPanel>
-     <DockPanel Margin="0,8,0,4"><CheckBox Name="Flip" Content="@@Reverse@@" VerticalAlignment="Center" Width="100"/><TextBlock Text="@@Offset@@" VerticalAlignment="Center" Margin="6,0,10,0"/><TextBlock DockPanel.Dock="Right" Text="mm" Style="{StaticResource line}"/><TextBox Name="Offset" Text="0"/></DockPanel>
+     <DockPanel Margin="0,8,0,4"><Button Name="Correct" Visibility="Collapsed" Content="@@FlipLast@@" Foreground="#006C61" Background="#D6EFEB" Padding="8,4"/><CheckBox Name="Flip" Content="@@Reverse@@" VerticalAlignment="Center" Width="100"/><TextBlock Text="@@Offset@@" VerticalAlignment="Center" Margin="6,0,10,0"/><TextBlock DockPanel.Dock="Right" Text="mm" Style="{StaticResource line}"/><TextBox Name="Offset" Text="0"/></DockPanel>
+     <Border Name="DirectionCard" Visibility="Collapsed" Background="White" CornerRadius="5" Padding="7,3" Margin="0,2,0,3">
+      <DockPanel>
+       <Canvas Name="SectionDiagram" Width="90" Height="30" Margin="0,0,8,0" VerticalAlignment="Center">
+        <Path Data="M44,1 H89 V9 H44 Z M44,21 H89 V29 H44 Z" Fill="#C9D9E0"/>
+        <Path Data="M44,0 V30" Stroke="#008574" StrokeThickness="1.5"/>
+        <Canvas Name="SectionBolt" Width="88" Height="30" RenderTransformOrigin="0.5,0.5">
+         <Path Data="M32,6 H44 V24 H32 L30,22 V8 Z M44,11 H74 L78,15 L74,19 H44 Z" Fill="#224965"/>
+         <Path Data="M30,12 H36 V18 H30 Z" Fill="#FFB156"/>
+        </Canvas>
+       </Canvas>
+       <TextBlock Name="DirectionText" VerticalAlignment="Center" TextWrapping="Wrap"/>
+      </DockPanel>
+     </Border>
      </StackPanel>
     </StackPanel>
     <StackPanel Name="RingSection" Visibility="Collapsed">
@@ -148,6 +165,7 @@
         <TextBlock Text="@@TotalIncludingSeed@@"/>
         <TextBox Name="Total" Text="6" Margin="0,5,0,7"/>
         <TextBlock Name="Step" Foreground="#00796E" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Text="@@OrbitAuto@@" Foreground="#36536B" Margin="0,6,0,0" TextWrapping="Wrap"/>
         <TextBlock Text="@@OrangeSeed71@@" Foreground="#796042" Margin="0,5,0,0"/>
        </StackPanel>
       </DockPanel>

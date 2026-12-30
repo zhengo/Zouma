@@ -44,7 +44,10 @@ partial class Catia {
     }catch{throw new Exception(Ui.T("SelectAFlatFaceOrDatum"));}
    }
    V Dir()=>Frame.Read(m.Values("GetAxis",3),0);
-   try{return new Datum3(Frame.Read(m.Values("GetPointsOnAxis",9),0),Dir(),"圆柱",2*(double)d.Radius);}catch{}
+   try{
+    var ends=m.Values("GetPointsOnAxis",9);
+    return new Datum3(Frame.Read(ends,0),Dir(),"圆柱",2*(double)d.Radius){end1=Frame.Read(ends,3),end2=Frame.Read(ends,6)};
+   }catch{}
    try{return new Datum3(Frame.Read(m.Values("GetCenter",3),0),Dir(),"圆边",2*(double)d.Radius);}catch{}
    try{
      var pts=m.Values("GetPointsOnCurve",9);return new Datum3(Frame.Read(pts,0),Frame.Read(m.Values("GetDirection",3),0),"直线");

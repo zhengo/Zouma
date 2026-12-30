@@ -27,7 +27,7 @@ partial class Quick {
   On("SwapRead",()=>{
    swap=null;Refresh();ConnectHost();if(!InAssembly)throw new Exception(Ui.T("SelectATopLevelComponentIn"));
    Request("SwapRead");
-   var item=host.ReadSeed();if(!File.Exists(item.path))throw new Exception(Ui.T("SelectASavedFullyLoadedPart"));
+   var item=Cad(()=>host.ReadSeed());if(!File.Exists(item.path))throw new Exception(Ui.T("SelectASavedFullyLoadedPart"));
    swap=item;Refresh();
   });
   On("BillRead",ReadBill);
@@ -50,7 +50,7 @@ partial class Quick {
   listing=true;Rows.Children.Clear();var box=Box("Diameter");box.Items.Clear();
   try{
    Request(scan?"Scan":"Multi");
-   var found=Actions.Holes(scan,out var plane);batchPlane=face=plane;
+   Datum3 plane=null;var found=Work(Ui.T("WorkingCheck"),()=>Actions.Holes(scan,out plane));batchPlane=face=plane;
    var groups=found.GroupBy(Dia).OrderByDescending(g=>g.Count()).ToList();
    box.Items.Add(new ComboBoxItem{Content=Ui.T("AllDiameters"),Tag=""});
    foreach(var g in groups)box.Items.Add(new ComboBoxItem{Content="Ø "+g.Key+" mm   ·   "+g.Count()+Ui.T("Positions"),Tag=g.Key});
@@ -73,7 +73,8 @@ partial class Quick {
  void ReadBill(){
   ClearBill();Refresh();ConnectHost();
   if(!InAssembly)throw new Exception(Ui.T("OpenACATProductOrSLDASMAssembly"));
-  var rows=BomItem.Group(Actions.Bill(Box("BillScope").SelectedIndex==1));
+  bool expand=Box("BillScope").SelectedIndex==1;
+  var rows=BomItem.Group(Work(Ui.T("WorkingCheck"),()=>Actions.Bill(expand)));
   if(rows.Count==0)throw new Exception(Ui.T("NoItemsToCount"));
   bill=rows;snapshot=BomItem.Csv(rows,host.title,Scope);
   int unknown=rows.Where(r=>!r.grams.HasValue).Sum(r=>r.qty);
@@ -117,7 +118,8 @@ partial class Quick {
  void ApplyTools(){
   if(AssemblyPage(tool)&&!InAssembly)throw new Exception(Ui.T("OpenACATProductOrSLDASMAssembly"));
   if(tool=="Bill"){
-   string Review()=>BomItem.Csv(BomItem.Group(Actions.Bill(Box("BillScope").SelectedIndex==1)),host.title,Scope);
+   bool expand=Box("BillScope").SelectedIndex==1;
+   string Review()=>BomItem.Csv(BomItem.Group(Work(Ui.T("WorkingCheck"),()=>Actions.Bill(expand))),host.title,Scope);
    var dlg=new SaveFileDialog{Filter=Ui.T("ExcelCSVCsv"),FileName="BOM"+DateTime.Now.ToString("yyyyMMddHHmmss"),OverwritePrompt=false};
    if(dlg.ShowDialog(window)!=true)return;
    VerifyTarget();
@@ -125,20 +127,20 @@ partial class Quick {
    if(File.Exists(dlg.FileName))throw new IOException(Ui.T("FileExistsChooseADifferentName"));
    BomItem.Save(dlg.FileName,snapshot);Hint(Ui.T("Exported")+bill.Count+Ui.T("Rows")+dlg.FileName);return;
   }
-  var path=host.Destination(spec);
+  var path=Cad(()=>host.Destination(spec));
   string head=host.full+"\n"+Ui.Summary(family,spec)+"\n"+(path??Ui.T("UnlinkedGeometryInPart"))+"\n";
   if(tool=="Swap"){
    SwapGuard.Validate(swap,path);
    if(!Approve(head+Ui.T("ReplaceOnly")+swap.name+Ui.T("Original")+swap.path+Ui.T("KeepOrigin")+Frame.Fmt(swap.frame.p)+Ui.T("AndOrientationCheckMatesAndConstraints")))return;
    VerifyTarget();window.IsEnabled=false;
-   string file=Actions.Swap(swap,spec,path);
+   string file=Work(Ui.T("WorkingPlace"),()=>Actions.Swap(swap,spec,path));
    string report=Record(file);Reset();Hint(Ui.T("ReplacedOneInstanceAndVerifiedIts")+report);return;
   }
-  var free=Actions.Vacant(path,batch);
+  var free=Cad(()=>Actions.Vacant(path,batch));
   if(free.Count==0)throw new Exception(Ui.T("AllPositionsAlreadyUseThisReference"));
   if(!Approve(head+Ui.T("Add684")+free.Count+Ui.T("PcsSkip")+(batch.Count-free.Count)+Ui.T("Pcs686")+(host.assembly?Ui.T("OnlyIdenticalReferencesAtTheSame"):Ui.T("CheckThePartForExistingBodies"))+Ui.T("FirstPositions")+string.Join("  ",free.Take(4).Select(f=>Frame.Fmt(f.p)))+Ui.T("ConfirmThatUnrelatedHolesAreExcluded")))return;
   VerifyTarget();window.IsEnabled=false;
-  string dest=Actions.Batch(spec,free,path);
+  string dest=Work(Ui.T("WorkingPlace"),()=>Actions.Batch(spec,free,path));
   string msg=Record(path==null?null:dest);Reset();Hint(Ui.T("Inserted")+free.Count+Ui.T("PcsReviewAndSave")+msg);
  }
 }

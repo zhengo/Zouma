@@ -1,5 +1,5 @@
 key	zh-Hans	en
-ZOUMA011QuickAssembly	走马 ZOUMA 0.11  ·  快速装配	ZOUMA 0.11  ·  Quick assembly
+ZOUMA011QuickAssembly	走马 ZOUMA 0.11 Fix 4  ·  快速装配	ZOUMA 0.11 Fix 4  ·  Quick assembly
 Library	库管理	Library
 AddEditModelWithAIImport	新增、编辑、AI 建模、导入和导出库件	Add, edit, model with AI, import or export parts
 ZOUMAQuickAssembly	走马 ZOUMA    /    快速装配	ZOUMA    /    Quick assembly
@@ -71,7 +71,7 @@ OrangeSeed	橙色为原件 · 示意	Orange = seed
 ReadAxis69	读取阵列轴	Read axis
 TotalIncludingSeed	整圈总数（含原件）	Total including seed
 OrangeSeed71	橙色为原件	Orange = seed
-ZOUMA011Settings	走马 ZOUMA 0.11  ·  设置	ZOUMA 0.11  ·  Settings
+ZOUMA011Settings	走马 ZOUMA 0.11 Fix 4  ·  设置	ZOUMA 0.11 Fix 4  ·  Settings
 RUOHEZOUMA	若合  RUOHE    /    走马	RUOHE    /    ZOUMA
 ZOUMA	走马 ZOUMA	ZOUMA
 CADShortcuts	CAD 入口	CAD shortcuts
@@ -137,7 +137,7 @@ PartNotes	库件说明	Part notes
 SaveChangesAsANewSize	修改后可另存为新规格，原库件保留。返回装配后，在「我的库」中查找新规格。	Save changes as a new size. Find it in My library when you return to assembly. The original is kept.
 LocalLibraryReady	本地库就绪	Local library ready
 SelectAnUpToDateExplicit	请选择已更新的显式体积。	Select an up-to-date explicit volume.
-ExpandTheGeometricalSetInThe	请在 CATPart 树的几何集中单选一个显式体积，展开组后选具体体积。	Expand the geometrical set in the CATPart tree and select one explicit volume.
+ExpandTheGeometricalSetInThe	请点选走马插入件上的面，或在树中选择一个显式体积。普通实体面不能用作原件。	Pick a face of an inserted volume or select an explicit volume in the tree. A regular solid face cannot serve as the seed.
 UnexpectedNumberOfExplicitVolumes	显式体积数量不符。	Unexpected number of explicit volumes.
 CheckTheNewPatternSet	 请核对新建的阵列几何集。	 Check the new pattern set.
 SelectASolidBodyNotA	只支持实体，不能选曲面或草图。	Select a solid body, not a surface or sketch.
@@ -375,7 +375,7 @@ MinimumPitchIs001Mm	间距至少 0.01 mm，倒序请勾选反向。	Minimum pitc
 Pcs	{0} × {1} = {2} 件	{0} × {1} = {2} pcs
 OneWayPcs	单向 {0} 件	One way · {0} pcs
 UpToNew	\n最多新增 {0} 件	\nUp to {0} new
-ZOUMA011CATIAShortcut	走马 ZOUMA 0.11  ·  CATIA 入口	ZOUMA 0.11  ·  CATIA shortcut
+ZOUMA011CATIAShortcut	走马 ZOUMA 0.11 Fix 4  ·  CATIA 入口	ZOUMA 0.11 Fix 4  ·  CATIA shortcut
 CheckTheZOUMAExecutableAndMacro	请检查走马程序和所选宏库目录。	Check the ZOUMA executable and macro library folder.
 RemoveTheShortcutFromThePrevious	本版入口已在其他宏库中。请先移除旧入口，再改用新目录。\n	Remove the shortcut from the previous library before changing folders.\n
 AScriptWithThisNameDiffers	已有同名脚本，内容与上次安装记录不符，未覆盖。\n	A script with this name differs from the installed copy. File preserved.\n
@@ -487,7 +487,7 @@ TopLevelPartOrExplicitVolume	顶层实例或树中的显式体积	Top-level part
 CenterBoreOrAxis	法兰中心孔或轴线	Center bore or axis
 SelectAComponentBodyOrBody	请选择已装实例、实体或实体面，再点读取原件。	Select a component, body or body face, then click Read seed.
 SelectAnInstanceOrExplicitVolume	请选择已装实例或几何集内的显式体积，再点读取原件。	Select an instance or explicit volume in a geometrical set, then click Read seed.
-CountIncludesTheSeedOccupiedPositions	数量包含原件。已占位置在确认时扣除。	Count includes the seed. Occupied positions are skipped at confirmation.
+CountIncludesTheSeedOccupiedPositions	数量包含原件。自动跳过已占位置。	Count includes the seed. Occupied positions are skipped.
 UseAWholeNumberFrom2	整圈总数为 2–100 的整数。	Use a whole number from 2 to 100.
 StepUpToNew	等分角 {0:0.###}°\n最多新增 {1} 件	Step {0:0.###}°\nUp to {1} new
 SelectAComponentOrSeedIn	请选实例或零件内的原件，再点「读取原件」。	Select a component or seed in a part, then click Read seed.
@@ -706,7 +706,7 @@ CatAutoHelp	自动生成 Zouma011.CATScript，并尝试将下方目录添加到�
 CatFirstHelp	首次使用需手动将宏拖到工具栏。已有专用宏库可选「其他目录」。	Drag the macro to a toolbar once. Use Other folder for a custom library.
 CatVerify	检查并添加	Verify and add
 CatFileReady	文件已就绪	File ready
-CatFileHelp	可按 Alt + F8 查看宏，或点「检查并添加」核对目录。	Press Alt + F8 to find the macro or click Verify and add to check the folder.
+CatFileHelp	已固定宏入口。完全退出走马后，双击新版预览程序即可更新启动路径。	To update the target, quit ZOUMA and open the new preview EXE once.
 CatTestMacro	也可按 Alt + F8，选择 Zouma011.CATScript，点击「运行」。	Or press Alt + F8, select Zouma011.CATScript and click Run.
 CatSuccess	宏库已就绪。首次使用请在 CATIA 中拖出工具栏按钮。	Library ready. Drag the button to a toolbar once in CATIA.
 CatAdded	已添加到宏库	Library ready
@@ -723,7 +723,7 @@ SceneAssembly	总成	Assembly
 SeedUnknown	当前文档中的原件	seed in the active document
 SeedComponent	顶层零件实例	top-level part instance
 SeedSolid	实体或实体上的面	solid body or one of its faces
-SeedVolume	几何集中的显式体积	explicit volume in a geometrical set
+SeedVolume	原件上的面或树中的显式体积	face of an explicit volume or the volume in the tree
 GuidePickSeed	先点「选原件」，再到 CATIA 选择{0}。	Click Pick seed, then select the {0} in CATIA.
 GuideReadSeed	在模型中选择{0}，再点「读取原件」。	Select the {0} in CAD, then click Read seed.
 ReadExisting	读取已有选择（先在 CATIA 中选）	Read existing selection in CATIA
@@ -762,4 +762,20 @@ EditPattern	原件已有 CATIA 参数阵列。请在模型树中双击该阵列�
 PatternInputs	请检查原件和阵列所在的几何图形集。	Check the seed and pattern in their geometrical set.
 TryIndependent	 已撤回本次阵列。可取消勾选参数阵列，改用同组副本。	 Pattern rolled back. Uncheck the native option to create copies in the same set.
 InspectSet	 未确认清理完整，请先检查原几何图形集。	Cleanup could not be verified. Inspect the source set before continuing.
+FlipLast	翻转刚插入件	Flip last part
+WorkingCheck	正在检查模型与位置	Checking model and positions
+WorkingPlace	正在生成并校验零件	Building and checking parts
+WorkingFlip	正在原位翻转并校验	Flipping and checking placement
+WorkingPattern	正在生成并校验阵列 · 新增 {0} 件	Building and checking pattern · {0} new
+IntoBore	螺杆朝孔内 · 示意	Shank into hole · schematic
+OutOfBore	螺杆朝孔外 · 示意	Shank out of hole · schematic
+CheckShank	未判断孔内侧，请核对螺杆方向	Bore side unknown. Check shank direction
+FlipStale	模型或插入件已变化，已停止翻转。请检查原件。	Model or placement changed. Flip stopped. Check the part.
+Flipped	已在原孔翻转，未增加件数。可再次翻转，或选择下一个孔。	Flipped at the same hole. Flip again or pick the next hole.
+SeatRetained	已插入 1 件。方向不对可直接翻转，继续安装请选下一个孔。	Placed one part. Flip it here or pick the next hole.
+NextHole	此孔已插入。请选下一个孔。	Part placed. Pick the next hole.
+PatternEdit	 双击阵列可改数量。如删除阵列，请重新显示原件。	Double-click the pattern to edit its count. Show the seed again if you delete the pattern.
+OrbitAuto	整圈等分 · 原件随轴转动	Full circle · follow seed orientation
+IconFolder	工具栏图标	Toolbar icon
+IconHelp	将三个尺寸文件夹中的 I_Zouma.bmp 分别复制到 CATIA 的 resources\graphic\icons 同名目录，重启后在自定义命令中选择。	Copy I_Zouma.bmp into the matching size folders in CATIA resources\graphic\icons. Restart and choose the icon in Customize.
 PatternUndone	 已撤回本次副本。	New copies rolled back.

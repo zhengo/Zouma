@@ -9,7 +9,12 @@ partial class Catia {
  }
  Seed PickBody(){
   dynamic v=SelectionItem().Value;
-  if(TypeOf(v)!="HybridShapeVolumeExplicit")throw new Exception(Ui.T("ExpandTheGeometricalSetInThe"));
+  // CATIA returns a topological face in the viewer, the feature in the tree.
+  // Resolve only its direct owner. Never guess by name or nearest volume.
+  if(TypeOf(v).EndsWith("Face",StringComparison.Ordinal))v=v.Parent;
+  string kind=TypeOf(v);
+  if(kind=="CircPattern"||kind=="RectPattern")throw new Exception(Ui.T("EditPattern"));
+  if(kind!="HybridShapeVolumeExplicit")throw new Exception(Ui.T("ExpandTheGeometricalSetInThe"));
   return Describe(v);
  }
  // Resolve by COM identity, including nested geometrical sets. The parent of
@@ -84,7 +89,7 @@ partial class Catia {
     CheckDoc();
     dynamic pat;
     if(layout.circle){
-     pat=p.ShapeFactory.AddNewSurfacicCircPattern(seed.item,1,layout.total,10d,360d/layout.total,1,1,Ref(origin),Ref(axis),!layout.reverse,0d,false,true);
+     pat=p.ShapeFactory.AddNewSurfacicCircPattern(seed.item,1,layout.total,10d,360d/layout.total,1,1,Ref(origin),Ref(axis),!layout.reverse,0d,true,true);
     }else{
      V u=layout.a;u.Normalize();
      V v=layout.rows>1?layout.b:V.CrossProduct(u,Math.Abs(u.Z)<.9?Frame.Z:Frame.X);
@@ -95,6 +100,9 @@ partial class Catia {
     added.Add(pat);pat.Name=layout.Label+" · "+seed.name;
     p.UpdateObject(pat);
     if(layout.circle){
+     // Like Frame.Spin: rotate the orientation as well as the position.
+     // Axial bolts remain axial. Radial and angled fasteners follow the seed.
+     pat.RadialAlignment=true;
      // B31 GSD can retain the old angle after a count edit, even with CompleteCrown.
      dynamic angular=pat.AngularRepartition;
      string name=p.Parameters.GetNameToUseInRelation(angular.InstancesCount);
@@ -102,7 +110,7 @@ partial class Catia {
      added.Add(rule);
     }
     p.Update();
-    if(group.HybridShapes.Count!=before+supportCount+1||!Same(pat.ItemToCopy,seed.item))
+    if((layout.circle&&!(bool)pat.RadialAlignment)||group.HybridShapes.Count!=before+supportCount+1||!Same(pat.ItemToCopy,seed.item))
      throw new Exception(Ui.T("PatternInputs"));
     Seed shape=Describe(pat);
     V center=plan.Aggregate(seed.frame.p,(sum,f)=>sum+f.p)/layout.total;

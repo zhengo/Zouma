@@ -39,6 +39,7 @@
  <StackPanel>
  <DockPanel>
   <Button Name="CatMake" DockPanel.Dock="Right" Style="{StaticResource Primary}" Padding="14,8" Content="@@InstallMacro@@" VerticalAlignment="Center"/>
+  <Button Name="CatIcon" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="@@IconFolder@@" ToolTip="@@IconHelp@@" Margin="0,0,9,0" VerticalAlignment="Center"/>
   <Border Width="40" Height="40" Background="#E7EFF8" CornerRadius="8">
    <Viewbox Margin="8"><Path Data="M4,23 L16,3 28,23 H21 L16,15 11,23 Z" Fill="#336690"/></Viewbox>
   </Border>

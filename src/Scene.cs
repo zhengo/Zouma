@@ -38,7 +38,7 @@ partial class Quick {
   finally{busy=false;}
  }
  void VerifyTarget(){
-  try{CheckSession();host.Verify();}
+  try{CheckSession();Cad(()=>{host.Verify();return true;});}
   catch{BlockDocument(true);ForgetTarget();Refresh();throw;}
  }
  void DescribeScene(){
@@ -70,6 +70,7 @@ partial class Quick {
  string SeedLabel()=>Ui.T(host==null?"SeedUnknown":host.assembly?"SeedComponent":sw?"SeedSolid":"SeedVolume");
  string SeedHelp()=>Ui.F(CommandFirst?"GuidePickSeed":"GuideReadSeed",SeedLabel());
  void ClearReferences(){
+  ForgetCorrection();usedHole=null;
   ClearTools();hole=face=axis=null;seed=null;pose=null;layout=null;selected=new Datum3[3];
   Say("SwapName","");Say("SwapPose","");
   if(pointFromCAD){
@@ -82,7 +83,7 @@ partial class Quick {
   if(sw||!(host is ICatPicker picker))return;
   foreach(string id in new[]{"X","Y","Z"})Input(id).Clear();
   Request("Point");
-  V v=picker.Point();
+  V v=Cad(()=>picker.Point());
   VerifyTarget();
   Input("X").Text=F(v.X);Input("Y").Text=F(v.Y);Input("Z").Text=F(v.Z);
   pointFromCAD=true;Refresh();
@@ -96,7 +97,7 @@ partial class Quick {
   bool accepted;
   try{
    window.Dispatcher.Invoke(DispatcherPriority.Render,new Action(()=>{}));
-   accepted=picker.Select(id,message);
+   accepted=Work(message+" "+Ui.T("CancelPick"),()=>picker.Select(id,message));
   }catch(Exception ex){
    VerifyTarget();
    throw new Exception(Ui.T("PickFallback")+" "+ex.Message,ex);
@@ -124,7 +125,7 @@ partial class Catia {
    case "Face":return new object[]{"PlanarFace","Plane"};
    case "Point":return new object[]{"Vertex","Point"};
    case "Multi":return new object[]{"CylindricalFace","Edge","HybridShapeCircle"};
-   case "Seed":case "SwapRead":return new object[]{assembly?"Product":"AnyObject"};
+   case "Seed":case "SwapRead":return new object[]{"Face",assembly?"Product":"AnyObject"};
    case "Read1":case "Read2":case "Hole":case "Axis":
     return new object[]{"CylindricalFace","Edge","HybridShapeCircle","Line"};
    default:throw new ArgumentException(nameof(id));

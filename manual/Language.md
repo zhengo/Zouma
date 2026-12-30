@@ -36,8 +36,12 @@
 2. When you see **Library ready**, press Alt+F8 in CATIA and run Zouma011.CATScript. To add a toolbar button, open Tools → Customize → Commands → Macros and drag the script to your toolbar once.
 3. If you see **File ready**, click **Verify and add** with CATIA open. If needed, click **Copy path**. In the target CATIA session, use Alt+F8 → Macro libraries → Directories. If the folder is missing, choose Add existing library and paste the path.
 
-## Fix 3 · Pick in CATIA
+## Fix 4 · Direction and placement in CATIA
 
 The panel shows Part or Assembly when connected. Replace and BOM are available in assemblies only. In CATIA, click Pick hole or Pick face first, then select the geometry. Press Esc to cancel. Check Read existing selection to use the earlier workflow. In By XYZ, use Pick point for a vertex or point. SOLIDWORKS still reads your existing selection.
 
-In CATPart, use a single explicit volume as the seed. A native circular or rectangular pattern stays in the original geometrical set. Double-click the pattern in CATIA to edit the count or linear pitch. For independent copies, uncheck the native option. If some positions are occupied, only missing copies are added in the source set. Check the confirmation before writing.
+In CATPart, pick a face on an explicit volume or the volume in the tree. A native circular or rectangular pattern stays in the original geometrical set. Double-click the pattern in CATIA to edit the count or linear pitch. For independent copies, uncheck the native option. If some positions are occupied, only missing copies are added in the source set. Check the count before clicking Create. Patterns now run immediately and show elapsed time. Side fasteners rotate with the seed. Axial fasteners remain axial.
+
+Pick a cylindrical bore wall and a mounting plane for a direction hint. The panel shows a schematic, not an interference check. To correct a single hole placement before making further edits, click Flip last part. This retains the hole and the offset. In CATPart it replaces the newly created explicit volume. In CATProduct it repositions the instance.
+
+Keep the existing Zouma011.CATScript button. Exit the previous panel, then start the extracted preview EXE once. Existing managed scripts migrate once in place. Subsequent preview upgrades change the local target record. Custom scripts are left intact. The optional toolbar bitmaps are in CAD/CATIA/icons.

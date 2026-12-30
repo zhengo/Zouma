@@ -201,7 +201,11 @@ partial class Catia {
     for(int i=0;i<count;i++){
      dynamic placed=group.HybridShapes.Item(i+1);
      if(TypeOf(placed)!="HybridShapeVolumeExplicit")throw new Exception(Ui.T("NoExplicitVolumeWasCreated"));
-     solid.CheckCopy(MeasureSolid(doc,placed),points[i]);
+     Seed measured=MeasureSolid(doc,placed);
+     solid.CheckCopy(measured,points[i]);
+     if(count==1&&seat!=null&&batch==null){
+      try{TrackVolume(group,measured,seat);}catch{correct=null;}
+     }
     }
    }catch(Exception error){
     bool clean=true;
@@ -221,6 +225,7 @@ partial class Catia {
    var sel=doc.Selection;sel.Clear();try{sel.Add(o);sel.Delete();}finally{sel.Clear();}
  }
  public string Insert(Spec s,int count,double pitch,double x,double y,double z,Frame seat=null,string approved=null,List<Frame> batch=null){
+   correct=null;
    s.Validate();
    if(count<1||count>100||!(pitch>=0&&pitch<=100000)||count>1&&pitch==0&&batch==null||new[]{x,y,z}.Any(v=>!(Math.Abs(v)<=100000)))throw new Exception(Ui.T("CheckQuantity1100PitchAnd"));
    if(doc==null||!ReferenceEquals(V5.Unwrap(app.ActiveDocument),V5.Unwrap(doc)))throw new Exception(Ui.T("ActiveWindowChangedConfirmTheTarget"));
@@ -242,6 +247,7 @@ partial class Catia {
       }
       doc.Product.Update();
       if(batch!=null)for(int j=0;j<count;j++)if(!batch[j].Same(Pose((dynamic)instances[j])))throw new Exception(Ui.T("PartMovedAfterUpdate"));
+      if(count==1&&seat!=null&&batch==null)TrackComponent(instances[0],seat);
       return file;
     }
     if(s.asset!=null){

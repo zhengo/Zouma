@@ -7,6 +7,16 @@ using static System.Math;
 class Datum3 {
  public V point,axis;
  public double dia;
+ public V? end1,end2;
+ // A trimmed cylinder on one side of the mounting plane identifies the bore side.
+ // Edges, infinite lines and cylinders straddling the seat are ambiguous.
+ public bool? ReverseForBore(Datum3 plane){
+  if(!end1.HasValue||!end2.HasValue||Abs(V.DotProduct(axis,plane.axis))<.99999)return null;
+  double a=V.DotProduct(end1.Value-plane.point,plane.axis),b=V.DotProduct(end2.Value-plane.point,plane.axis);
+  if(Min(a,b)>=-.001&&Max(a,b)>.01)return true;
+  if(Max(a,b)<=.001&&Min(a,b)<-.01)return false;
+  return null;
+ }
  public string label;
  public Datum3(V p,V normal,string l,double diameter=0){
   if(!(normal.Length>1e-9)||!(p.Length<=2e6))throw new Exception(Ui.T("InvalidOriginOrDirection"));
@@ -26,7 +36,10 @@ class Frame {
   return b;
  }
  public V Rotate(V v)=>v.X*x+v.Y*y+v.Z*z;
- public Datum3 Map(Datum3 a)=>new Datum3(p+Rotate(a.point),Rotate(a.axis),a.label,a.dia);
+ public Datum3 Map(Datum3 a)=>new Datum3(p+Rotate(a.point),Rotate(a.axis),a.label,a.dia){
+  end1=a.end1.HasValue?p+Rotate(a.end1.Value):(V?)null,
+  end2=a.end2.HasValue?p+Rotate(a.end2.Value):(V?)null
+ };
  public double[] Matrix(bool sw){
   double k=sw?.001:1;
   var m=new[]{x.X,x.Y,x.Z,y.X,y.Y,y.Z,z.X,z.Y,z.Z,p.X*k,p.Y*k,p.Z*k};

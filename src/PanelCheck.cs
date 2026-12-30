@@ -108,6 +108,7 @@ partial class Desk {
   Press("Apply");
   Need(model.writes==2&&model.frame.p==5*Frame.X+13*Frame.Z&&model.frame.z==-Frame.Z&&model.item.Contains("M6×20")&&!Enabled("Apply"),"hole payload "+Label("Hint"));
   Menu("Platform").SelectedIndex=1;model.assembly=false;
+  q.TestConfirm=prompt=>throw new Exception("unexpected pattern confirmation");
   Press("RingTab");Press("Seed");Press("Axis");Press("Apply");Need(model.lastCount==5&&model.writes==3,"circle");
   Press("LineTab");Press("Apply");Need(model.lastCount==3&&model.writes==4,"row");
   Find<CheckBox>("Two").IsChecked=true;FieldOf("N2").Text="3";FieldOf("N1").Text="8";Visit(false);

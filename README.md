@@ -6,7 +6,20 @@
 
 **[查看已发布的正式版](https://github.com/zhengo/Zouma/releases)**　·　[发行记录与校验值](https://github.com/zhengo/Zouma/releases)　·　[CATIA V5 图文教程](manual/CATIA.md)　·　[SOLIDWORKS 图文教程](manual/SOLIDWORKS.md)
 
-> **[下载 Windows 0.11 Fix 3 预发布版](https://github.com/zhengo/Zouma/releases/download/v0.11.0-preview.i18n.fix3/Zouma011BilingualFix3.zip)** · [发行记录与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.11.0-preview.i18n.fix3)。建议在模型副本试用。0.10 仍是正式版。GitHub 的 “Code → Download ZIP” 提供源码，需要自己编译。允许个人及企业免费使用，禁止销售软件本身。详见 [许可](LICENSE)。
+> **[下载 Windows 0.11 Fix 4 预发布版](https://github.com/zhengo/Zouma/releases/download/v0.11.0-preview.i18n.fix4/Zouma011BilingualFix4.zip)** · [发行记录与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.11.0-preview.i18n.fix4)。建议在模型副本试用。0.10 仍是正式版。GitHub 的 “Code → Download ZIP” 提供源码，需要自己编译。允许个人及企业免费使用，禁止销售软件本身。详见 [许可](LICENSE)。
+
+## Fix 4 · CATIA 螺钉方向、阵列与固定宏
+
+- 按孔放置时，走马根据圆柱两端相对安装面的位置推断孔内侧，面板显示螺杆方向示意。只选圆边、轴线或无法判断时，请手动核对。插完单件可立即点「翻转刚插入件」，沿用原孔、安装面和偏移。切换文档、改选零件或开始其他操作前完成检查。
+- CATPart 可点显式体积上的面选原件。圆周阵列带着原件绕中心轴转动，端面螺钉保持轴向，侧壁螺钉跟随半径转向。整圈输入总数即可。不会自动更改旧阵列。
+- 圆周和直线阵列点击后直接生成。面板显示阶段与耗时，结束后显示新增数。CATPart 普通参数件单孔放置减少确认，孔径警告、外采附件、装配、批量和替换等保留核对。写入后请自行检查、保存。
+- CATIA 预览宏固定为 Zouma011.CATScript。完全退出旧版走马，双击解压后的新版 Zouma.exe 一次。受管理的旧预览宏在原位迁移一次，以后只改启动记录。手改宏不覆盖。图标文件在 CAD/CATIA/icons 下。SOLIDWORKS 本版仍使用包内 Zouma011.swp。
+
+### 验证范围
+
+独立 CATIA V5-6R2021 B31 试件通过。M3×6 绕 Y 轴 8 等分，原生阵列与独立副本保存重开后逐颗核对头部、杆部，8 处均正确。原生数量改为 4，间距变为 90°。另测 M6×20 带偏移重复翻转、模型变化保护、总成翻转及 6 颗轴向螺钉、原生预选面筛选、宏切换启动目标。界面方向示意不检查干涉。真实鼠标后选、图标选择器显示、R18 和本版 SOLIDWORKS 实机写入仍待复核。建议先用模型副本。Windows .NET Framework 4.8，程序及宏未签名。0.10.0 保持正式版。
+
+![原位翻转](docs/flip.png)
 
 ## Fix 3 · 文档分流、CATIA 交互选取和参数阵列
 

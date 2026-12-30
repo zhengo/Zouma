@@ -47,6 +47,8 @@ partial class Desk {
   }
   foreach(string n in new[]{"Cad","Files","Updates","About"})On(n,()=>Tab(n));
   CatMacroCard.Bind(form,profile,exe,path=>Pick(path,Ui.T("SelectARegisteredCATIAMacroFolder")+MacroInstall.Name),Message,CatLibrary.Register);
+  string icons=Path.Combine(Path.GetDirectoryName(exe),"CAD","CATIA","icons");
+  On("CatIcon",()=>{Open(icons);Message(Ui.T("IconHelp"));});
   void Info(string key,bool ready,bool conflict,string path){
    var t=Tt(key+"Status");t.Text=conflict?Ui.T("FileMismatch"):ready?Ui.T("Ready"):Ui.T("NotSetUp");
    t.Foreground=Ink(conflict?"#9C492B":ready?"#007B70":"#697F91");
@@ -72,7 +74,7 @@ partial class Desk {
   var loc=Find<TextBox>("Location");loc.Text=data.Parts;
   var beside=Find<RadioButton>("Beside");beside.IsChecked=data.Beside;Find<RadioButton>("Fixed").IsChecked=!data.Beside;
   Tt("Profile").Text=profile;Tt("Account").Text="Windows  ·  "+Store.User;
-  Tt("Version").Text=Ui.T("ZOUMA561")+Assembly.GetExecutingAssembly().GetName().Version.ToString(2);
+  Tt("Version").Text=Ui.T("ZOUMA561")+Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
   On("OpenProgram",()=>Open(Path.GetDirectoryName(exe)));
   On("OpenProfile",()=>Open(profile));
   On("Choose",()=>loc.Text=Pick(loc.Text,Ui.T("SelectThePartsCatalogRootFolder"))??loc.Text);

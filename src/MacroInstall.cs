@@ -1,12 +1,15 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 // Generated only on request from the portable client. Do not edit CATSettings or VBA projects.
 static class MacroInstall {
+ // Separate release channels. Keep existing preview toolbar bindings intact.
+ // Production reserves Zouma.CATScript and a separate launch record.
  public const string Name="Zouma011.CATScript";
  static string Title=>Ui.T("ZOUMA011CATIAShortcut");
  const string Body=@"Language=""VBSCRIPT""
@@ -50,52 +53,104 @@ End Sub";
    string record=Receipt(profile);
    if(File.Exists(record)){
      string[] a=File.ReadAllLines(record);
-     if(a.Length==2&&Path.IsPathRooted(a[0])&&Path.IsPathRooted(a[1])&&Path.GetFileName(a[1])=="Zouma.exe")return a;
+     if((a.Length==2||a.Length==3)&&Path.IsPathRooted(a[0])&&Path.IsPathRooted(a[1])&&Path.GetFileName(a[1])=="Zouma.exe")return a;
    }
    return new[]{"",""};
  }
  static bool Same(string a,string b){return string.Equals(a,b,StringComparison.OrdinalIgnoreCase);}
- static byte[] Script(string exe){
+ static string Expression(string exe){
    var expr=new StringBuilder("  exe = \"\"");
    for(int i=0;i<exe.Length;i++){
     if(i%24==0)expr.Append("\n  exe = exe");
     expr.Append(" & ChrW(").Append((int)exe[i]).Append(")");
    }
-   return Encoding.ASCII.GetBytes(Body.Replace("\r","").Replace("@PATH@",expr.ToString()).Replace("\n","\r\n")+"\r\n");
+   return expr.ToString();
  }
- public static bool Matches(string file,string exe){
-   return File.Exists(file)&&new FileInfo(file).Length<65536&&File.ReadAllBytes(file).SequenceEqual(Script(exe));
+ static byte[] Encode(string path)=>Encoding.ASCII.GetBytes(Body.Replace("\r","").Replace("@PATH@",path).Replace("\n","\r\n")+"\r\n");
+ static byte[] Legacy(string exe)=>Encode(Expression(exe));
+ static byte[] Script(string profile){
+   // This path is fixed for the lifetime of the preview channel. The EXE can move.
+   return Encode(Expression(Receipt(profile))+@"
+  Dim route
+  Set fs = CreateObject(""Scripting.FileSystemObject"")
+  If Not fs.FileExists(exe) Then Exit Sub
+  Set route = fs.OpenTextFile(exe, 1, False, -1)
+  route.SkipLine
+  exe = route.ReadLine
+  route.Close
+  If InStr(exe, Chr(34)) > 0 Or Mid(exe, 2, 2) <> "":\"" Then Exit Sub
+  If LCase(fs.GetFileName(exe)) <> ""zouma.exe"" Then Exit Sub
+  If Not fs.FileExists(exe) Then
+    MsgBox ""Open the new Zouma.exe first."", 48, ""ZOUMA""
+    Exit Sub
+  End If");
  }
+ static bool EqualFile(string file,byte[] bytes)=>File.Exists(file)&&new FileInfo(file).Length==bytes.Length&&File.ReadAllBytes(file).SequenceEqual(bytes);
+ static bool Owned(string profile,string file,string exe)=>EqualFile(file,Script(profile))||EqualFile(file,Legacy(exe));
+ public static bool Matches(string profile,string file,string exe){
+   var a=Record(profile);
+   return Same(a[1],exe)&&Same(a[0],Path.GetDirectoryName(file))&&EqualFile(file,Script(profile));
+ }
+ static string Build=>System.Reflection.Assembly.GetExecutingAssembly().GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>().InformationalVersion;
+ static Version Rank(string build){
+   var m=Regex.Match(build??"", @"^(\d+)\.(\d+)\.(\d+)-preview\.i18n(?:\.fix(\d+))?$");
+   if(!m.Success)return null;
+   return new Version(int.Parse(m.Groups[1].Value),int.Parse(m.Groups[2].Value),int.Parse(m.Groups[3].Value),m.Groups[4].Success?int.Parse(m.Groups[4].Value):0);
+ }
+ // Update an already installed, unmodified preview only. Never register CAD libraries here.
+ internal static bool Follow(string profile,string exe,string version){
+   try{
+    var saved=Record(profile);
+    if(saved[0]==""||!File.Exists(exe)||!Same(Path.GetFileName(exe),"Zouma.exe"))return false;
+    string file=Path.Combine(saved[0],Name);
+    if(!Owned(profile,file,saved[1]))return false;
+    string prior=saved.Length==3?saved[2]:File.Exists(saved[1])?System.Diagnostics.FileVersionInfo.GetVersionInfo(saved[1]).ProductVersion:null;
+    var from=Rank(prior);var to=Rank(version);
+    if(to==null||(from==null&&saved.Length==3)||(from!=null&&to<from))return false;
+    if(to==from&&Matches(profile,file,exe))return true;
+    Install(profile,saved[0],exe,version);
+    return true;
+   }catch{return false;}
+ }
+ internal static void FollowInstalled(string profile)=>Follow(profile,System.Reflection.Assembly.GetExecutingAssembly().Location,Build);
  public static string DefaultFolder(string profile)=>Path.Combine(profile,"CAD","CATIA");
  public static string TargetFolder(string profile){
    var old=Record(profile);
-   if(old[0]!=""&&Directory.Exists(old[0])&&Matches(Path.Combine(old[0],Name),old[1]))return old[0];
+   if(old[0]!=""&&Directory.Exists(old[0])&&Owned(profile,Path.Combine(old[0],Name),old[1]))return old[0];
    return DefaultFolder(profile);
  }
  public static bool CanUpdate(string profile,string folder,string exe){
    var old=Record(profile);
    string file=Path.Combine(folder,Name);
-   return Matches(file,exe)||(Same(old[0],folder)&&Matches(file,old[1]));
+   return EqualFile(file,Legacy(exe))||(Same(old[0],folder)&&Owned(profile,file,old[1]));
  }
  public static string Suggest(string profile)=>TargetFolder(profile);
- public static void Install(string profile,string folder,string exe){
+ public static void Install(string profile,string folder,string exe)=>Install(profile,folder,exe,Build);
+ static void Install(string profile,string folder,string exe,string version){
    folder=Path.GetFullPath(folder);exe=Path.GetFullPath(exe);
    if(!File.Exists(exe)||!Same(Path.GetFileName(exe),"Zouma.exe")||!Directory.Exists(folder))throw new IOException(Ui.T("CheckTheZOUMAExecutableAndMacro"));
    string file=Path.Combine(folder,Name);var old=Record(profile);
-   if(old[0]!=""&&!Same(old[0],folder)&&Matches(Path.Combine(old[0],Name),old[1]))
+   if(old[0]!=""&&!Same(old[0],folder)&&Owned(profile,Path.Combine(old[0],Name),old[1]))
       throw new IOException(Ui.T("RemoveTheShortcutFromThePrevious")+old[0]);
-   bool replace=File.Exists(file)&&!Matches(file,exe);
-   if(replace&&(!Same(old[0],folder)||!Matches(file,old[1])))throw new IOException(Ui.T("AScriptWithThisNameDiffers")+file);
+   if(exe.Length<4||exe[1]!=':'||exe[2]!='\\')throw new IOException(Ui.T("CheckTheZOUMAExecutableAndMacro"));
+   bool replace=File.Exists(file);
+   if(replace&&!CanUpdate(profile,folder,exe))throw new IOException(Ui.T("AScriptWithThisNameDiffers")+file);
    Directory.CreateDirectory(profile);
-   if(!Matches(file,exe)){
-     string temp=file+"."+Guid.NewGuid().ToString("N")+".tmp";
-     try{
-       File.WriteAllBytes(temp,Script(exe));
-       if(replace)File.Replace(temp,file,null);else File.Move(temp,file);
-     }finally{if(File.Exists(temp))File.Delete(temp);}
-   }
-   if(!Matches(file,exe))throw new IOException(Ui.T("MacroVerificationFailedAfterWriting")+file);
-   File.WriteAllLines(Receipt(profile),new[]{folder,exe});
+   string record=Receipt(profile);
+   string temp=file+"."+Guid.NewGuid().ToString("N")+".tmp";
+   string route=record+"."+Guid.NewGuid().ToString("N")+".tmp";
+   try{
+     File.WriteAllLines(route,new[]{folder,exe,version},Encoding.Unicode);
+     if(!EqualFile(file,Script(profile))){
+       File.WriteAllBytes(temp,Script(profile));
+       if(replace){
+        if(!CanUpdate(profile,folder,exe))throw new IOException(Ui.T("MacroModifiedExistingContentKept")+file);
+        File.Replace(temp,file,null);
+       }else File.Move(temp,file);
+     }
+     if(File.Exists(record))File.Replace(route,record,null);else File.Move(route,record);
+   }finally{if(File.Exists(temp))File.Delete(temp);if(File.Exists(route))File.Delete(route);}
+   if(!Matches(profile,file,exe))throw new IOException(Ui.T("MacroVerificationFailedAfterWriting")+file);
  }
  public static bool Remove(string profile,string exe){
    var old=Record(profile);
@@ -103,7 +158,7 @@ End Sub";
    string file=Path.Combine(old[0],Name);
    if(!Directory.Exists(old[0]))throw new IOException(Ui.T("MacroFolderUnavailableInstallationRecordKept")+old[0]);
    if(File.Exists(file)){
-     if(!Matches(file,exe))throw new IOException(Ui.T("MacroModifiedExistingContentKept")+file);
+     if(!Matches(profile,file,exe))throw new IOException(Ui.T("MacroModifiedExistingContentKept")+file);
      File.Delete(file);
    }
    File.Delete(Receipt(profile));return true;
@@ -136,11 +191,18 @@ End Sub";
    File.WriteAllText(exe,"test");File.WriteAllText(other,"copy");
    string file=Path.Combine(dir,Name),previous=Path.Combine(dir,"V5Parts08.CATScript");
    File.WriteAllText(previous,"original");
+   Directory.CreateDirectory(profile);
+   File.WriteAllBytes(file,Legacy(exe));File.WriteAllLines(Receipt(profile),new[]{dir,exe});
+   if(!Follow(profile,exe,Build))throw new Exception("legacy migration");
    Install(profile,dir,exe);Install(profile,dir,exe);
-   if(!Matches(file,exe)||Suggest(profile)!=dir||!File.ReadAllText(file).Contains("ChrW(20013)"))throw new Exception("macro generation");
-   Install(profile,dir,other);
+   if(!Matches(profile,file,exe)||Suggest(profile)!=dir||!File.ReadAllText(file).Contains("OpenTextFile"))throw new Exception("macro generation");
+   var bytes=File.ReadAllBytes(file);var time=File.GetLastWriteTimeUtc(file);
+   if(!Follow(profile,other,"0.11.0-preview.i18n.fix1000")||Follow(profile,exe,Build)||!Matches(profile,file,other)
+      ||File.GetLastWriteTimeUtc(file)!=time||!EqualFile(file,bytes))throw new Exception("stable macro / downgrade");
+   if(Follow(profile,exe,"0.12.0"))throw new Exception("stable channel isolation");
    if(Remove(profile,exe)||!Remove(profile,other)||File.Exists(file))throw new Exception("macro ownership");
    Install(profile,dir,exe);File.WriteAllText(file,"manual changes");
+   if(Follow(profile,other,Build))throw new Exception("manual macro protected");
    int stopped=0;
    try{Install(profile,dir,exe);}catch(IOException){stopped++;}
    try{Remove(profile,exe);}catch(IOException){stopped++;}

@@ -1,4 +1,4 @@
-走马 ZOUMA 0.11    /    CATIA V5 + SOLIDWORKS
+走马 ZOUMA 0.11 Fix 4    /    CATIA V5 + SOLIDWORKS
 若合 RUOHE 出品
 
 切换语言 / Language    设置 → 语言 / Language。选择后完全退出并重开走马。
@@ -8,6 +8,8 @@ Choose Settings → Language. Restart ZOUMA to apply. See manual/Language.html.
 无需安装器。只有添加 CAD 工具栏按钮时才需要以下设置。
 
 CATIA V5
+  已有预览宏时，退出旧走马，双击新版 Zouma.exe 一次，保留原按钮。手改宏不覆盖。
+  可选图标在 CAD\CATIA\icons。首次配置步骤如下。
   1. 打开一个 CATIA 会话。走马小窗口 → 设置 → CAD 入口 → 一键添加宏。
   2. 看到「已添加到宏库」后，在 CATIA 按 Alt+F8 即可运行 Zouma011.CATScript。
   3. 需要按钮时，在「工具 → 自定义 → 命令 → 宏」中将 Zouma011.CATScript 拖上工具栏。
@@ -28,6 +30,7 @@ SOLIDWORKS
 日常使用
   零件模式隐藏换规格和 BOM。回到小面板后请核对文档类型和名称。
   CATIA 先点「选孔轴」「选安装面」等按钮，再选几何。勾选「读取已有选择」可先选再读。
+  CATIA 按孔放置可立即翻转刚插入件。阵列可点原件上的面，核对总数后点生成直接执行。
   CATPart 默认使用原生参数阵列，独立副本也保留在原几何集内。SOLIDWORKS 仍先选再读。
   0.11 公开预览，请在副本上试用。批量识孔可按直径筛选，请排除外圆、凸台。
   换规格仅处理单个顶层实例，换后请检查配合。BOM 明细可导出 CSV，缺失重量留空。

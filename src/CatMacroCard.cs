@@ -60,7 +60,7 @@ static class CatMacroCard {
   void Refresh(string status=null){
    folder=MacroInstall.TargetFolder(profile);
    string file=Path.Combine(folder,MacroInstall.Name);
-   bool ready=MacroInstall.Registered(profile,exe)!=""&&MacroInstall.Matches(file,exe);
+   bool ready=MacroInstall.Registered(profile,exe)!=""&&MacroInstall.Matches(profile,file,exe);
    bool conflict=File.Exists(file)&&!ready&&!MacroInstall.CanUpdate(profile,folder,exe);
    bool added=ready&&status=="CatAdded";
    Text("CatPath").Text=folder;Text("CatPath").ToolTip=file;

@@ -11,6 +11,13 @@ partial class Desk {
   public V Point()=>new V(18.45,-2,37);
  }
  static void CheckScenes(Store db,Action<string> log){
+  var plane=new Datum3(2*Frame.Z,-Frame.Z,"plane");
+  var bore=new Datum3(new V(),Frame.Z,"bore",6.6){end1=2*Frame.Z,end2=-8*Frame.Z};
+  if(bore.ReverseForBore(plane)!=true||bore.ReverseForBore(new Datum3(new V(),Frame.Z,"crossing"))!=null||
+    new Datum3(new V(),Frame.Z,"edge").ReverseForBore(plane)!=null)throw new Exception("bore direction");
+  plane.axis=Frame.Z;
+  if(bore.ReverseForBore(plane)!=false)throw new Exception("flipped normal");
+  log("trimmed cylinder / reversed normal / ambiguous crossing and edge OK");
   foreach(bool sw in new[]{false,true}){
    var model=new ModelDouble{swFile=sw,sample=Path.Combine(db.Root,"scene"+(sw?".SLDPRT":".CATPart"))};
    File.WriteAllText(model.sample,"test");
