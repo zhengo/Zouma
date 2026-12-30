@@ -1,8 +1,10 @@
-![合璧出品 · 走马 ZOUMA](brand/banner.png)
+![走马 ZOUMA · 一推即合，万件随行。合璧 duorb 出品](brand/banner.png)
 
 # 走马 ZOUMA · CAD 标准件库与快速装配
 
-画一块六孔法兰，你通常要找螺钉、定规格、装第一颗，再补齐另外五颗。走马把这几步放进一个小面板。选好孔轴、安装面和法兰中心轴，总数填 6，点「插入并阵列」即可布置整圈。装反了就整组翻转。
+**一推即合，万件随行。**
+
+走马把标准件选型、批量装配和 BOM 导出放进同一个小面板。在 CATIA V5 或 SOLIDWORKS 里，少翻几次模型目录，少做几遍重复装配，也少抄一遍零件清单。
 
 **[下载 Windows 免安装正式版 0.11.0](https://github.com/zhengo/Zouma/releases/download/v0.11.0/Zouma011.zip)**　·　[校验与发行说明](https://github.com/zhengo/Zouma/releases/tag/v0.11.0)　·　[CATIA V5 教程](manual/CATIA.md)　·　[SOLIDWORKS 教程](manual/SOLIDWORKS.md)　·　[English](manual/Language.md)
 
@@ -178,4 +180,4 @@ try {
 
 欢迎在 [Issues](https://github.com/zhengo/Zouma/issues) 提交脱敏的复现步骤、版本及建议。请勿公开客户模型、图纸、账号或本机路径。
 
-合璧 duorb 出品　·　一推即合，万件随行。
+合璧 duorb 出品
