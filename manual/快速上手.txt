@@ -1,4 +1,4 @@
-走马 ZOUMA 0.11.0 Fix 8    /    CATIA V5 + SOLIDWORKS
+走马 ZOUMA 0.11.0    /    CATIA V5 + SOLIDWORKS
 合璧 duorb 出品
 
 切换语言 / Language    设置 → 语言 / Language。选择后完全退出并重开走马。

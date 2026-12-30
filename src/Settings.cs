@@ -75,7 +75,7 @@ partial class Desk {
   var loc=Find<TextBox>("Location");loc.Text=data.Parts;
   var beside=Find<RadioButton>("Beside");beside.IsChecked=data.Beside;Find<RadioButton>("Fixed").IsChecked=!data.Beside;
   Tt("Profile").Text=profile;Tt("Account").Text="Windows  ·  "+Store.User;
-  Tt("Version").Text=Ui.T("ZOUMA561")+Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion+"  ·  Fix 8";
+  Tt("Version").Text=Ui.T("ZOUMA561")+Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
   On("OpenProgram",()=>Open(Path.GetDirectoryName(exe)));
   On("OpenProfile",()=>Open(profile));
   On("Choose",()=>loc.Text=Pick(loc.Text,Ui.T("SelectThePartsCatalogRootFolder"))??loc.Text);

@@ -4,7 +4,7 @@
 
 画一块六孔法兰，你通常要找螺钉、定规格、装第一颗，再补齐另外五颗。走马把这几步放进一个小面板。选好孔轴、安装面和法兰中心轴，总数填 6，点「插入并阵列」即可布置整圈。装反了就整组翻转。
 
-**[下载 Windows 免安装正式版 0.11.0（Fix 8）](https://github.com/zhengo/Zouma/releases/download/v0.11.0/Zouma011.zip)**　·　[校验与发行说明](https://github.com/zhengo/Zouma/releases/tag/v0.11.0)　·　[CATIA V5 教程](manual/CATIA.md)　·　[SOLIDWORKS 教程](manual/SOLIDWORKS.md)　·　[English](manual/Language.md)
+**[下载 Windows 免安装正式版 0.11.0](https://github.com/zhengo/Zouma/releases/download/v0.11.0/Zouma011.zip)**　·　[校验与发行说明](https://github.com/zhengo/Zouma/releases/tag/v0.11.0)　·　[CATIA V5 教程](manual/CATIA.md)　·　[SOLIDWORKS 教程](manual/SOLIDWORKS.md)　·　[English](manual/Language.md)
 
 完整解压后运行 `Zouma.exe`，需要 Windows 和 .NET Framework 4.8。GitHub 的 Code → Download ZIP 为源代码。允许商业设计和免费分享，禁止销售软件本身，详见[许可](LICENSE)。[旧正式版 0.10](https://github.com/zhengo/Zouma/releases/tag/v0.10.0) 和 [Fix 7 预发布版](https://github.com/zhengo/Zouma/releases/tag/v0.11.0-preview.i18n.fix7) 仍可回看。
 
@@ -28,7 +28,7 @@
 
 ![隔离装配中的锁定目标](docs/target.png)
 
-## Fix 7 · 紧凑面板与整组纠正
+## 紧凑面板与整组纠正
 
 - 小面板宽 344 个 Windows 逻辑像素。点放大镜或按 Ctrl+F 打开分类和搜索。点「材料与文件」查看重量和文件。「批量识孔」在首排第二位。点「•••」找坐标插入、CATIA 预选开关，以及总成专用的换规格和 BOM。
 - 在「按孔放置」下选单件、圆周、直线或双向。仍可用独立阵列页复制已有件。
@@ -54,7 +54,7 @@ CATIA V5-6R2021 B31 在独立试件上验证圆周 6 件、单排 3 件、双向
 
 ![插入后翻转与删除](docs/flip.png)
 
-## Fix 3 · 文档分流、CATIA 交互选取和参数阵列
+## 文档分流、CATIA 交互选取和参数阵列
 
 - 零件文档不显示换规格和 BOM。总成文档提供两项工具。小面板标出当前文档类型，切换时清除旧定位。详见随包 manual/使用说明.html。
 - 在 CATIA 可先点选取按钮再选几何，也能勾选「读取已有选择」沿用旧流程。坐标插入可从几何点或顶点获取 XYZ。SOLIDWORKS 保留先选后读。

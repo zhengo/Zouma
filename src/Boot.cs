@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly:System.Reflection.AssemblyVersion("0.11.0.0")]
-[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11.0 Fix 8")]
+[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11.0")]
 [assembly:System.Reflection.AssemblyInformationalVersion("0.11.0")]
 [assembly:System.Reflection.AssemblyCompany("合璧 duorb")]
 [assembly:System.Reflection.AssemblyProduct("走马 ZOUMA")]

@@ -40,7 +40,7 @@
 
 Follow active uses the blue assembly in the tree. Lock holds it while you select geometry elsewhere. Pick chooses and locks an assembly. Clear Follow active to insert at the root. XYZ is local to the target. Changes to a shared subassembly affect every occurrence. Patterns of existing parts stay with the source.
 
-## Fix 7 · Compact panel and group correction
+## Compact panel and group correction
 
 Use Ctrl+F for search and categories. Open Material & files for mass and file settings. Batch is beside By hole. Open ••• for By XYZ, CATIA preselection and the assembly-only Replace and BOM tools.
 
