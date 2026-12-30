@@ -8,7 +8,7 @@
 
 > **准备直接使用？** 请下载 Releases 中的 `Zouma010.zip`。GitHub 的 “Code → Download ZIP” 提供源码，需要自己编译。允许个人及企业免费使用，禁止销售软件本身。详见 [许可](LICENSE)。
 
-**[下载 0.11 Fix 6 预发布版](https://github.com/zhengo/Zouma/releases/download/v0.11.0-preview.i18n.fix6/Zouma011BilingualFix6.zip)**　·　[更新说明与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.11.0-preview.i18n.fix6)　·　[预览版源码](https://github.com/zhengo/Zouma/tree/v0.11.0-preview.i18n.fix6)
+**[下载 0.11 Fix 7 预发布版](https://github.com/zhengo/Zouma/releases/download/v0.11.0-preview.i18n.fix7/Zouma011BilingualFix7.zip)**　·　[更新说明与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.11.0-preview.i18n.fix7)　·　[预览版源码](https://github.com/zhengo/Zouma/tree/v0.11.0-preview.i18n.fix7)
 
 **当前正式版 0.10** 支持按孔放置、坐标插入、圆周和直线阵列，新增 GitHub 更新提醒。另可查看 [0.11 功能预览](#011-功能预览)，了解批量识孔、保留位置换规格和 BOM 导出。
 
@@ -48,16 +48,21 @@
 
 ## 0.11 功能预览
 
-**0.11 Fix 6 已开放试用。** 下载上方预发布 ZIP，完整解压到固定位置。退出旧版走马，再运行新目录中的 Zouma.exe。0.11 各预览版共用个人库和偏好。建议先在模型副本试用。启动更新提醒仍只检查正式版。
+**0.11 Fix 7 已开放试用。** 下载上方预发布 ZIP，完整解压到固定位置。退出旧版走马，再运行新目录中的 Zouma.exe。0.11 各预览版共用个人库和偏好。建议先在模型副本试用。启动更新提醒仍只检查正式版。
 
-- **首孔直接阵列**。在「按孔放置」选孔和安装面，勾「同时阵列」，选中心轴或直线方向。总数包含首件，点「插入并阵列」一次完成。已有件仍可用独立圆周、单向和双向直线阵列。
+- **紧凑面板**。点放大镜或按 Ctrl+F 展开分类和搜索。「材料与文件」可改材料和单重。「•••」可打开批量识孔、CATIA 预选开关和总成专用的换规格、BOM。
+- **首孔直接阵列**。在「按孔放置」选孔和安装面，选「圆周」「直线」或「双向」，选中心轴或直线方向，输入含首件的总数。点「插入并阵列」。已有件仍可用独立阵列页。
+- **整组纠正**。装反了点「整组翻转」，再点恢复。排布方向或规格有误，点「删除本组」，保留定位和参数，改好后重新插入。「下一孔」结束纠正。只处理本次新增件。CATPart 翻转会重建本组，请在添加外部引用或约束前操作。
+
+![Fix 7 整组翻转与删除](https://raw.githubusercontent.com/zhengo/Zouma/v0.11.0-preview.i18n.fix7/docs/group.png)
+
 - **总成显示**。可继续使用 CATIA「请勿在打开时激活默认形状」。插入、阵列和换规格后只激活新件，旧件可右键选「展示 → 激活端节点」。
 - **预览与选型**。软件渲染的螺钉预览增加轮廓线。普通和带平弹垫的圆柱头内六角新增 M2 和 M2.5，预览版共 87 个基础规格。试搜 `M2.5x8`。
 - **按孔放置**。选好孔和安装面，核对规格后点击插入。快速装配不再弹出参数确认框。单孔偏小会在面板提示，批量放置仍会拦截过小的孔。
 - **CATIA 单孔纠正**。取消插入前的「反向」，保留螺杆朝向示意。装反了点「翻转插入件」，选错规格点「删除插入件」。删除保留孔、安装面、方向和偏移。请在添加引用或约束前操作。
 - **CATPart 目录树**。在「安装到」中使用自动识别、点选对象或输入名称。新件按「走马标准件 → 安装对象 → 规格」归组，同名对象共用一组。旧模型不自动整理，零件内分组尚不参与 BOM。
 - **插入颜色**。在「设置 → 插入颜色」修改、关闭或恢复默认翠绿色。偏好自动保存，对后续插入、换规格和阵列生效。
-- **Fix 6 实测**。独立 CATIA B31 试件已复现仅加载树的选项，测试新增端节点激活、未激活旧件保持原状、按孔生成 6 件圆周与 3×2 直线阵列、重复首件回滚、保存重开与四种小规格。
+- **Fix 7 实测**。CATIA B31 独立试件通过圆周 6 件、单排 3 件、双向 3×2、翻转、删除重插及保存重开。总成逐件核验径向 6 件的位置与朝向。7 个位置已有 4 件时，翻转和删除仅处理新增的 3 件。未验证生产总成性能和真实鼠标后选。
 - **点面选原件**。可直接点 CATPart 显式体积上的面。圆周阵列随原件转向。B31 独立试件中，8 颗侧壁螺钉保存重开后头部、杆部均通过逐颗检查，6 颗端面螺钉保持轴向。圆周和直线阵列点击即执行，面板显示阶段和耗时。
 - **固定预览宏**。保留已有 Zouma011.CATScript 按钮，退出旧面板后双击新版 Zouma.exe 一次。走马管理的旧预览宏在原位迁移一次，后续更新只切换本机启动记录。手改宏不覆盖。可选工具栏图标见随包 CAD/CATIA/icons，选择器显示仍待实测。
 - **零件与总成分开显示**。两种 CAD 的零件文档保留按孔放置、坐标插入、批量识孔、圆周和直线阵列。连接总成后再显示换规格与 BOM。
@@ -65,9 +70,9 @@
 - **CATPart 原生参数阵列**。圆周及单向、双向直线阵列与原件保存在同一几何集。B31 独立试件保存重开后，整圈 8 改 4 自动变成 90°，直线间距可改。部分位置已占用时只补同组独立副本。真实鼠标后选、多选确认与 Esc 取消仍待复核。
 - **CATIA 一键添加宏**。打开一个 CATIA 会话，点「设置 → CAD 入口 → 一键添加宏」。看到「已添加到宏库」后可按 Alt+F8 运行。首次放置工具栏按钮时，在「工具 → 自定义 → 命令 → 宏」里拖出 Zouma011.CATScript。已在 B31 隔离会话验证空库注册、已有库追加、重复点击和重启保留。未实测 R18 和手动拖放。
 - **简体中文与 English**。在「设置 → 语言 / Language」切换，退出并重开走马。默认跟随 Windows 显示语言。
-- **SOLIDWORKS** 继续使用随包的 Zouma011.swp。Fix 6 的 SOLIDWORKS 面板通过模拟测试，实机写入与着色尚未复测。
+- **SOLIDWORKS** 继续使用随包的 Zouma011.swp。Fix 7 的 SOLIDWORKS 入口、模拟面板和模拟实例检查通过，实机写入、整组纠正与着色仍待验证。
 
-[Fix 6 的 CATIA 图文步骤](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix6/manual/CATIA.md) · [SOLIDWORKS 图文步骤](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix6/manual/SOLIDWORKS.md) · [语言 / Language](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix6/manual/Language.md)
+[Fix 7 的 CATIA 图文步骤](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix7/manual/CATIA.md) · [SOLIDWORKS 图文步骤](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix7/manual/SOLIDWORKS.md) · [语言 / Language](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix7/manual/Language.md)
 
 ### 0.11 基础预览版的装配实测
 
