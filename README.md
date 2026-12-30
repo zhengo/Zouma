@@ -8,7 +8,7 @@
 
 > **准备直接使用？** 请下载 Releases 中的 `Zouma010.zip`。GitHub 的 “Code → Download ZIP” 提供源码，需要自己编译。允许个人及企业免费使用，禁止销售软件本身。详见 [许可](LICENSE)。
 
-**[下载 0.11 Fix 3 预发布版](https://github.com/zhengo/Zouma/releases/download/v0.11.0-preview.i18n.fix3/Zouma011BilingualFix3.zip)**　·　[更新说明与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.11.0-preview.i18n.fix3)　·　[预览版源码](https://github.com/zhengo/Zouma/tree/v0.11.0-preview.i18n.fix3)
+**[下载 0.11 Fix 4 预发布版](https://github.com/zhengo/Zouma/releases/download/v0.11.0-preview.i18n.fix4/Zouma011BilingualFix4.zip)**　·　[更新说明与校验值](https://github.com/zhengo/Zouma/releases/tag/v0.11.0-preview.i18n.fix4)　·　[预览版源码](https://github.com/zhengo/Zouma/tree/v0.11.0-preview.i18n.fix4)
 
 **当前正式版 0.10** 支持按孔放置、坐标插入、圆周和直线阵列，新增 GitHub 更新提醒。另可查看 [0.11 功能预览](#011-功能预览)，了解批量识孔、保留位置换规格和 BOM 导出。
 
@@ -48,16 +48,19 @@
 
 ## 0.11 功能预览
 
-**0.11 Fix 3 已开放试用。** 下载上方预发布 ZIP，完整解压到固定位置。退出旧版走马，再运行新目录中的 Zouma.exe。0.11 各预览版共用个人库和偏好。建议先在模型副本试用。启动更新提醒仍只检查正式版。
+**0.11 Fix 4 已开放试用。** 下载上方预发布 ZIP，完整解压到固定位置。退出旧版走马，再运行新目录中的 Zouma.exe。0.11 各预览版共用个人库和偏好。建议先在模型副本试用。启动更新提醒仍只检查正式版。
 
+- **螺钉方向**。在 CATIA 选孔壁和安装面，面板显示螺杆朝向示意。单孔放置后，可立即点「翻转刚插入件」保留孔位和偏移。建议在建立引用或约束前操作。
+- **点面选原件**。可直接点 CATPart 显式体积上的面。圆周阵列随原件转向。B31 独立试件中，8 颗侧壁螺钉保存重开后头部、杆部均通过逐颗检查，6 颗端面螺钉保持轴向。圆周和直线阵列点击即执行，面板显示阶段和耗时。
+- **固定预览宏**。保留已有 Zouma011.CATScript 按钮，退出旧面板后双击新版 Zouma.exe 一次。走马管理的旧预览宏在原位迁移一次，后续更新只切换本机启动记录。手改宏不覆盖。可选工具栏图标见随包 CAD/CATIA/icons，选择器显示仍待实测。
 - **零件与总成分开显示**。两种 CAD 的零件文档保留按孔放置、坐标插入、批量识孔、圆周和直线阵列。连接总成后再显示换规格与 BOM。
 - **CATIA 先点命令再选几何**。点「选孔轴」或「选安装面」，再到 CATIA 点相应几何。勾选「读取已有选择」可沿用原流程。坐标页增加「选取点」。
-- **CATPart 原生参数阵列**。圆周及单向、双向直线阵列与原件保存在同一几何集。B31 独立试件保存重开后，整圈 6 改 4 自动变成 90°，直线间距可改。部分位置已占用时只补同组独立副本。真实鼠标后选、多选确认与 Esc 取消仍待复核。
+- **CATPart 原生参数阵列**。圆周及单向、双向直线阵列与原件保存在同一几何集。B31 独立试件保存重开后，整圈 8 改 4 自动变成 90°，直线间距可改。部分位置已占用时只补同组独立副本。真实鼠标后选、多选确认与 Esc 取消仍待复核。
 - **CATIA 一键添加宏**。打开一个 CATIA 会话，点「设置 → CAD 入口 → 一键添加宏」。看到「已添加到宏库」后可按 Alt+F8 运行。首次放置工具栏按钮时，在「工具 → 自定义 → 命令 → 宏」里拖出 Zouma011.CATScript。已在 B31 隔离会话验证空库注册、已有库追加、重复点击和重启保留。未实测 R18 和手动拖放。
 - **简体中文与 English**。在「设置 → 语言 / Language」切换，退出并重开走马。默认跟随 Windows 显示语言。
-- **SOLIDWORKS** 继续使用随包的 Zouma011.swp。Fix 3 的 SOLIDWORKS 面板通过模拟测试，实机装配尚未复测。
+- **SOLIDWORKS** 继续使用随包的 Zouma011.swp。Fix 4 的 SOLIDWORKS 面板通过模拟测试，实机装配尚未复测。
 
-[Fix 3 的 CATIA 图文步骤](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix3/manual/CATIA.md) · [SOLIDWORKS 图文步骤](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix3/manual/SOLIDWORKS.md) · [语言 / Language](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix3/manual/Language.md)
+[Fix 4 的 CATIA 图文步骤](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix4/manual/CATIA.md) · [SOLIDWORKS 图文步骤](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix4/manual/SOLIDWORKS.md) · [语言 / Language](https://github.com/zhengo/Zouma/blob/v0.11.0-preview.i18n.fix4/manual/Language.md)
 
 ### 0.11 基础预览版的装配实测
 
