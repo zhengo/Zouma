@@ -99,7 +99,7 @@ partial class Quick {
    ReadPart();
    if(swap==null){Hint(Ui.T(CommandFirst?"GuideSwap":"ReadTheSeedThenChooseThe"));return;}
    if(SwapGuard.Equal(Path.GetFileName(swap.path),FileName))throw new Exception(Ui.T("SameSpecificationAdjustParametersFirst"));
-   Hint(Ui.T("KeepsTheLocalCoordinateSystemCheck"));
+   Hint(Ui.F("SwapInline",swap.name,Ui.PartName(family,spec.name)));
   }else{
    batch=null;B("Apply").Content=Ui.T("InsertBatch");ReadPart();
    var a=Checks.Where(c=>c.IsChecked==true).Select(c=>(Datum3)c.Tag).ToList();
@@ -110,7 +110,7 @@ partial class Quick {
    batch=HoleSet.Seats(a,face,C<CheckBox>("Flip").IsChecked==true,off);
    Weight(batch.Count);
    B("Apply").Content=Ui.T("InsertBatch667")+batch.Count+Ui.T("Pcs668");
-   if(spec.layers.First().label=="螺杆"&&a.Any(h=>h.dia<spec.layers.First().width))throw new Exception(Ui.T("AHoleIsSmallerThanThe"));
+   if(spec.layers.First().label=="螺杆"&&a.Any(h=>h.dia<spec.layers.First().width))throw new Exception(Ui.F("BatchSize",a.Min(h=>h.dia),spec.layers.First().width));
    Hint(Checks.Count()+Ui.T("Candidates")+batch.Count+Ui.T("PositionsZ")+Frame.Fmt(batch[0].z)+Ui.T("ExcludeOuterEdgesBossesAndUnrelated"));
   }
   B("Apply").IsEnabled=true;
@@ -128,17 +128,14 @@ partial class Quick {
    BomItem.Save(dlg.FileName,snapshot);Hint(Ui.T("Exported")+bill.Count+Ui.T("Rows")+dlg.FileName);return;
   }
   var path=Cad(()=>host.Destination(spec));
-  string head=host.full+"\n"+Ui.Summary(family,spec)+"\n"+(path??Ui.T("UnlinkedGeometryInPart"))+"\n";
   if(tool=="Swap"){
    SwapGuard.Validate(swap,path);
-   if(!Approve(head+Ui.T("ReplaceOnly")+swap.name+Ui.T("Original")+swap.path+Ui.T("KeepOrigin")+Frame.Fmt(swap.frame.p)+Ui.T("AndOrientationCheckMatesAndConstraints")))return;
    VerifyTarget();window.IsEnabled=false;
    string file=Work(Ui.T("WorkingPlace"),()=>Actions.Swap(swap,spec,path));
    string report=Record(file);Reset();Hint(Ui.T("ReplacedOneInstanceAndVerifiedIts")+report);return;
   }
   var free=Cad(()=>Actions.Vacant(path,batch));
   if(free.Count==0)throw new Exception(Ui.T("AllPositionsAlreadyUseThisReference"));
-  if(!Approve(head+Ui.T("Add684")+free.Count+Ui.T("PcsSkip")+(batch.Count-free.Count)+Ui.T("Pcs686")+(host.assembly?Ui.T("OnlyIdenticalReferencesAtTheSame"):Ui.T("CheckThePartForExistingBodies"))+Ui.T("FirstPositions")+string.Join("  ",free.Take(4).Select(f=>Frame.Fmt(f.p)))+Ui.T("ConfirmThatUnrelatedHolesAreExcluded")))return;
   VerifyTarget();window.IsEnabled=false;
   string dest=Work(Ui.T("WorkingPlace"),()=>Actions.Batch(spec,free,path));
   string msg=Record(path==null?null:dest);Reset();Hint(Ui.T("Inserted")+free.Count+Ui.T("PcsReviewAndSave")+msg);

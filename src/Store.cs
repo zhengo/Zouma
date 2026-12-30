@@ -56,7 +56,7 @@ partial class Store {
  public List<Spec> Items=new List<Spec>();
  public Store(string root):this(root,Path.Combine(root,"Parts")){}
  public Store(string root,string catalog){
-   Root=root;DefaultParts=Parts=Path.GetFullPath(catalog);Directory.CreateDirectory(Root);var cfg=Path.Combine(Root,"output.txt");if(File.Exists(cfg))Parts=File.ReadAllText(cfg);
+   Root=root;DefaultParts=Parts=Path.GetFullPath(catalog);Directory.CreateDirectory(Root);LoadTint();var cfg=Path.Combine(Root,"output.txt");if(File.Exists(cfg))Parts=File.ReadAllText(cfg);
    if(File.Exists(Db)){Items=Parse<List<Spec>>(File.ReadAllText(Db));foreach(var s in Items)s.Validate();}
  }
  public void Commit(List<Spec> rows){

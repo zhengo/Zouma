@@ -5,22 +5,51 @@ using V=System.Windows.Media.Media3D.Vector3D;
 
 partial class Host {
  internal Action<Frame> Correction=>cat?.correct;
+ internal Action RemoveLast=>cat?.removeLast;
 }
 partial class Catia {
  internal Action<Frame> correct;
- void TrackVolume(object owner,Seed last,Frame start){
+ internal Action removeLast;
+ // Only the recorded COM identity may be removed, never the user's selection.
+ void RemoveTracked(object expected){
+  CheckDoc();
+  dynamic sel=doc.Selection;sel.Clear();
+  try{
+   sel.Add(expected);
+   if(sel.Count2!=1||!Same(sel.Item2(1).Value,expected))throw new Exception(Ui.T("FlipStale"));
+   CheckDoc();sel.Delete();
+  }finally{sel.Clear();}
+ }
+ void TrackVolume(object container,object owner,Seed last,Frame start){
   // Only offer correction for the immediately inserted, standalone datum.
-  dynamic p=doc.Part,g=owner;
+  dynamic p=doc.Part,g=owner,parent=container;
+  int? originalColor=ActiveTint;
+  string category=parent.Name;
   Func<int[]> snapshot=()=>new int[]{p.Parameters.Count,p.Relations.Count,p.Bodies.Count,p.HybridBodies.Count,
-   g.HybridBodies.Count,g.HybridShapes.Count,doc.Product.Publications.Count};
+   parent.HybridBodies.Count,g.HybridBodies.Count,g.HybridShapes.Count,doc.Product.Publications.Count};
   int[] before=snapshot();
   string name=g.Name;
-  correct=next=>{
+  void Guard(){
    CheckDoc();
-   if(!before.SequenceEqual(snapshot())||g.Name!=name||!Same(g.HybridShapes.Item(1),last.item)
+   if(!before.SequenceEqual(snapshot())||parent.Name!=category||g.Name!=name||!Same(g.HybridShapes.Item(1),last.item)
      ||!Same(Locate(p.HybridBodies,last,null),g)||last.item.Name!=last.name)
     throw new Exception(Ui.T("FlipStale"));
    last.Verify(Describe(last.item));
+  }
+  removeLast=()=>{
+   Guard();
+   // This standalone group was created by PlaceVolumes only for this one placement.
+   if(g.HybridShapes.Count!=1||g.HybridBodies.Count!=0||g.Bodies.Count!=0||g.HybridSketches.Count!=0)
+    throw new Exception(Ui.T("FlipStale"));
+   int size=parent.HybridBodies.Count;
+   bool found=false;
+   for(int i=1;i<=size;i++)if(Same(parent.HybridBodies.Item(i),owner)){found=true;break;}
+   if(!found)throw new Exception(Ui.T("FlipStale"));
+   removeLast=null;correct=null;RemoveTracked(owner);p.Update();
+   if(parent.HybridBodies.Count!=size-1)throw new Exception(Ui.T("InspectRemoval"));
+  };
+  correct=next=>{
+   Guard();
    // Frames have opposite normals. Their relative rotation is a half turn
    // about the bisector of either pair of transverse basis vectors.
    V a=start.x+next.x,b=start.y+next.y,u=a.Length>b.Length?a:b;
@@ -56,6 +85,7 @@ partial class Catia {
     CheckDoc();Remove(doc,last.item);temp.Clear();p.Update();
     replacement.Verify(Describe(result));
     if(g.HybridShapes.Count!=1||!Same(g.HybridShapes.Item(1),result))throw new Exception(Ui.T("InspectSet"));
+    Paint(result,originalColor);
     last=replacement;start=next;before=snapshot();
    }catch(Exception e){
     correct=null;
@@ -70,10 +100,26 @@ partial class Catia {
  void TrackComponent(object item,Frame start){
   dynamic obj=item;
   object reference=obj.ReferenceProduct;
-  correct=next=>{
+  string name=obj.Name;
+  void Guard(){
    CheckDoc();
-   if(!IsDirect(obj)||!Same(reference,obj.ReferenceProduct)||!start.Same(Pose(obj)))
+   if(obj.Name!=name||!IsDirect(obj)||!Same(reference,obj.ReferenceProduct)||!start.Same(Pose(obj)))
     throw new Exception(Ui.T("FlipStale"));
+  }
+  int size=doc.Product.Products.Count;
+  try{
+   int constraints=doc.Product.Connections("CATIAConstraints").Count;
+   int publications=doc.Product.Publications.Count;
+   removeLast=()=>{
+    Guard();
+    if(doc.Product.Products.Count!=size||doc.Product.Connections("CATIAConstraints").Count!=constraints||
+       doc.Product.Publications.Count!=publications)throw new Exception(Ui.T("FlipStale"));
+    removeLast=null;correct=null;RemoveTracked(item);doc.Product.Update();
+    if(doc.Product.Products.Count!=size-1||IsDirect(obj))throw new Exception(Ui.T("InspectRemoval"));
+   };
+  }catch{removeLast=null;}
+  correct=next=>{
+   Guard();
    try{
     Put(obj,next);doc.Product.Update();
     if(!next.Same(Pose(obj)))throw new Exception(Ui.T("PoseChangedAfterUpdate"));

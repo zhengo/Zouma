@@ -33,7 +33,9 @@ partial class Catia {
        return Pose(leaf).Map(Measure((V5)spa.GetMeasurable(item.Reference),plane));
      }
    }else m=spa.GetMeasurable(item.Reference);
-   return Measure((V5)m,plane);
+   var result=Measure((V5)m,plane);
+   if(kind=="PartDocument")result.mount=MountOf(item.Value);
+   return result;
  }
  static Datum3 Measure(V5 m,bool plane){
    dynamic d=m;
@@ -86,6 +88,7 @@ partial class Catia {
     }
     if(added.Count>0)doc.Product.Update();
     for(int i=0;i<added.Count;i++)if(!plan[i].Same(Pose((dynamic)added[i])))throw new Exception(Ui.T("PoseChangedAfterUpdate"));
+    foreach(object v in added)Paint(v,ActiveTint);
     return added.Count;
    }catch(Exception e){
     try{for(int i=added.Count-1;i>=0;i--)Remove(doc,added[i]);}catch{throw new Exception(e.Message+Ui.T("RollbackIncompleteInspectNewInstances"));}throw;

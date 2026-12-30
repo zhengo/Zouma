@@ -32,14 +32,14 @@ partial class Desk {
   log("CATIA occurrence suffix / conflict / custom names OK");
   var model=new ModelDouble{assembly=true,sample=Path.Combine(db.Root,"Test.CATPart")};
   File.WriteAllText(model.sample,"mock");
-  var q=new Quick(db,false){TestHost=model};q.TestConfirm=t=>model.accepted;
+  var q=new Quick(db,false){TestHost=model};
   var win=q.window;
   Button B(string key)=>(Button)win.FindName(key);
   void Click(string key)=>B(key).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
   string Msg()=>((TextBlock)win.FindName("Hint")).Text;
   Click("BatchTab");Click("Scan");Need(B("Apply").IsEnabled&&B("Apply").Content.ToString().Contains("6 件"),"scan "+Msg());Snap(win,"holes.png");
-  Click("SelectNone");Need(!B("Apply").IsEnabled,"empty selection");Click("SelectAll");Click("Apply");Need(model.writes==0,"cancel");
-  model.accepted=true;Click("Apply");Need(model.writes==1&&model.lastCount==5,"placement "+Msg());
+  Click("SelectNone");Need(!B("Apply").IsEnabled,"empty selection");Click("SelectAll");Need(model.writes==0,"no write before click");
+  Click("Apply");Need(model.writes==1&&model.lastCount==5,"placement "+Msg());
   Click("Multi");Need(!B("Apply").IsEnabled,"face required");Click("Face");Need(B("Apply").IsEnabled,"plane "+Msg());
   Click("SwapTab");Click("SwapRead");Need(B("Apply").IsEnabled,"swap "+Msg());Snap(win,"swap.png");Click("Apply");Need(model.writes==2,"swap action "+Msg());
   Click("BillTab");Click("BillRead");Snap(win,"bom.png");
@@ -56,7 +56,7 @@ partial class Desk {
   var line=new Datum3(Frame.X,Frame.Z,"孔",6.6);
   Need(HoleSet.Seats(new[]{line,line},new Datum3(Frame.Z,Frame.Z,"面"),true,2).Single().p.Z==-1,"reverse offset");
   Need(HoleSet.Free(new List<Frame>{f},new List<Frame>{f}).Count==0,"duplicate");
-  log("Batch scan, multi, subset, cancel, swap, stale data, BOM grouping, mass, CSV, formula guard, no overwrite OK");
+  log("Batch scan, multi, subset, direct batch and swap, stale data, BOM grouping, mass, CSV, formula guard, no overwrite OK");
  }
 }
 #endif

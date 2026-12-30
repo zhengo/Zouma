@@ -126,6 +126,7 @@ partial class Catia:ITools {
    if(ps.Count!=start||!SwapGuard.Equal((string)swapped.ReferenceProduct.Parent.FullName,file)||
       !old.frame.Same(Pose(swapped))||other.Any(o=>!SwapGuard.Equal(BomItem.Try(()=>((dynamic)o).ReferenceProduct.Parent.FullName),old.path)))
     throw new Exception(Ui.T("ReferenceCountOrPoseCheckFailed"));
+   Paint(swapped,ActiveTint);
    return file;
   }catch(Exception e){
    string note=Ui.T("CheckTheAssemblyAndUndoIf");

@@ -152,8 +152,6 @@ partial class Quick {
   }
  }
  void Generate(){
-  string path=db.CatalogPath(spec,sw);
-  if(!Ui.Confirm(window,Ui.T("CreateOrReuseThisCatalogFile")+path,Ui.T("ZOUMACreateFile")))return;
   CheckSession();window.IsEnabled=false;
   var generator=Cad(()=>CreateHost());
   string result=Work(Ui.T("WorkingPlace"),()=>generator.Generate(spec));

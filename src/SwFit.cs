@@ -84,6 +84,7 @@ partial class Solid {
      added.Add(ins);if(ins.ReferencedConfiguration!=seed.config)ins.ReferencedConfiguration=seed.config;
      Put(ins,f);
     }
+    foreach(object v in added)Paint(v,true);
     target.GraphicsRedraw2();
     for(int i=0;i<added.Count;i++)if(!plan[i].Same(Pose((dynamic)added[i]))||((dynamic)added[i]).ReferencedConfiguration!=seed.config)throw Fail(Ui.T("PositionOrConfigurationChanged"));
     return added.Count;

@@ -13,8 +13,8 @@ using System.Threading.Tasks;
 
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly:System.Reflection.AssemblyVersion("0.11.0.0")]
-[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 Fix 4")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix4")]
+[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11 Fix 5")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0-preview.i18n.fix5")]
 [assembly:System.Reflection.AssemblyCompany("若合 RUOHE")]
 [assembly:System.Reflection.AssemblyProduct("走马 ZOUMA")]
 class Boot{
@@ -232,9 +232,21 @@ partial class Desk {
    ((TextBlock)owner.FindName("SwStatus")).Text="宏已就绪";
    ((Button)owner.FindName("SwMake")).Content="定位宏文件";
    Snap(owner,"entry.png");
-   foreach(string tab in new[]{"Files","About","Updates","Cad"}){
+   foreach(string tab in new[]{"Color","Files","About","Updates","Cad"}){
      ((Button)owner.FindName(tab)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Snap(owner,"settings"+tab+".png");
    }
+   var toggle=(CheckBox)owner.FindName("UseTint");
+   void CheckTint(bool enabled,int rgb){
+    var read=new Store(db.Root);
+    if(read.Tint!=rgb||read.ColorEnabled!=enabled)throw new Exception("placement tint persistence");
+   }
+   CheckTint(true,Store.Emerald);
+   toggle.IsChecked=false;toggle.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
+   CheckTint(false,Store.Emerald);
+   db.SaveTint(true,0x2D48AB);CheckTint(true,0x2D48AB);
+   ((Button)owner.FindName("ResetTint")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   CheckTint(true,Store.Emerald);
+   Log("tint default, disable, custom, reset, preferences reloaded OK");
    owner.Close();
   }));
   Settings(d.w,db,d.Status);Log("editors / settings OK");d.w.Close();

@@ -16,6 +16,7 @@
   <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" BorderBrush="#DDE5EB" Background="White" Padding="22,9">
    <StackPanel Orientation="Horizontal">
     <Button Name="Cad" Content="@@CADShortcuts@@" Padding="16,6"/>
+    <Button Name="Color" Content="@@ColorTab@@" Padding="14,6" Margin="5,0,0,0"/>
     <Button Name="Files" Content="@@Files@@" Padding="16,6" Margin="6,0"/>
     <Button Name="Updates" Content="@@Updates@@" Padding="16,6" Margin="0,0,6,0"/><Button Name="About" Content="@@About@@" Padding="16,6"/>
    </StackPanel>
@@ -76,6 +77,23 @@
  </DockPanel>
  </StackPanel>
 </Border>
+    </StackPanel>
+    <StackPanel Name="ColorView" Visibility="Collapsed">
+     <Border Style="{StaticResource Sheet}">
+      <StackPanel>
+       <TextBlock Style="{StaticResource Head}" Text="@@TintTitle@@"/>
+       <CheckBox Name="UseTint" Content="@@UseTintLabel@@" FontWeight="SemiBold" Margin="0,14,0,14"/>
+       <Border Background="#F3F7F9" CornerRadius="7" Padding="12">
+        <DockPanel>
+         <Button Name="ResetTint" Content="@@ColorReset@@" Style="{StaticResource Link}" DockPanel.Dock="Right" Margin="10,0,0,0"/>
+         <Button Name="PickTint" Content="@@PickColor@@" Style="{StaticResource Primary}" DockPanel.Dock="Right" Padding="14,6"/>
+         <Border Width="56" Height="34" Name="TintChip" CornerRadius="6" BorderThickness="1" BorderBrush="#20000000"/>
+         <TextBlock Name="TintHex" FontFamily="Consolas" FontSize="15" VerticalAlignment="Center" Margin="12,0"/>
+        </DockPanel>
+       </Border>
+       <TextBlock Style="{StaticResource Hint}" Text="@@TintNote@@" Margin="0,14,0,0"/>
+      </StackPanel>
+     </Border>
     </StackPanel>
     <StackPanel Name="FilesView" Visibility="Collapsed">
      <Border Style="{StaticResource Sheet}">

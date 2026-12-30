@@ -138,6 +138,7 @@ partial class Catia {
  }
  void PlaceVolumes(Spec s,int count,double pitch,V origin,Frame seat,List<Frame> batch,dynamic external){
    dynamic p=doc.Part,old=p.InWorkObject,body=null,group=null;
+   dynamic root=null,parent=null;bool newRoot=false,newParent=false;
    int initial=p.Bodies.Count;
    bool refresh=app.RefreshDisplay;
    try{
@@ -174,7 +175,16 @@ partial class Catia {
     }
     CheckDoc();
     Seed solid=MeasureSolid(doc,body);
-    group=p.HybridBodies.Add();group.Name=s.Title();
+    string target=MountName(mount);
+    root=FindSet(p.HybridBodies,"走马标准件");
+    if(root==null){root=AddSet(p.HybridBodies,"走马标准件");newRoot=true;}
+    parent=FindSet(root.HybridBodies,target);
+    if(parent==null){parent=AddSet(root.HybridBodies,target);newParent=true;}
+    string title=s.Title(),labelSet=title;
+    var taken=new HashSet<string>();
+    for(int k=1;k<=parent.HybridBodies.Count;k++)taken.Add((string)parent.HybridBodies.Item(k).Name);
+    for(int k=2;taken.Contains(labelSet);k++)labelSet=title+" · "+k;
+    group=parent.HybridBodies.Add();group.Name=labelSet;
     var points=new List<Frame>();
     for(int i=0;i<count;i++){
      CheckDoc();
@@ -202,15 +212,20 @@ partial class Catia {
      dynamic placed=group.HybridShapes.Item(i+1);
      if(TypeOf(placed)!="HybridShapeVolumeExplicit")throw new Exception(Ui.T("NoExplicitVolumeWasCreated"));
      Seed measured=MeasureSolid(doc,placed);
-     solid.CheckCopy(measured,points[i]);
+     solid.CheckCopy(measured,points[i]);Paint(placed,ActiveTint);
      if(count==1&&seat!=null&&batch==null){
-      try{TrackVolume(group,measured,seat);}catch{correct=null;}
+      try{TrackVolume(parent,group,measured,seat);}catch{correct=null;removeLast=null;}
      }
     }
    }catch(Exception error){
     bool clean=true;
     try{CheckDoc();p.InWorkObject=old;}catch{clean=false;}
     try{if(group!=null){CheckDoc();Remove(doc,group);}}catch{clean=false;}
+    try{
+     CheckDoc();
+     if(newParent&&EmptySet(parent))Remove(doc,parent);
+     if(newRoot&&EmptySet(root))Remove(doc,root);
+    }catch{clean=false;}
     try{if(body!=null){CheckDoc();Remove(doc,body);}}catch{clean=false;}
     try{if(p.Bodies.Count!=initial)clean=false;}catch{clean=false;}
     if(!clean)throw new Exception(error.Message+Ui.T("CleanupIncompleteCheckNewItems"),error);
@@ -225,7 +240,7 @@ partial class Catia {
    var sel=doc.Selection;sel.Clear();try{sel.Add(o);sel.Delete();}finally{sel.Clear();}
  }
  public string Insert(Spec s,int count,double pitch,double x,double y,double z,Frame seat=null,string approved=null,List<Frame> batch=null){
-   correct=null;
+   correct=null;removeLast=null;
    s.Validate();
    if(count<1||count>100||!(pitch>=0&&pitch<=100000)||count>1&&pitch==0&&batch==null||new[]{x,y,z}.Any(v=>!(Math.Abs(v)<=100000)))throw new Exception(Ui.T("CheckQuantity1100PitchAnd"));
    if(doc==null||!ReferenceEquals(V5.Unwrap(app.ActiveDocument),V5.Unwrap(doc)))throw new Exception(Ui.T("ActiveWindowChangedConfirmTheTarget"));
@@ -247,6 +262,7 @@ partial class Catia {
       }
       doc.Product.Update();
       if(batch!=null)for(int j=0;j<count;j++)if(!batch[j].Same(Pose((dynamic)instances[j])))throw new Exception(Ui.T("PartMovedAfterUpdate"));
+      foreach(object inserted in instances)Paint(inserted,ActiveTint);
       if(count==1&&seat!=null&&batch==null)TrackComponent(instances[0],seat);
       return file;
     }

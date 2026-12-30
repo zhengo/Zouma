@@ -174,6 +174,7 @@ partial class Solid {
        var f=AddBody(target,copy,Label(s)+" "+(i+1)+(solids.Length>1?"-"+(j+1):""));created.Add(f);
      }
    }
+   foreach(object v in created)Paint(v,assembly);
    target.GraphicsRedraw2();
    if(assembly&&batch!=null)for(int j=0;j<n;j++)if(!batch[j].Same(Pose((dynamic)created[j])))throw Fail(Ui.T("InstancePositionOrOrientationChanged"));
    return file??s.name;

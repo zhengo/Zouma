@@ -9,6 +9,11 @@
    <Button Name="UpdateLink" Background="Transparent" Foreground="#00695E" FontWeight="SemiBold"/>
   </DockPanel></Border>
   <StackPanel DockPanel.Dock="Bottom" Margin="13,3,13,12">
+   <Border Name="SizeNotice" Visibility="Collapsed" CornerRadius="5" Background="#FFF1D9" Padding="9,6" Margin="0,0,0,6">
+    <DockPanel><Path Fill="#AD580E" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,7,0" Data="F0 M8,0 L16,15 H0 Z M7.2,5 H8.8 V10 H7.2 Z M7.2,11 H8.8 V12.7 H7.2 Z"/>
+     <TextBlock Name="SizeText" Foreground="#813A04" TextWrapping="Wrap"/>
+    </DockPanel>
+   </Border>
    <StackPanel Name="ProgressArea" Visibility="Collapsed" Margin="0,2,0,10">
     <TextBlock Name="ProgressText" Foreground="#006D62" TextWrapping="Wrap" FontWeight="SemiBold"/>
     <ProgressBar IsIndeterminate="True" Height="4" Foreground="#008A79" Background="#D3E8E6" BorderThickness="0" Margin="0,6,0,0"/>
@@ -84,6 +89,14 @@
       <DockPanel><Button Name="SwapRead" Content="@@ReadSeed@@" Width="100"/><TextBlock Name="SwapName" Style="{StaticResource line}"/></DockPanel>
       <TextBlock Name="SwapPose" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,7,0,3"/>
      </StackPanel>
+     <DockPanel Name="MountRow" Margin="0,3,0,7" Visibility="Collapsed">
+      <TextBlock Text="@@MountLabel@@" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,9,0"/>
+      <Button DockPanel.Dock="Right" Name="MountReset" Content="@@MountAuto@@" ToolTip="@@MountHelp@@" Margin="4,0,0,0" Padding="7,4"/>
+      <Button DockPanel.Dock="Right" Name="MountPick" Content="@@PickMount@@" Margin="5,0,0,0" Padding="8,4"/>
+      <Grid><TextBox Name="MountName" MaxLength="100" ToolTip="@@MountHelp@@"/>
+       <TextBlock Name="MountPrompt" Foreground="#557084" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="8,0" IsHitTestVisible="False"/>
+      </Grid>
+     </DockPanel>
      <StackPanel Name="CoordSection">
       <DockPanel Margin="0,0,0,5"><Button DockPanel.Dock="Right" Name="Point" Padding="12,4" Content="@@PointPick@@"/><TextBlock Text="@@FirstOriginMm@@" FontWeight="SemiBold" Margin="0,6"/></DockPanel>
       <UniformGrid Rows="1">
@@ -106,7 +119,7 @@
      <TextBlock Name="PlaceLabel" FontWeight="SemiBold" Text="@@PickOneReferenceInCADThen@@" Margin="0,6,0,6"/>
      <DockPanel Name="SingleHole" Margin="0,0,0,6"><Button Name="Hole" Width="100" Content="@@ReadAxis@@"/><TextBlock Name="HoleText" Style="{StaticResource line}"/></DockPanel>
      <DockPanel><Button Name="Face" Width="100" Content="@@ReadFace@@"/><TextBlock Name="FaceText" Style="{StaticResource line}"/></DockPanel>
-     <DockPanel Margin="0,8,0,4"><Button Name="Correct" Visibility="Collapsed" Content="@@FlipLast@@" Foreground="#006C61" Background="#D6EFEB" Padding="8,4"/><CheckBox Name="Flip" Content="@@Reverse@@" VerticalAlignment="Center" Width="100"/><TextBlock Text="@@Offset@@" VerticalAlignment="Center" Margin="6,0,10,0"/><TextBlock DockPanel.Dock="Right" Text="mm" Style="{StaticResource line}"/><TextBox Name="Offset" Text="0"/></DockPanel>
+     <DockPanel Margin="0,8,0,4"><Button Name="Correct" Visibility="Collapsed" Content="@@FlipLast@@" Foreground="#006C61" Background="#D6EFEB" Padding="8,4"/><Button Name="DeleteLast" Visibility="Collapsed" Margin="5,0,3,0" Background="#FBE7E3" Foreground="#9B3323" Padding="8,4" Content="@@DeletePlaced@@" ToolTip="@@DeleteLastTip@@"/><CheckBox Name="Flip" Content="@@Reverse@@" VerticalAlignment="Center" Width="100"/><TextBlock Text="@@Offset@@" VerticalAlignment="Center" Margin="6,0,10,0"/><TextBlock DockPanel.Dock="Right" Text="mm" Style="{StaticResource line}"/><TextBox Name="Offset" Text="0"/></DockPanel>
      <Border Name="DirectionCard" Visibility="Collapsed" Background="White" CornerRadius="5" Padding="7,3" Margin="0,2,0,3">
       <DockPanel>
        <Canvas Name="SectionDiagram" Width="90" Height="30" Margin="0,0,8,0" VerticalAlignment="Center">

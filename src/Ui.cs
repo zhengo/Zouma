@@ -70,10 +70,6 @@ internal static class Ui {
   return Label(family.label)+name.Substring(family.label.Length);
  }
  internal static string PartInfo(Family family,string text)=>family.own==null?Label(text):text;
- internal static string Summary(Family family,Spec spec){
-  if(family==null||family.own!=null||Language=="zh-Hans")return spec.Title();
-  return PartName(family,spec.name)+"  "+Label(spec.standard)+"  "+Material(spec.material)+"\n"+spec.Title();
- }
  internal static string Material(string value)=>value!=null&&Spec.Choices.ContainsKey(value)?Label(value):value;
  sealed class DisplayValue:IValueConverter {
   public object Convert(object value,Type type,object parameter,CultureInfo culture)=>Label(value as string);

@@ -44,12 +44,13 @@ class ArrayCheck{
       d.ClearSelection2(true);dynamic obj=assembly?d.GetComponents(true)[0]:d.GetBodies2(0,false)[0];
       if(!(assembly?obj.Select4(false,d.SelectionManager.CreateSelectData(),false):obj.Select2(false,d.SelectionManager.CreateSelectData())))throw new Exception("selection");Log("selection type "+d.SelectionManager.GetSelectedObjectType3(1,-1));
      }else{
-      d.Selection.Clear();d.Selection.Add(assembly?d.Product.Products.Item(1):d.Part.HybridBodies.Item(1).HybridShapes.Item(1));
+      d.Selection.Clear();d.Selection.Add(assembly?d.Product.Products.Item(1):d.Part.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies.Item(1).HybridShapes.Item(1));
      }
      var seed=host.ReadSeed();Log("seed "+seed.name+" "+Frame.Fmt(seed.frame.p)+" vol "+seed.volume);
      var axis=new Datum3(new V(0,0,0),Frame.Z,"Z");
      var ring=new Layout(axis,6);var row=new Layout(Frame.X,4,35);var grid=new Layout(Frame.X,4,35,Frame.Y,3,-24);
      void Verify(Layout layout,int count){
+      layout.independent=true; // This suite checks independent copies and vacant positions.
       int before=host.Count(seed,layout);
       Log(layout.Label+" plan "+before);
       if(before!=count)throw new Exception("wrong plan");
@@ -69,7 +70,7 @@ class ArrayCheck{
       int n=0;
       if(assembly)n=d.Product.Products.Count;
       else{
-       var groups=d.Part.HybridBodies;
+       var groups=d.Part.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies;
        for(int i=1;i<=groups.Count;i++){
         var hs=groups.Item(i).HybridShapes;
         for(int j=1;j<=hs.Count;j++){

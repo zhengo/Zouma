@@ -1,5 +1,5 @@
 key	zh-Hans	en
-ZOUMA011QuickAssembly	走马 ZOUMA 0.11 Fix 4  ·  快速装配	ZOUMA 0.11 Fix 4  ·  Quick assembly
+ZOUMA011QuickAssembly	走马 ZOUMA 0.11 Fix 5  ·  快速装配	ZOUMA 0.11 Fix 5  ·  Quick assembly
 Library	库管理	Library
 AddEditModelWithAIImport	新增、编辑、AI 建模、导入和导出库件	Add, edit, model with AI, import or export parts
 ZOUMAQuickAssembly	走马 ZOUMA    /    快速装配	ZOUMA    /    Quick assembly
@@ -71,7 +71,7 @@ OrangeSeed	橙色为原件 · 示意	Orange = seed
 ReadAxis69	读取阵列轴	Read axis
 TotalIncludingSeed	整圈总数（含原件）	Total including seed
 OrangeSeed71	橙色为原件	Orange = seed
-ZOUMA011Settings	走马 ZOUMA 0.11 Fix 4  ·  设置	ZOUMA 0.11 Fix 4  ·  Settings
+ZOUMA011Settings	走马 ZOUMA 0.11 Fix 5  ·  设置	ZOUMA 0.11 Fix 5  ·  Settings
 RUOHEZOUMA	若合  RUOHE    /    走马	RUOHE    /    ZOUMA
 ZOUMA	走马 ZOUMA	ZOUMA
 CADShortcuts	CAD 入口	CAD shortcuts
@@ -375,7 +375,7 @@ MinimumPitchIs001Mm	间距至少 0.01 mm，倒序请勾选反向。	Minimum pitc
 Pcs	{0} × {1} = {2} 件	{0} × {1} = {2} pcs
 OneWayPcs	单向 {0} 件	One way · {0} pcs
 UpToNew	\n最多新增 {0} 件	\nUp to {0} new
-ZOUMA011CATIAShortcut	走马 ZOUMA 0.11 Fix 4  ·  CATIA 入口	ZOUMA 0.11 Fix 4  ·  CATIA shortcut
+ZOUMA011CATIAShortcut	走马 ZOUMA 0.11 Fix 5  ·  CATIA 入口	ZOUMA 0.11 Fix 5  ·  CATIA shortcut
 CheckTheZOUMAExecutableAndMacro	请检查走马程序和所选宏库目录。	Check the ZOUMA executable and macro library folder.
 RemoveTheShortcutFromThePrevious	本版入口已在其他宏库中。请先移除旧入口，再改用新目录。\n	Remove the shortcut from the previous library before changing folders.\n
 AScriptWithThisNameDiffers	已有同名脚本，内容与上次安装记录不符，未覆盖。\n	A script with this name differs from the installed copy. File preserved.\n
@@ -762,7 +762,33 @@ EditPattern	原件已有 CATIA 参数阵列。请在模型树中双击该阵列�
 PatternInputs	请检查原件和阵列所在的几何图形集。	Check the seed and pattern in their geometrical set.
 TryIndependent	 已撤回本次阵列。可取消勾选参数阵列，改用同组副本。	 Pattern rolled back. Uncheck the native option to create copies in the same set.
 InspectSet	 未确认清理完整，请先检查原几何图形集。	Cleanup could not be verified. Inspect the source set before continuing.
-FlipLast	翻转刚插入件	Flip last part
+ColorTab	插入颜色	Color
+TintTitle	标准件颜色	Inserted part color
+UseTintLabel	为新插入的零件着色	Color newly inserted parts
+PickColor	选择颜色	Choose color
+ColorReset	恢复翠绿色	Reset to emerald
+TintNote	设置自动保存，插入、阵列和换规格时使用。关闭后沿用 CAD 原色。不会改动已有零件或库文件。	Saved automatically for insertions, patterns and replacements. Turn off for CAD colors. Existing parts and library files stay unchanged.
+TintSaved	颜色偏好已保存，下次插入生效。	Color saved for the next insertion.
+TintFailed	几何已生成，有零件未能着色，请勿重复插入。	Geometry created. Some colors could not be applied. Do not insert again.
+MountLabel	安装到	Mount on
+MountAuto	自动	Auto
+MountHelp	手填名称或选择对象，按名称分组。点自动恢复按安装面或孔识别。	Type or pick a target. Matching names share a group. Auto uses the seat or hole.
+PickMount	选对象	Pick target
+ReadMount	读对象	Read target
+PromptMountPick	请选择安装对象的面、实体、显式体积或几何图形集。	Pick a face, body, explicit volume or geometrical set.
+NoMount	未指定	Unassigned
+AutoMount	自动 · {0}	Auto · {0}
+MountInvalid	名称不能包含斜杠、换行或超过 100 字符。	Use up to 100 characters without slashes or line breaks.
+DuplicateSet	发现多个同名图形集「{0}」。请先区分名称。	Multiple sets named “{0}”. Give them unique names first.
+DeletePlaced	删除插入件	Delete part
+DeleteLastTip	仅移除刚才按孔插入的一件，保留定位和源文件。	Remove only this placement. Keep the hole, face, offset and source file.
+WorkingDelete	正在移除插入件	Removing the inserted part
+RemovedPlacement	已删除插入件。孔轴、安装面和偏移已保留，可直接重插。	Part removed. Hole, face and offset retained for reinsertion.
+InspectRemoval	请检查模型树，未能核实删除结果。	Could not verify removal. Check the model tree.
+ShankWarning	孔径 Ø{0:0.###} mm 小于螺杆 Ø{1:0.###} mm，请核对规格。	Hole Ø{0:0.###} mm is smaller than the Ø{1:0.###} mm shank. Check the size.
+BatchSize	最小孔径 Ø{0:0.###} mm 小于螺杆 Ø{1:0.###} mm，请取消勾选小孔或改规格。	Smallest hole Ø{0:0.###} mm is below shank Ø{1:0.###} mm. Uncheck small holes or change size.
+SwapInline	仅替换「{0}」为「{1}」，保留位置。请复核配合。	Replace only “{0}” with “{1}” in place. Check mates afterwards.
+FlipLast	翻转插入件	Flip part
 WorkingCheck	正在检查模型与位置	Checking model and positions
 WorkingPlace	正在生成并校验零件	Building and checking parts
 WorkingFlip	正在原位翻转并校验	Flipping and checking placement
@@ -770,9 +796,9 @@ WorkingPattern	正在生成并校验阵列 · 新增 {0} 件	Building and checki
 IntoBore	螺杆朝孔内 · 示意	Shank into hole · schematic
 OutOfBore	螺杆朝孔外 · 示意	Shank out of hole · schematic
 CheckShank	未判断孔内侧，请核对螺杆方向	Bore side unknown. Check shank direction
-FlipStale	模型或插入件已变化，已停止翻转。请检查原件。	Model or placement changed. Flip stopped. Check the part.
+FlipStale	模型或插入件已变化，操作已停止。请检查原件。	Model or placement changed. Action stopped. Check the part.
 Flipped	已在原孔翻转，未增加件数。可再次翻转，或选择下一个孔。	Flipped at the same hole. Flip again or pick the next hole.
-SeatRetained	已插入 1 件。方向不对可直接翻转，继续安装请选下一个孔。	Placed one part. Flip it here or pick the next hole.
+SeatRetained	已插入 1 件。继续安装请选下一个孔。	Part inserted. Pick the next hole to continue.
 NextHole	此孔已插入。请选下一个孔。	Part placed. Pick the next hole.
 PatternEdit	 双击阵列可改数量。如删除阵列，请重新显示原件。	Double-click the pattern to edit its count. Show the seed again if you delete the pattern.
 OrbitAuto	整圈等分 · 原件随轴转动	Full circle · follow seed orientation

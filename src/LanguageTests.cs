@@ -84,15 +84,14 @@ partial class Desk {
   else File.WriteAllText(data,values.ToString());
   Need(((ComboBox)w.FindName("Platform")).SelectedIndex==(test=="Chinese"?0:1),"existing platform preference");
   Shot(w,"Start");
-  string confirm="";
   var model=new ModelDouble{assembly=true,sample=data,swFile=test!="Chinese"};
-  q.TestHost=model;q.TestConfirm=x=>{confirm=x;return false;};
+  q.TestHost=model;
   void Press(string name)=>Click(w,name);
   Press("CoordTab");var qty=(TextBox)w.FindName("Qty");qty.Text="101";
   Need(TextAt("Hint").StartsWith(en?"Quantity":"数量"),TextAt("Hint"));Shot(w,"Invalid");qty.Text="1";
-  Press("Apply");Need(confirm.Contains(en?"Insert at the root":"插入根装配")&&model.writes==0,"confirmation "+confirm);
+  Press("Apply");Need(model.writes==1,"direct coordinate "+TextAt("Hint"));
   Press("RingTab");Press("Seed");Press("Axis");Shot(w,"Circular");Press("Apply");
-  Need(model.writes==1&&model.lastCount==5,"direct circle");
+  Need(model.writes==2&&model.lastCount==5,"direct circle");
   Press("LineTab");var two=(CheckBox)w.FindName("Two");two.IsChecked=true;two.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));Shot(w,"Linear");
   Press("BatchTab");Press("Scan");Need(ButtonAt("Apply").Contains("6"),"batch");Shot(w,"Batch");
   Press("SwapTab");Press("SwapRead");Shot(w,"Swap");
@@ -109,14 +108,10 @@ partial class Desk {
    }));
    Click(parent,command);if(err!=null)throw err;
   }
-  if(capture){
-   Press("CoordTab");q.TestConfirm=null;
-   Dialog(w,"Apply",dialog=>{
-    Need(((Button)dialog.FindName("Accept")).Content.ToString()==(en?"Confirm":"确认"),"confirm button");
-    Shot(dialog,"Confirm");
-   });
-   Press("PlaceTab");
-  }
+  find.Text="M6x20";model.bore=3.4;Press("Hole");Press("Face");
+  Need(TextAt("SizeText").Contains(en?"smaller":"小于")&&TextAt("SizeText").Contains("3.4"),"inline size");
+  Shot(w,"Warning");Press("Apply");Need(model.writes==3,"hole direct write");
+  find.Clear();
   if(capture)Dialog(w,"Library",owner=>{
     Shot(owner,"Library");
     Dialog(owner,"New",x=>Shot(x,"Editor"));
@@ -130,7 +125,7 @@ partial class Desk {
     ((TextBlock)owner.FindName("Profile")).Text=@"%LOCALAPPDATA%\Zouma\Library011";
     var box=(ComboBox)owner.FindName("LanguageChoice");
     Need(box.Items.Count==3&&box.SelectedIndex==Array.IndexOf(Ui.Options,Ui.Preference(root)),"saved option");
-    foreach(string key in new[]{"Cad","Files","Updates","About"}){
+    foreach(string key in new[]{"Cad","Color","Files","Updates","About"}){
      Click(owner,key);Shot(owner,key);
     }
     if(set>=0){
@@ -140,7 +135,7 @@ partial class Desk {
      Shot(owner,"Changed");
     }
   });
-  Need(model.writes==1,"unexpected write");Log("PASS");
+  Need(model.writes==3,"unexpected write");Log("PASS");
  }
 }
 #endif

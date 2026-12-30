@@ -80,6 +80,7 @@ partial class Solid:ITools {
    if(!old.frame.Same(Pose(replacement)))Put(replacement,old.frame);
    target.EditRebuild3();
    if(!old.frame.Same(Pose(replacement))||after.Any(c=>prior.TryGetValue((int)((dynamic)c).GetID(),out var prev)&&!SwapGuard.Equal(prev,(string)((dynamic)c).GetPathName())))throw Fail(Ui.T("PositionOrOtherReferencesChanged"));
+   Paint(replacement,true);
    return file;
   }catch(Exception ex){
    string note=Ui.T("CheckTheAssemblyAndUndoIf");

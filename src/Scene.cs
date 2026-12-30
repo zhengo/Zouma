@@ -70,7 +70,7 @@ partial class Quick {
  string SeedLabel()=>Ui.T(host==null?"SeedUnknown":host.assembly?"SeedComponent":sw?"SeedSolid":"SeedVolume");
  string SeedHelp()=>Ui.F(CommandFirst?"GuidePickSeed":"GuideReadSeed",SeedLabel());
  void ClearReferences(){
-  ForgetCorrection();usedHole=null;
+  ForgetCorrection();usedHole=null;correctedSide=null;Input("MountName").Clear();
   ClearTools();hole=face=axis=null;seed=null;pose=null;layout=null;selected=new Datum3[3];
   Say("SwapName","");Say("SwapPose","");
   if(pointFromCAD){
@@ -125,6 +125,7 @@ partial class Catia {
    case "Face":return new object[]{"PlanarFace","Plane"};
    case "Point":return new object[]{"Vertex","Point"};
    case "Multi":return new object[]{"CylindricalFace","Edge","HybridShapeCircle"};
+   case "MountPick":return new object[]{"Face","AnyObject"};
    case "Seed":case "SwapRead":return new object[]{"Face",assembly?"Product":"AnyObject"};
    case "Read1":case "Read2":case "Hole":case "Axis":
     return new object[]{"CylindricalFace","Edge","HybridShapeCircle","Line"};

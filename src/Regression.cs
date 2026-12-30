@@ -32,6 +32,7 @@ static partial class ToolTrial {
    a.RefreshDisplay=true;
    int bodies=p.Bodies.Count;
    int count=p.HybridBodies.Count;
+   dynamic Groups()=>p.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies;
    dynamic old=p.InWorkObject;
    for(int i=1;i<=3;i++){
     Note("batch "+i);
@@ -39,8 +40,8 @@ static partial class ToolTrial {
     Need(p.Bodies.Count==bodies&&p.MainBody.Shapes.Count==featureCount&&Math.Abs(BaseVolume()-baseVolume)<1e-6&&d.Product.PartNumber==oldName,"main body + number unchanged");
     Need(ReferenceEquals(V5.Unwrap(old),V5.Unwrap(p.InWorkObject)),"work object restored");
     Need(a.RefreshDisplay,"display restored");
-    Need(p.HybridBodies.Count==count+i,"one new group");
-    dynamic g=p.HybridBodies.Item(count+i);
+    Need(p.HybridBodies.Count==count+1&&Groups().Count==i,"single root and new specification");
+    dynamic g=Groups().Item(i);
     Need(g.HybridShapes.Count==2,"two explicit results");
     for(int j=1;j<=2;j++){
      dynamic v=g.HybridShapes.Item(j);
@@ -55,13 +56,13 @@ static partial class ToolTrial {
    a.RefreshDisplay=false;
    Note("origin and pitch");
    c.Insert(one,2,25,0,0,0);
-   Need(p.HybridBodies.Item(count+4).HybridShapes.Count==2&&p.Bodies.Count==bodies,"origin and pitch");
+   Need(Groups().Item(4).HybridShapes.Count==2&&p.Bodies.Count==bodies,"origin and pitch");
    string target=Path.Combine(root,"Explicit.CATPart");
    d.SaveAs(target);
    d.Close();d=a.Documents.Open(target);c.Target();p=d.Part;
-   Need(p.Bodies.Count==bodies&&p.HybridBodies.Count==count+4&&Math.Abs(BaseVolume()-baseVolume)<1e-6,"reopened original geometry");
+   Need(p.Bodies.Count==bodies&&p.HybridBodies.Count==count+1&&Groups().Count==4&&Math.Abs(BaseVolume()-baseVolume)<1e-6,"reopened original geometry");
    for(int i=1;i<=4;i++){
-    dynamic g=p.HybridBodies.Item(count+i);
+    dynamic g=Groups().Item(i);
     Need(g.HybridShapes.Count==2,"reopen pair "+i);
     for(int j=1;j<=2;j++){
      dynamic v=g.HybridShapes.Item(j);
@@ -71,13 +72,13 @@ static partial class ToolTrial {
    }
    bool failed=false;
    try{c.Insert(one,2,0,0,0,0,null,null,new List<Frame>{frames[0]});}catch(ArgumentOutOfRangeException){failed=true;}catch(Exception ex){Note("forced error "+ex.Message);failed=true;}
-   Need(failed&&p.Bodies.Count==bodies&&p.HybridBodies.Count==count+4&&Math.Abs(BaseVolume()-baseVolume)<1e-6,"rollback on incomplete batch");
+   Need(failed&&p.Bodies.Count==bodies&&p.HybridBodies.Count==count+1&&Groups().Count==4&&Math.Abs(BaseVolume()-baseVolume)<1e-6,"rollback on incomplete batch");
    Note("PASS VOLUMES");
    var data=File.ReadAllBytes(c.Generate(one));var external=one.Clone();external.asset=Store.Hash(data);
    File.WriteAllBytes(store.Asset(external.asset),data);
    Note("start local file");
    c.Batch(external,frames,null);
-    Need(p.Bodies.Count==bodies&&p.HybridBodies.Item(count+5).HybridShapes.Count==2&&Math.Abs(BaseVolume()-baseVolume)<1e-6,"native asset, two positions");
+    Need(p.Bodies.Count==bodies&&Groups().Item(5).HybridShapes.Count==2&&Math.Abs(BaseVolume()-baseVolume)<1e-6,"native asset, two positions");
 
    product=a.Documents.Add("Product");c.Target();
    Note("assembly");

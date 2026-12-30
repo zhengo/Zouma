@@ -21,10 +21,10 @@
 ## 试用范围 / Scope
 
 - 界面语言只涉及显示。既有 0.11 个人库与偏好沿用原位置。预览版和原 0.11 共用会话与个人库，避免同时打开。试用时建议先用测试副本。
-- 零件和实例名称、CAD 属性、库数据、材料原值、文件名、路径与 CSV 字段保持原样。英文确认框会同时列出原始零件标题，便于和装配树比对。
+- 零件和实例名称、CAD 属性、库数据、材料原值、文件名、路径与 CSV 字段保持原样。
 - CAD、宏、Windows 文件对话框和外部程序的原生提示可能保留原语言。原有详细教程仍以中文为主。
 - This preview shares the 0.11 library and preferences. Use one copy at a time. Test with a sample assembly first.
-- CAD and instance names, original properties, library entries, material values, filenames and CSV fields are unchanged. English confirmation shows the original part title for comparison.
+- CAD and instance names, original properties, library entries, material values, filenames and CSV fields are unchanged.
 - CAD, macro, Windows and external messages may use their own language. Existing detailed manuals are in Chinese.
 
 ![Batch placement](../docs/batch-en.png)
@@ -36,12 +36,16 @@
 2. When you see **Library ready**, press Alt+F8 in CATIA and run Zouma011.CATScript. To add a toolbar button, open Tools → Customize → Commands → Macros and drag the script to your toolbar once.
 3. If you see **File ready**, click **Verify and add** with CATIA open. If needed, click **Copy path**. In the target CATIA session, use Alt+F8 → Macro libraries → Directories. If the folder is missing, choose Add existing library and paste the path.
 
-## Fix 4 · Direction and placement in CATIA
+## Fix 5 · Direction and placement in CATIA
+
+Check the active document and dimensions before inserting. Quick assembly commands run immediately. A small bore triggers an inline warning for single inserts. Batch placement still blocks undersized holes.
+
+Use Mount on to group CATPart inserts by name under 走马标准件. You can pick a target or type a name. Old groups remain in place. The BOM still covers assemblies only. In Settings, open Color to change or disable the default green (#00C878) for future placements.
 
 The panel shows Part or Assembly when connected. Replace and BOM are available in assemblies only. In CATIA, click Pick hole or Pick face first, then select the geometry. Press Esc to cancel. Check Read existing selection to use the earlier workflow. In By XYZ, use Pick point for a vertex or point. SOLIDWORKS still reads your existing selection.
 
 In CATPart, pick a face on an explicit volume or the volume in the tree. A native circular or rectangular pattern stays in the original geometrical set. Double-click the pattern in CATIA to edit the count or linear pitch. For independent copies, uncheck the native option. If some positions are occupied, only missing copies are added in the source set. Check the count before clicking Create. Patterns now run immediately and show elapsed time. Side fasteners rotate with the seed. Axial fasteners remain axial.
 
-Pick a cylindrical bore wall and a mounting plane for a direction hint. The panel shows a schematic, not an interference check. To correct a single hole placement before making further edits, click Flip last part. This retains the hole and the offset. In CATPart it replaces the newly created explicit volume. In CATProduct it repositions the instance.
+Pick a cylindrical bore wall and a mounting plane for a direction hint. The panel shows a schematic, not an interference check. To correct a single hole placement before making further edits, click Flip part. To remove just this placement, click Delete part. The panel retains the hole, face, direction and offset. In CATPart it replaces the newly created explicit volume. In CATProduct it repositions the instance.
 
 Keep the existing Zouma011.CATScript button. Exit the previous panel, then start the extracted preview EXE once. Existing managed scripts migrate once in place. Subsequent preview upgrades change the local target record. Custom scripts are left intact. The optional toolbar bitmaps are in CAD/CATIA/icons.

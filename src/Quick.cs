@@ -19,19 +19,12 @@ partial class Quick {
  IPanelHost host;
  #if CHECKS
  internal IPanelHost TestHost;
- internal Func<string,bool> TestConfirm;
  #endif
  IPanelHost CreateHost(){
   #if CHECKS
   if(TestHost!=null)return TestHost;
   #endif
   return new Host(db,sw);
- }
- bool Approve(string title){
-  #if CHECKS
-  if(TestConfirm!=null)return TestConfirm(title);
-  #endif
-  return Ui.Confirm(window,title+Ui.T("CheckPlacementSaveTheDocumentManually"),Ui.T("ZOUMAConfirm"));
  }
  bool changing,busy,ring,linear;
  Layout layout;
@@ -55,7 +48,10 @@ partial class Quick {
  static Brush Ink(string value)=>(Brush)new BrushConverter().ConvertFromString(value);
  void On(string id,Action action)=>B(id).Click+=(s,e)=>{
   if(busy||!B(id).IsEnabled)return;
-  try{busy=true;action();}
+  try{
+   busy=true;db.ColorFailed=false;action();
+   if(db.ColorFailed)Hint(C<TextBlock>("Hint").Text+" "+Ui.T("TintFailed"),true);
+  }
   catch(OperationCanceledException ex){Hint(ex.Message);}
   catch(Exception ex){Hint(ex.Message,true);}
   finally{busy=false;window.IsEnabled=true;}
@@ -80,8 +76,8 @@ partial class Quick {
   On("PlaceTab",()=>Mode(false));On("RingTab",()=>Mode(true));
   On("Clear",Reset);B("Close").Click+=(s,e)=>window.Close();
   foreach(string id in new[]{"Hole","Face","Axis","Seed"})On(id,()=>Pick(id));
-  On("Correct",FlipLast);On("Apply",Apply);
-  InitScene();Reset();Mode(false);
+  On("Correct",FlipLast);On("DeleteLast",DeleteLast);On("Apply",Apply);
+  InitMount();InitScene();Reset();Mode(false);
  }
  void ForgetTarget(){
   host=null;ClearReferences();
@@ -97,7 +93,7 @@ partial class Quick {
  }
  public void Mode(bool circle,bool lines=false,bool coordinates=false,string extra=""){
   if(AssemblyPage(extra)&&!InAssembly)return;
-  if(circle||coordinates||extra!="")ForgetCorrection();
+  if(circle||coordinates||extra!=""){ForgetCorrection();correctedSide=null;}
   if((tool=="Batch")!=(extra=="Batch"))face=null;tool=extra;
   ring=circle;linear=lines;coords=coordinates;
   Show("HoleSection",!coords&&tool!="Swap");Show("CoordSection",coords);
@@ -117,7 +113,7 @@ partial class Quick {
     try{h=Cad(()=>{var live=CreateHost();live.Target();live.Verify();return live;});}
     catch(System.Runtime.InteropServices.COMException ex){throw new Exception(Ui.T("OpenTheTargetIn")+(sw?"SOLIDWORKS":"CATIA")+Ui.T("AndDismissAnyDialogs")+ex.Message);}
     if(!sw&&!string.IsNullOrEmpty(expected)&&h.title!=expected)throw new Exception(Ui.T("ActiveDocumentDiffersFromTheMacro"));
-    host=h;BlockDocument(false);DescribeScene();Say("Doc",h.title);B("Connect").Content=Ui.T("Reconnect");
+    host=h;BlockDocument(false);DescribeScene();Say("Doc",h.title);C<TextBlock>("Doc").ToolTip=h.full;B("Connect").Content=Ui.T("Reconnect");
    }catch{BlockDocument(true);throw;}
  }
  void ReadDir(int i){
@@ -125,7 +121,7 @@ partial class Quick {
   try{ConnectHost();Request("Read"+i);selected[i]=Cad(()=>host.Read(false));}finally{Refresh();}
  }
  void Pick(string id){
-  if(id=="Hole"||id=="Face")ForgetCorrection();
+  if(id=="Hole"||id=="Face"){ForgetCorrection();correctedSide=null;}
   switch(id){
    case "Hole":usedHole=null;hole=null;break;case "Face":face=null;if(tool=="Batch")batchPlane=null;break;
    case "Seed":seed=null;break;case "Axis":axis=null;break;
@@ -156,7 +152,7 @@ partial class Quick {
  }
  void Refresh(){
   if(changing)return;
-  SeatUI();
+  MountUI();SeatUI();Show("SizeNotice",false);
   B("Apply").IsEnabled=B("Generate").IsEnabled=B("Copy").IsEnabled=false;
   Input("Pitch").IsEnabled=Input("Qty").Text.Trim()!="1";
   B("Hole").IsEnabled=B("Face").IsEnabled=!blocked&&family!=null;
@@ -188,22 +184,25 @@ partial class Quick {
      x=Num(Input("X").Text);y=Num(Input("Y").Text);z=Num(Input("Z").Text);
      string notice=qty>1&&pitch<spec.layers.Max(t=>Math.Max(t.width,t.top))?Ui.T("PitchIsLessThanPartWidth"):"";
      Hint(Ui.F("FirstMmQty",x,y,z,qty)+(qty>1?Ui.T("XPitch519")+pitch+" mm":"")+notice,notice!="");
-     placement=C<TextBlock>("Hint").Text;B("Apply").IsEnabled=!blocked;if(blocked)Hint(Ui.T("ConnectsOnReadOrInsert"));return;
+     B("Apply").IsEnabled=!blocked;if(blocked)Hint(Ui.T("ConnectsOnReadOrInsert"));return;
     }
     double off=Num(Input("Offset").Text);
+    if(hole!=null&&hole.dia>0&&spec.layers.First().label=="螺杆"&&hole.dia+.0001<spec.layers.First().width){
+     Say("SizeText",Ui.F("ShankWarning",hole.dia,spec.layers.First().width));Show("SizeNotice",true);
+    }
     if(hole==null||face==null){Hint(CommandFirst?Ui.T(hole==null?"GuideHole":"GuideFace"):hole==null?Ui.T("SelectAHoleThenClickRead"):Ui.T("SelectAFaceNormalToThe"));return;}
     if(spec.code.StartsWith("GB70P1WS"))off-=spec.layers.FirstOrDefault(t=>t.label=="平垫")?.z??0;
     bool screw=spec.layers.First().label=="螺杆";
     automatic=screw&&!sw?hole.ReverseForBore(face):null;
     seatOffset=off;
-    pose=Frame.Seat(hole,face,Tick("Flip")^(automatic??false),off);
+    pose=Frame.Seat(hole,face,ReverseSeat,off);
     ShowDirection(screw);
     if(usedHole==hole){
      Hint(Ui.T(correct!=null?"SeatRetained":"NextHole"));return;
     }
     Hint(Ui.T("Origin")+Frame.Fmt(pose.p)+(screw?" mm":Ui.T("MmPartZ")+Frame.Fmt(pose.z)));
    }
-   placement=C<TextBlock>("Hint").Text;B("Apply").IsEnabled=true;
+   B("Apply").IsEnabled=true;
   }catch(Exception e){Hint(e.Message,true);}
  }
  string Record(string dest){
@@ -212,27 +211,22 @@ partial class Quick {
   #endif
   return dest==null?"":db.RecordResult(spec,sw,dest);
  }
- string placement;
  void Apply(){
   ConnectHost();
+  if(!ring&&(tool==""||tool=="Batch"))SetMount();
   if(tool!=""){ApplyTools();return;}
   if(ring){RunPattern();return;}
   string dest=Cad(()=>host.Destination(spec));
-  string title=(sw?"SOLIDWORKS":"CATIA V5")+"  ·  "+host.full+"\n";
-  title+=Ui.Summary(family,spec)+"\n"+placement+"\n"+(host.assembly?Ui.T("InsertAtTheRootAndRegister")+dest:sw?Ui.T("InsertAnUnlinkedSolidBody"):Ui.T(spec.asset==null?"CreateUnlinkedExplicitVolumesInA":"InsertAnUnlinkedExplicitVolumeUsing"));
-  bool tight=!coords&&hole.dia>0&&spec.layers.First().label=="螺杆"&&hole.dia<spec.layers.First().width;
-  if(tight)title+=Ui.T("WarningHoleSmallerThanNominalShank");
-  if((coords||host.assembly||sw||tight||spec.asset!=null)&&!Approve(title))return;
   VerifyTarget();
   if(coords){
    Work(Ui.T("WorkingPlace"),()=>host.Insert(spec,qty,pitch,x,y,z,dest));
    Hint(Ui.T("Inserted")+qty+Ui.T("Into")+host.title+Ui.T("ReviewAndSave")+Record(dest));return;
   }
   Work(Ui.T("WorkingPlace"),()=>host.Place(spec,pose,dest));
-  correct=(host as Host)?.Correction;
+  correct=(host as Host)?.Correction;removeLast=(host as Host)?.RemoveLast;
   if(correct!=null){
    usedHole=hole;
-   opposite=Frame.Seat(hole,face,!(Tick("Flip")^(automatic??false)),seatOffset);
+   opposite=Frame.Seat(hole,face,!ReverseSeat,seatOffset);
   }else hole=null;
   Refresh();Hint(Ui.T(correct==null?"InsertedOnePartMountingFaceRetained":"SeatRetained")+Record(dest));
  }

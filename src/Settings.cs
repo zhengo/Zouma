@@ -35,7 +35,7 @@ partial class Desk {
   }
   void Message(string text){Tt("Footer").Text=text;Tt("Footer").ToolTip=text;}
   void Tab(string n){
-   foreach(string name in new[]{"Cad","Files","Updates","About"}){
+   foreach(string name in new[]{"Cad","Color","Files","Updates","About"}){
     bool active=name==n;
     B(name).Background=Ink(active?"#DDF3EF":"#FFFFFF");
     B(name).Foreground=Ink(active?"#006F64":"#526B80");
@@ -45,7 +45,8 @@ partial class Desk {
    Find<ScrollViewer>("Scroll").ScrollToTop();B("SavePaths").Visibility=n=="Files"?Visibility.Visible:Visibility.Collapsed;
    Message(n=="Cad"?Ui.T("MacrosLaunchThePanelAssignA"):n=="Files"?Ui.T("ChangingFoldersDoesNotMoveFiles"):Ui.T("ByRUOHE"));
   }
-  foreach(string n in new[]{"Cad","Files","Updates","About"})On(n,()=>Tab(n));
+  foreach(string n in new[]{"Cad","Color","Files","Updates","About"})On(n,()=>Tab(n));
+  ColorSettings(form,data,Message);
   CatMacroCard.Bind(form,profile,exe,path=>Pick(path,Ui.T("SelectARegisteredCATIAMacroFolder")+MacroInstall.Name),Message,CatLibrary.Register);
   string icons=Path.Combine(Path.GetDirectoryName(exe),"CAD","CATIA","icons");
   On("CatIcon",()=>{Open(icons);Message(Ui.T("IconHelp"));});

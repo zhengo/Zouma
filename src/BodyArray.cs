@@ -119,6 +119,7 @@ partial class Catia {
     p.InWorkObject=old;
     // The GSD pattern contains the original position. Hide construction geometry and the seed.
     HidePatternInputs(added.Take(supportCount).Concat(new object[]{seed.item}));
+    Paint(pat,ActiveTint);
     return plan.Count;
    }
    int i=0;
@@ -138,6 +139,7 @@ partial class Catia {
    if(axis!=null){Drop(axis);Drop(origin);}
    p.Update();
    if(group.HybridShapes.Count!=before+plan.Count)throw new Exception(Ui.T("UnexpectedNumberOfExplicitVolumes"));
+   foreach(object v in added)Paint(v,ActiveTint);
    return plan.Count;
   }catch(Exception e){
    // Only this attempt's objects, in reverse dependency order. Never delete the source set.
@@ -195,6 +197,7 @@ partial class Solid {
      if(faces==null||faces.Length==0)throw Fail(Ui.T("NewBodyNotFound"));
      seed.CheckCopy(Describe(((dynamic)faces[0]).GetBody()),dest);
     }
+    foreach(object v in made)Paint(v,false);
     target.GraphicsRedraw2();return made.Count;
    }catch(Exception ex){
     bool clean=true;

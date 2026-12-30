@@ -17,7 +17,7 @@ class Datum3 {
   if(Max(a,b)<=.001&&Min(a,b)<-.01)return false;
   return null;
  }
- public string label;
+ public string label,mount;
  public Datum3(V p,V normal,string l,double diameter=0){
   if(!(normal.Length>1e-9)||!(p.Length<=2e6))throw new Exception(Ui.T("InvalidOriginOrDirection"));
   point=p;normal.Normalize();axis=normal;label=l;dia=diameter;

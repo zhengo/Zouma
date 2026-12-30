@@ -22,7 +22,7 @@ partial class Desk {
    var model=new ModelDouble{swFile=sw,sample=Path.Combine(db.Root,"scene"+(sw?".SLDPRT":".CATPart"))};
    File.WriteAllText(model.sample,"test");
    var q=Boot.StartPanel(db,new[]{sw?"/swpanel":"/panel"});var w=q.window;
-   q.TestHost=model;q.TestConfirm=_=>false;
+   q.TestHost=model;
    T Find<T>(string id)where T:class=>w.FindName(id) as T;
    Button Btn(string id)=>Find<Button>(id);
    void Click(string id)=>Btn(id).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -64,6 +64,16 @@ partial class Desk {
     model.pick=k=>{model.current=false;return true;};Click("Hole");
     Need(!Btn("Apply").IsEnabled&&!Visible("DocKind")&&model.writes==0,"switch during selection");
    }
+   model.current=true;model.pick=k=>true;Click("Connect");Click("PlaceTab");
+   model.bore=3.4;Find<TextBox>("Search").Text="M6x20";Click("Hole");Click("Face");
+   Need(Visible("SizeNotice")&&Txt("SizeText").Contains("3.4")&&Btn("Apply").IsEnabled,"inline warning");
+   Need(Visible("Flip")==sw,"CATIA single has no reverse, even with edges");
+   model.measuredBore=true;Click("Hole");Need(Visible("Flip")==sw,"automatic reverse only for CATIA");
+   Click("Apply");Click("Apply");Need(model.writes==1&&!Visible("SizeNotice"),"one direct write");
+   model.bore=6.6;Click("Hole");Need(!Visible("SizeNotice"),"cleared small hole warning");
+   Click("Clear");Click("BatchTab");Click("Scan");Find<TextBox>("Search").Text="M8x20";
+   Need(Visible("Flip")&&!Btn("Apply").IsEnabled&&Txt("Hint").Contains("6.6"),"batch diameter guard");
+   log("smaller hole / single click / duplicate guard / batch exclusion OK");
    w.Close();log((sw?"SW":"CATIA")+" simulated scenes / mode guards / stale target / alternate pick flow OK");
   }
  }

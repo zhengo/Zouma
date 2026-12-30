@@ -56,17 +56,19 @@ partial class Quick {
   }
  }
  Action<Frame> correct;
+ Action removeLast;
  Frame opposite;
  Datum3 usedHole;
- bool? automatic;
+ bool? automatic,correctedSide;
+ bool ReverseSeat=>sw?Tick("Flip"):correctedSide??automatic??false;
  double seatOffset;
  void ForgetCorrection(){
-  correct=null;opposite=null;
+  correct=null;removeLast=null;opposite=null;Show("DeleteLast",false);
   Show("Correct",false);Show("Flip",true);Input("Offset").IsEnabled=true;
  }
  void SeatUI(){
   bool last=correct!=null&&tool==""&&!coords&&!ring;
-  Show("Correct",last);Show("Flip",!last);Input("Offset").IsEnabled=!last;
+  Show("DeleteLast",last&&removeLast!=null);Show("Correct",last);Show("Flip",!last&&(sw||tool=="Batch"));Input("Offset").IsEnabled=!last;
   Show("DirectionCard",false);
  }
  void ShowDirection(bool screw){
@@ -86,14 +88,24 @@ partial class Quick {
    C<TextBlock>("DirectionText").Foreground=Ink("#815518");
   }
  }
+ void DeleteLast(){
+  if(removeLast==null||usedHole==null||hole!=usedHole)return;
+  VerifyTarget();
+  var remove=removeLast;
+  try{
+   Work(Ui.T("WorkingDelete"),()=>{remove();return true;});
+   usedHole=null;
+  }finally{ForgetCorrection();Refresh();}
+  Hint(Ui.T("RemovedPlacement"));
+ }
  void FlipLast(){
   VerifyTarget();
   if(correct==null||hole!=usedHole||opposite==null)return;
   Action<Frame> commit=correct;Frame target=opposite;
   try{
    Work(Ui.T("WorkingFlip"),()=>{commit(target);return true;});
-   C<CheckBox>("Flip").IsChecked=!Tick("Flip");
-   opposite=pose;Refresh();Hint(Ui.T("Flipped"));
+   correctedSide=!ReverseSeat;
+   opposite=pose;pose=target;Refresh();Hint(Ui.T("Flipped"));
   }catch{ForgetCorrection();Refresh();throw;}
  }
  void RunPattern(){

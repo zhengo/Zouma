@@ -8,7 +8,9 @@ using System.Windows.Threading;
 
 partial class Desk {
  sealed partial class ModelDouble:IPanelHost {
-  public bool current=true,accepted;
+  public bool current=true;
+  public double bore=9;
+  public bool measuredBore;
   public int writes,lastCount;
   public bool swFile;
   public string title=>assembly?(swFile?"Test.SLDASM":"Test.CATProduct"):(swFile?"Test.SLDPRT":"Test.CATPart");
@@ -18,13 +20,19 @@ partial class Desk {
   public string item;
   public void Target(){}
   public void Verify(){if(!current)throw new InvalidOperationException("文档已切换");}
-  public Datum3 Read(bool plane)=>plane?new Datum3(15*Frame.Z,Frame.Z,"plane"):new Datum3(5*Frame.X,Frame.Z,"hole",9);
+  public Datum3 Read(bool plane){
+   if(plane)return new Datum3(15*Frame.Z,Frame.Z,"plane");
+   var hole=new Datum3(5*Frame.X,Frame.Z,"hole",bore);
+   if(measuredBore){hole.end1=5*Frame.X;hole.end2=hole.end1+15*Frame.Z;}
+   return hole;
+  }
   public Seed ReadSeed()=>new Seed(null,new Frame(45*Frame.X),"seed"){path=sample};
   public int Count(Seed s,Layout layout)=>layout.Plan(s.frame,new Frame[0]).Count;
   public int Pattern(Seed s,Layout layout){writes++;return lastCount=Count(s,layout);}
   public string Destination(Spec s)=>assembly?(swFile?s.Key()+".SLDPRT":s.FileName()):null;
   public string Place(Spec s,Frame position,string approved){writes++;frame=position;item=s.name;return "";}
   public string Insert(Spec s,int n,double pitch,double x,double y,double z,string approved){
+   if(n==1&&x==0&&y==0&&z==0&&approved==Destination(s)){writes++;return "";}
    if(n!=6||pitch!=35||x!=-25||y!=8.1||z!=4||!s.name.Contains("M8×35")||approved!=Destination(s))throw new Exception("coordinate payload");
    lastCount=n;writes++;return "";
   }
@@ -50,7 +58,7 @@ partial class Desk {
   Menu("PartType").SelectedIndex=0;
   Need(db.Items.Count==0&&!Enabled("Apply")&&Enabled("Generate"),"first run "+Label("Hint"));
   var model=new ModelDouble{assembly=true};
-  q.TestHost=model;string confirmation=null;q.TestConfirm=value=>{confirmation=value;return model.accepted;};
+  q.TestHost=model;
   FieldOf("Search").Text="6204";Need(Menu("Option").SelectedItem.ToString()=="6204","bearing lookup");
   FieldOf("Search").Text="40X40x750";Need(Menu("Option").SelectedItem.ToString()=="40×40"&&FieldOf("Len").Text=="750","profile lookup");
   FieldOf("Search").Text="M8×35";Need(Menu("Option").SelectedItem.ToString()=="M8"&&FieldOf("Len").Text=="35","bolt lookup");
@@ -85,8 +93,7 @@ partial class Desk {
   }
   Visit(true);
   Need(db.Items.Count==1&&Label("FileName")==key&&FieldOf("Search").Text=="70.1"&&FieldOf("Len").Text=="35"&&FieldOf("Qty").Text=="6"&&FieldOf("X").Text=="-25"&&FieldOf("Z").Text=="4"&&FieldOf("FixedMass").Text=="21"&&Enabled("Apply"),"retained draft");
-  Press("Apply");Need(model.writes==0&&confirmation.Contains(key)&&confirmation.Contains("M8×35"),"cancel or confirmation "+Label("Hint"));
-  model.accepted=true;Press("Apply");Need(model.writes==1&&model.lastCount==6,"coordinates "+Label("Hint"));
+  Press("Apply");Need(model.writes==1&&model.lastCount==6,"coordinates "+Label("Hint"));
   FieldOf("Len").Text="";Visit(false);
   Need(!Enabled("Apply")&&FieldOf("Len").Text==""&&Menu("Option").SelectedItem.ToString()=="M8","invalid draft retained");
   FieldOf("Len").Text="35";
@@ -104,18 +111,17 @@ partial class Desk {
   Find<CheckBox>("Flip").IsChecked=true;FieldOf("Offset").Text="2";
   Press("Hole");Press("Face");
   for(int i=0;i<7;i++)Visit(false);
-  Need(Enabled("Apply")&&model.writes==1&&Label("Hint").Contains("13")&&Label("HoleText").Contains("hole"),"position kept across visits");
+  Need(Enabled("Apply")&&model.writes==1&&Label("Hint").Contains("17")&&Label("HoleText").Contains("hole"),"position kept across visits");
   Press("Apply");
-  Need(model.writes==2&&model.frame.p==5*Frame.X+13*Frame.Z&&model.frame.z==-Frame.Z&&model.item.Contains("M6×20")&&!Enabled("Apply"),"hole payload "+Label("Hint"));
+  Need(model.writes==2&&model.frame.p==5*Frame.X+17*Frame.Z&&model.frame.z==Frame.Z&&model.item.Contains("M6×20")&&!Enabled("Apply"),"hole payload "+Label("Hint"));
   Menu("Platform").SelectedIndex=1;model.assembly=false;
-  q.TestConfirm=prompt=>throw new Exception("unexpected pattern confirmation");
   Press("RingTab");Press("Seed");Press("Axis");Press("Apply");Need(model.lastCount==5&&model.writes==3,"circle");
   Press("LineTab");Press("Apply");Need(model.lastCount==3&&model.writes==4,"row");
   Find<CheckBox>("Two").IsChecked=true;FieldOf("N2").Text="3";FieldOf("N1").Text="8";Visit(false);
   Press("Apply");Need(model.lastCount==23&&model.writes==5,"matrix");
   model.current=false;Visit(false);
   Need(!Enabled("Apply")&&model.writes==5&&Label("Hint").Contains("重新读取定位"),"stale document");
-  log("simulated host / lookup by size / coordinate payload + confirmation + cancel / reversed seat / circular + single + dual linear / 11 manager visits / document change guard OK");
+  log("simulated host / lookup by size / direct coordinate placement / hidden reverse ignored / circular + single + dual linear / 11 manager visits / document change guard OK");
   Need(FieldOf("N1").Text=="8"&&Find<StackPanel>("Linear").IsVisible,"retain line tab");
   win.Close();
   void CheckEntry(string[] args,int expected){
