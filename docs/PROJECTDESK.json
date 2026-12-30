@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "features": {
+      "path": "",
+      "rows": [
+        {
+          "id": "ZM-SW-02",
+          "title": "SOLIDWORKS 单件插入后翻转与删除",
+          "status": "已登记",
+          "priority": "后续候选",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-30"
+        },
+        {
+          "id": "ZM-F-001",
+          "title": "CATPart 标准件分组清单与采购汇总",
+          "status": "已登记",
+          "priority": "后续候选",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-30"
+        },
+        {
+          "id": "ZM-F-002",
+          "title": "CATIA 宏安装、修复与卸载管理",
+          "status": "待验收",
+          "priority": "本轮优先",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-30"
+        }
+      ]
+    },
+    "bugs": {
+      "path": "",
+      "rows": [
+        {
+          "id": "ZM-SW-01",
+          "title": "SOLIDWORKS 同规格连续插入及分类库登记",
+          "status": "待验收",
+          "priority": "优先修复",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-30"
+        },
+        {
+          "id": "ZM-B-001",
+          "title": "CATIA 入口复制目录时的剪贴板异常",
+          "status": "待验收",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-30"
+        }
+      ]
+    },
+    "decisions": {
+      "path": "",
+      "rows": [
+        {
+          "id": "ZM-SW-01",
+          "title": "标准件复用保留文件一致性校验",
+          "status": "",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {},
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-30"
+        },
+        {
+          "id": "ZM-SW-02",
+          "title": "单件纠正与整组操作独立评估",
+          "status": "",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {},
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-30"
+        },
+        {
+          "id": "ZM-F-001",
+          "title": "零件清单按实际有效数量统计",
+          "status": "候选方案",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {},
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-30"
+        },
+        {
+          "id": "ZM-F-002、ZM-B-001",
+          "title": "宏文件和注册状态分别提示，保护共享目录",
+          "status": "",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {},
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-30"
+        }
+      ]
+    },
+    "releases": {
+      "path": "README.md",
+      "rows": [
+        {
+          "id": "v0.11.0",
+          "title": "走马 ZOUMA 0.11.0 Windows 免安装正式版",
+          "status": "已发布",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "部分通过"
+          },
+          "planned": "",
+          "actual": "0.11.0",
+          "updated": "2026-12-30"
+        }
+      ]
+    }
+  }
+}
