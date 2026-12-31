@@ -1,4 +1,20 @@
 key	zh-Hans	en
+UpdateNow	立即更新	Update now
+UpdateManualOnly	，缺少可校验的单一 Windows 包，请查看发行页。	. No unique verified Windows package. See the release.
+UpdateOffer	，更新后走马将自动重启。	. ZOUMA will restart.
+UpdateProgress	正在下载 Windows 版 {0}%	Downloading for Windows · {0}%
+UpdateVerifying	正在校验文件并备份旧版，请稍候…	Checking files and backing up the current version…
+UpdateInvalid	安装包或本地文件未通过检查。请核对宏及目录权限，原版未替换。	Package or file validation failed. Check macros and folder permissions. Original kept.
+UpdateFailed	下载或备份失败。请检查网络、可用空间及目录权限，原版未替换。	Could not download or back up. Check connectivity, free space and folder permissions. Original kept.
+UpdateReady	已更新至 {0}，可继续使用原目录的 CAD 按钮。	Updated to {0}. Existing CAD buttons for this folder still work.
+UpdateShortcut	程序已升级，请核对走马桌面快捷方式。	Updated. Check the ZOUMA desktop shortcut.
+UpdateRestored	升级失败，已恢复更新前的程序。备份目录如下。	Update failed. Previous files restored. Backup folder below.
+UpdateManual	升级未完成，请先退出走马，核对下方 previous 备份后恢复。	Update incomplete. Close ZOUMA and check the previous backup below before restoring.
+StorageBeside	随总成保存	Beside assembly
+StorageCatalog	引用标准件库	Use catalog
+StorageUnknown	检查保存设置	Check storage
+StorageBesideTip	新插入的零件随总成保存，库中保留副本。阵列沿用原件引用。点击更改文件位置。	New parts are saved beside the assembly with a catalog copy. Patterns reuse the seed. Click to change file locations.
+StorageCatalogTip	新插入的零件直接引用标准件库。阵列沿用原件引用。点击更改文件位置。	New parts reference the catalog directly. Patterns reuse the seed. Click to change file locations.
 ZOUMA011QuickAssembly	走马 · 快速装配	ZOUMA · Quick assembly
 Library	库管理	Library
 AddEditModelWithAIImport	新增、编辑、AI 建模、导入和导出库件	Add, edit, model with AI, import or export parts
@@ -81,7 +97,7 @@ Updates	版本更新	Updates
 About	关于走马	About
 SaveSettings	保存设置	Save settings
 InstallMacro	一键添加宏	Add macro
-InToolsCustomizeCommandsMacrosDrag	在「工具 → 自定义 → 命令 → 宏」中，将 Zouma.CATScript 拖到工具栏。	In Tools → Customize → Commands → Macros, drag Zouma.CATScript to a toolbar.
+InToolsCustomizeCommandsMacrosDrag	在「工具 → 自定义 → 命令 → 宏」拖出 Zouma.CATScript。列表为空时点「修复宏」切换库。	Drag Zouma.CATScript from Tools → Customize → Commands → Macros. If empty, close Customize and click Repair macro.
 YouCanAlsoRunItWith	也可以按 Alt + F8 运行该宏。	You can also run it with Alt + F8.
 RemoveMacro	移除宏	Remove macro
 OpenFolder	打开目录	Open folder
@@ -99,21 +115,21 @@ OrganizedByPlatformCategoryAndFamily	按平台、类别和系列存放。可用�
 Browse	更改目录	Browse
 PersonalLibraryPreferences	个人库与偏好	Personal library & preferences
 CheckNow	检查更新	Check now
-ZOUMA011	走马 ZOUMA   ·   0.11	ZOUMA   ·   0.11
+ZOUMA011	走马 ZOUMA   ·   0.12	ZOUMA   ·   0.12
 WindowsPortableLocalPreview	Windows 免安装版   /   正式版	Windows portable   /   Stable release
 Releases	发行记录	Releases
 SelectCheckNowToFindThe	点「检查更新」查询最新版本。	Select Check now to find the latest version.
 CheckForUpdatesAtStartup	启动时检查并提醒我有新版本	Check for updates at startup
 OnByDefaultChecksAtMost	默认开启，可随时关闭。开启后，每 24 小时最多后台检查一次。有新版时在小窗口提示，不会自动下载、安装或替换文件。	On by default. Checks at most once every 24 hours. The panel shows a reminder. No automatic downloads, installs or file changes.
 ChecksConnectToGitHub	检查时会连接 GitHub	Checks connect to GitHub
-OnlyTheLatestOfficialZhengoZouma	只查询 zhengo/Zouma 的最新正式版，不发送模型、图纸、个人库或账号信息。离线时可继续使用走马。	Only the latest official zhengo/Zouma release is requested. No CAD models, drawings, personal libraries or account data are sent. ZOUMA works offline.
-ExtractTheNewZIPToA	升级时请下载新版 ZIP 并解压到新目录，保留旧版和已引用的零件。个人库可通过导出、导入库包迁移。	Extract the new ZIP to a separate folder. Keep the old version and referenced parts. Export and import a library package to migrate your parts.
+OnlyTheLatestOfficialZhengoZouma	只查询 zhengo/Zouma 的 Windows 正式版，不发送模型、图纸、个人库或账号信息。离线时可继续使用走马。	Checks official Windows releases of zhengo/Zouma. No CAD models, drawings, personal libraries or account data are sent. ZOUMA works offline.
+ExtractTheNewZIPToA	点「立即更新」才会下载并重启走马。原目录内更新，保留标准件库和两种 CAD 按钮。旧程序备份在 .ZoumaUpdates。请先完成当前操作。	Update now downloads and restarts ZOUMA in place. The catalog and both CAD shortcuts for this folder stay in place. Backups are in .ZoumaUpdates. Finish your work first.
 ZOUMAByRUOHE	合璧 duorb 出品	by duorb
 OneClickPartsInPlace	一推即合，万件随行。	One click. Parts in place.
 WindowsPortable	Windows  ·  免安装版	Windows  ·  Portable
 CATIAV5SOLIDWORKSCommercialUseAllowed	CATIA V5   /   SOLIDWORKS     ·     允许商用，禁止售卖软件，详见 LICENSE	CATIA V5   /   SOLIDWORKS   ·   Commercial use allowed. Resale prohibited. See LICENSE.
 OpenAppFolder	打开发行目录	Open app folder
-ZOUMA011Library	走马 ZOUMA 0.11   ·   库管理	ZOUMA 0.11   ·   Library
+ZOUMA011Library	走马 ZOUMA 0.12   ·   库管理	ZOUMA 0.12   ·   Library
 AIModeling	AI 建模	AI modeling
 DraftAPartFromADescription	按文字或尺寸图生成库件草稿	Draft a part from a description or drawing
 BackToAssembly	返回装配	Back to assembly
@@ -466,7 +482,7 @@ CreateOrReuseThisCatalogFile	在分类目录生成或复用零件文件？\n	Cre
 ZOUMACreateFile	走马  ·  单独生成	ZOUMA  ·  Create file
 Created	已生成   	Created   
 MultipleSOLIDWORKSSessionsDetectedKeepOnly	检测到多个 SOLIDWORKS 会话，请仅保留目标会话后重试。	Multiple SOLIDWORKS sessions detected. Keep only the target session open.
-MultipleCATIASessionsDetectedRunThe	检测到多个 CATIA 会话，请从目标窗口的 0.11 宏启动。	Multiple CATIA sessions detected. Run the 0.11 macro from the target window.
+MultipleCATIASessionsDetectedRunThe	检测到多个 CATIA 会话，请从目标窗口的走马宏启动。	Multiple CATIA sessions detected. Run the ZOUMA macro from the target window.
 CheckPlacementSaveTheDocumentManually	\n\n请核对位置。写入后由你保存文档。	\n\nCheck placement. Save the document manually after insertion.
 ZOUMAConfirm	走马  ·  确认	ZOUMA  ·  Confirm
 ConnectsOnReadOrInsert	未连接 · 请打开零件或总成	Open a part or assembly
@@ -688,14 +704,14 @@ NewVersion	发现新版本 	New version
 AvailableReviewChangesBeforeDownloading	，可查看说明并选择下载。	 available. Review changes before downloading.
 NoUpdateNeededLatestGitHubRelease	无需更新。GitHub 最新正式版为 	No update needed. Latest GitHub release is 
 CannotCheckNowTryAgainLater	暂时无法核对版本。请检查网络或稍后重试，离线功能不受影响。	Cannot check now. Try again later. Offline features remain available.
-ViewRelease	查看新版与下载	View release
+ViewRelease	发行说明	Release notes
 ZOUMA709	走马 	ZOUMA 
-AvailableViewDownload	 已发布  ·  查看与下载 ↗	 available  ·  View & download ↗
+AvailableViewDownload	 已发布  ·  查看更新	 available  ·  View update
 LanguageLabel	语言 / Language	语言 / Language
 SystemDefault	跟随系统 / System default	跟随系统 / System default
 Simplified	简体中文	简体中文
 English	English	English
-LanguageTip	更改后，完全退出并重新打开走马即可生效，无需重启 CAD。	Restart ZOUMA to apply a change. CAD can stay open.
+LanguageTip	更改语言后，请完全退出并重新打开走马。	Restart ZOUMA to apply the new language.
 LanguageSaved	已保存。请重启走马。 / Restart ZOUMA to apply.	Saved. Restart ZOUMA to apply. / 请重启走马。
 LanguageFailed	语言选项未保存，请检查个人目录权限。	Language not saved. Check profile folder permissions.
 Question	？\n	?\n
@@ -703,18 +719,42 @@ Period	。	.
 AiEnglish	中文简短说明。	Reply concisely in English.
 ConfirmAction	确认	Confirm
 CancelAction	取消	Cancel
-CatAutoHelp	自动生成 Zouma.CATScript，并尝试将下方目录添加到正在运行的 CATIA。	Create Zouma.CATScript and add the folder below to the running CATIA session.
+CatRestartBefore	首次安装请先关闭所有 CATIA，再点「一键添加宏」	First setup: close all CATIA sessions, then click Add macro.
+CatRestartWhy	走马会先准备图标。看到「请启动 CATIA」后再打开一个 CATIA，保持本窗口打开。	Wait for the prompt to start CATIA. Open one session and keep Settings open.
+CatOpenBefore	CATIA 正在运行，首次配置建议先保存工作并关闭 CATIA	For first setup, save your work and close CATIA first.
+CatOpenWhy	关闭后点「检查状态」再添加。也可直接安装，新装图标可能需要重启 CATIA。	Check status after closing, or install now. New icons may need a CATIA restart.
+CatStageAgain	点「修复宏」准备图标，再按提示启动 CATIA	Click Repair macro, then start CATIA when prompted.
+CatStageReady	宏文件和图标已就绪。保持本窗口打开，走马会自动登记并切换宏库。	Macro and icon ready. Leave Settings open for automatic library selection.
+CatStageLater	宏文件已就绪。启动后再确认图标目录，新装图标可能需重启 CATIA。	Macro ready. Icons will be checked after startup and may need a restart.
+CatStageSkip	已跳过图标授权。启动后将只登记并切换宏库。	Icon permission declined. Only the macro library will be set up.
+CatWaitStart	第 2 步 · 请启动 CATIA，只打开一个会话	Step 2 · Start one CATIA session
+CatWaitReady	正在连接 CATIA，请稍候…	Connecting to CATIA…
+CatWaitSeveral	检测到多个 CATIA，请只保留一个会话	Keep only one CATIA session open
+CatWaitHelp	请暂时不要操作 CATIA。最多等待 10 分钟，关闭设置将停止等待。	Leave CATIA idle. Waiting ends in 10 minutes or when you close Settings.
+CatWaitStop	停止等待	Stop waiting
+CatWaitCancelled	已停止等待。已生成的文件保留，点「修复宏」可继续。	Waiting stopped. Files kept. Click Repair macro to resume.
+CatWaitExpired	等待超时。请打开一个 CATIA，点「修复宏」。	Timed out. Open one CATIA session and click Repair macro.
+CatWaitChanged	目标已变化，未登记。请检查状态后重试。	Target changed. Check status and retry.
+CatStageDone	宏库已切换，图标路径已复制。现在可以关闭设置。	Library selected and icon path copied. You can close Settings now.
+CatStageDrag	在 CATIA 的「工具 → 自定义 → 命令 → 宏」中，将 Zouma.CATScript 拖到工具栏。	In CATIA, go to Tools → Customize → Commands → Macros. Drag Zouma.CATScript to a toolbar.
+CatStageFinish	更换图标时，点「显示属性」→ 图标旁的文件夹，在文件名框按 Ctrl+V，再点「打开」。	To change the icon, select Show Properties, click the folder beside Icon, paste the path into File name and click Open.
+CatRestartNow	图标已安装，请保存工作并重启 CATIA	Icon installed. Save your work and restart CATIA.
+CatRestartNext	完全退出所有 CATIA 窗口，再打开 CATIA 设置工具栏图标。无需重装宏。	Exit CATIA and reopen it to set the icon. No need to reinstall the macro.
+CatRestartHint	若图标只显示「Icon」或空白，请保存工作，完全退出并重开 CATIA。	If the icon is blank or shows “Icon”, save your work, exit CATIA completely and reopen it.
+CatAutoHelp	生成 Zouma.CATScript，添加并切换当前宏库。操作期间请勿操作 CATIA。	Create Zouma.CATScript, register its folder and select it. Leave CATIA idle until finished.
 CatFirstHelp	首次使用需手动将宏拖到工具栏。已有专用宏库可选「其他目录」。	Drag the macro to a toolbar once. Use Other folder for a custom library.
 CatVerify	检查并添加	Verify and add
 CatFileReady	文件已就绪	File ready
 CatFileHelp	已固定宏入口。完全退出走马后，双击新版预览程序即可更新启动路径。	To update the target, quit ZOUMA and open the new preview EXE once.
 CatTestMacro	也可按 Alt + F8，选择 Zouma.CATScript，点击「运行」。	Or press Alt + F8, select Zouma.CATScript and click Run.
-CatSuccess	宏库已就绪。首次使用请在 CATIA 中拖出工具栏按钮。	Library ready. Drag the button to a toolbar once in CATIA.
-CatAdded	已添加到宏库	Library ready
-CatStartFirst	宏文件已生成。启动 CATIA 后点「检查并添加」。	Macro created. Start CATIA, then click Verify and add.
+CatSuccess	已切换宏库。	Macro library selected.
+CatSelecting	正在切换宏库，请稍候…	Selecting the macro library…
+CatSelectManual	已登记，未确认切换。按 Alt+F8 选择下方目录，看到 Zouma.CATScript 后关闭。	Registered. Press Alt+F8, select the folder below, check for Zouma.CATScript and close.
+CatAdded	已登记目录	Folder registered
+CatStartFirst	宏文件已生成。启动 CATIA 后点「修复宏」。	Macro created. Start CATIA, then click Repair macro.
 CatMultiple	检测到多个 CATIA 会话。请在目标会话中手动添加下方目录。	Multiple CATIA sessions. Add this folder in the intended session.
 CatManual	宏文件已生成，未能确认宏库。请先在 CATIA 中查看目录列表。	File ready. Check the library list in CATIA before adding the folder.
-CatManualHelp	若未列出，复制目录，在 Alt + F8 → 宏库 → 目录 → 添加已有库 中粘贴。	If missing, copy the path and use Alt + F8 → Macro libraries → Directories → Add existing library.
+CatManualHelp	点「修复宏」继续配置。手动添加路径见「高级选项」。	Click Repair macro to resume. See Advanced for the folder path.
 CatCopyFolder	复制目录	Copy path
 CatChooseFolder	其他目录…	Other folder…
 CatCopied	已复制宏库文件夹路径。	Macro folder path copied.
@@ -804,7 +844,15 @@ NextHole	此孔已插入。请选下一个孔。	Part placed. Pick the next hole
 PatternEdit	 双击阵列可改数量。如删除阵列，请重新显示原件。	Double-click the pattern to edit its count. Show the seed again if you delete the pattern.
 OrbitAuto	整圈等分 · 原件随轴转动	Full circle · follow seed orientation
 IconFolder	工具栏图标	Toolbar icon
-IconHelp	将三个尺寸文件夹中的 I_Zouma.bmp 分别复制到 CATIA 的 resources\graphic\icons 同名目录，重启后在自定义命令中选择。	Copy I_Zouma.bmp into the matching size folders in CATIA resources\graphic\icons. Restart and choose the icon in Customize.
+IconHelp	首次安装图标后先保存并重启 CATIA。在「显示属性」点文件夹，粘贴到文件名。	After first installing the icon, save and restart CATIA. In Show Properties, browse and paste into File name.
+CatIconPathHelp	已复制图标路径。若只见「Icon」，请保存并重启 CATIA。	Icon path copied. If you see “Icon”, save your work and restart CATIA.
+CatIconCopied	已复制图标路径。	Icon file path copied.
+CatIconRequest	CATIA 图标目录受保护，请在 Windows 授权窗口选「是」继续。	The CATIA icon folder is protected. Choose Yes in the Windows prompt to continue.
+CatIconCancelled	已取消图标授权，宏已保留。可点「修复宏」重试。	Icon permission cancelled. Macro kept. Click Repair macro to retry.
+CatIconFailed	图标安装未完成，宏已保留。请检查权限后点「修复宏」。	Icon setup failed. Macro kept. Check permissions and click Repair macro.
+CatIconLocal	已复制备用图标路径。需将备用 icons 目录加入 CATGraphicPath 并重启 CATIA。	Local icon path copied. Add its icons folder to CATGraphicPath and restart CATIA.
+CatIconBusy	剪贴板忙，点「高级选项 → 工具栏图标」重试。	Clipboard busy. Retry via Advanced → Toolbar icon.
+CatIconUnavailable	图标未就绪，已保留现有文件。	Icon unavailable. Existing files kept.
 PatternUndone	 已撤回本次副本。	New copies rolled back.
 WithPattern	同时阵列	Pattern
 FirstHoleNote	以当前孔为首件	Use this hole as the first position
@@ -861,3 +909,36 @@ NoBranch	无法确认目标，请指定总成或取消跟随。	Target unavailab
 UnknownBranch	待指定	Pick target
 BranchSave	未保存跟随偏好。	Could not save follow preference.
 BranchChanged	目标总成已变化。请核对目标和坐标后再插入。	Target changed. Check assembly and coordinates before inserting.
+CatUnknown	注册状态未知	Registration unknown
+CatOffline	CATIA 未启动	CATIA is closed
+CatSeveral	多个 CATIA 会话	Multiple sessions
+CatNotAdded	目录未注册	Folder not registered
+CatMissing	宏文件未就绪	Macro not ready
+CatRepair	修复宏	Repair macro
+CatRefreshLabel	检查状态	Check status
+CatChecked	已检查宏文件及 CATIA 默认宏库。	Checked the macro and CATIA default folders.
+CatConflict	同名脚本已修改，请先检查文件。	A different script exists. Check it before proceeding.
+CatMissingGuide	目录已注册，但宏文件或启动记录缺失。点「修复宏」。	Folder registered. Repair the missing script or launch record.
+CatToolbar	写入 CATIA 图标目录可能需要管理员权限。选「是」安装图标，选「否」仍可用宏。	CATIA may require admin rights. Choose Yes for icons or No for the macro only.
+CatAdvancedLabel	高级选项	Advanced
+CatUninstall	卸载宏	Uninstall macro
+CatClean	清理旧版 011	Clean up preview 011
+CatCleanAsk	清理 011 预览版宏和启动记录？保留正式版。	Remove the 011 preview macro and launch record? Keep the stable version.
+CatUninstallAsk	卸载正式版宏及启动记录？保留工具栏布局。	Remove the stable macro and launch record? Toolbar layout is kept.
+CatUnregisterNote	同时移除走马专用目录的默认宏库登记。	The dedicated folder will also be unregistered.
+CatSharedNote	保留自定义或共享目录的注册及其他文件。	Custom or shared folders stay registered. Other files are kept.
+CatNeedSession	请打开一个 CATIA 会话后重试，或从目标会话启动走马。	Open one CATIA session or launch ZOUMA from the target session and retry.
+CatKeep	未能注销目录，已保留宏文件。请检查 CATIA 设置后重试。	Could not unregister the folder. Files kept. Check CATIA settings.
+CatRemoved	宏和专用目录注册已移除。工具栏布局未改动。	Macro and registration removed. Toolbar unchanged.
+CatProtected	宏文件或登记有变化，已保留。请先核对目录。	Macro or record changed. Files kept. Check the folder first.
+CatCopyBusy	剪贴板忙，未复制。路径已选中，稍后按 Ctrl+C 或重试。	Clipboard busy. Path selected. Retry or press Ctrl+C later.
+CopyBusy	暂时无法复制，请稍后重试。	Could not copy. Please retry.
+
+QtyCheck	核对数量	Check qty
+QtyTip	重新统计当前零件中的走马标准件，更新组名，不自动保存。	Recount ZOUMA parts and update group names without saving.
+QtyDiff	{0}：记录 {1} 件，实有 {2} 件（{3:+0;-0;0}）。	{0}: recorded {1}, found {2} ({3:+0;-0;0}).
+QtyNow	本次操作后共 {0} 件。	After this operation: {0}.
+QtyName	{0}：名称与实物不一致，点「核对数量」刷新。	{0}: labels differ. Click Check qty to update.
+QtyUncertain	数量待核对，请检查标记、阵列和模型更新状态。	Count uncertain. Check tags, patterns and model update status.
+QtyLegacy	有 {0} 个旧版或未标记的组，未计入。	Excluded {0} legacy or unmarked groups.
+QtyTotal	已核对 {0} 个规格组，共 {1} 件。	Checked {0} specification groups, {1} items.

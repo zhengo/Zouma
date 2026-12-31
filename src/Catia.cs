@@ -138,7 +138,7 @@ partial class Catia {
  }
  void PlaceVolumes(Spec s,int count,double pitch,V origin,Frame seat,List<Frame> batch,dynamic external,HolePattern job){
    dynamic p=doc.Part,old=p.InWorkObject,body=null,group=null;
-   dynamic root=null,parent=null;bool newRoot=false,newParent=false;
+   dynamic root=null,parent=null,mounted=null;bool newRoot=false,newParent=false,newSpec=false;
    int initial=p.Bodies.Count;
    bool refresh=app.RefreshDisplay;
    try{
@@ -180,11 +180,19 @@ partial class Catia {
     if(root==null){root=AddSet(p.HybridBodies,"走马标准件");newRoot=true;}
     parent=FindSet(root.HybridBodies,target);
     if(parent==null){parent=AddSet(root.HybridBodies,target);newParent=true;}
-    string title=s.Title(),labelSet=title;
-    var taken=new HashSet<string>();
-    for(int k=1;k<=parent.HybridBodies.Count;k++)taken.Add((string)parent.HybridBodies.Item(k).Name);
-    for(int k=2;taken.Contains(labelSet);k++)labelSet=title+" · "+k;
-    group=parent.HybridBodies.Add();group.Name=labelSet;
+    mounted=parent;
+    Bucket bucket=Matching(mounted,s);
+    if(bucket==null){
+     parent=mounted.HybridBodies.Add();newSpec=true;
+     bucket=new Bucket{set=parent,key=s.Key(),title=s.Title(),volume=solid.volume,area=solid.area};
+     parent.Name=bucket.Label(0);
+     bucket.tag=Tag(parent,CountTag,bucket.Record(0));
+    }else{
+     parent=bucket.set;
+     CountRequire(CloseMeasure(solid.volume,bucket.volume)&&CloseMeasure(solid.area,bucket.area));
+    }
+    group=parent.HybridBodies.Add();
+    MarkBatch(group,bucket);
     var points=new List<Frame>();
     for(int i=0;i<count;i++){
      CheckDoc();
@@ -225,9 +233,11 @@ partial class Catia {
       if(!plan.All(Free))throw new Exception(Ui.T("MountingPositionsChangedConfirmAgain"));
       job.parent=parent;job.group=group;
       job.count=1+(plan.Count==0?0:BodyCopies(measured,job.layout,plan,job));
-     }else if(count==1&&seat!=null&&batch==null){
-      try{TrackVolume(parent,group,measured,seat);}catch{correct=null;removeLast=null;}
      }
+    }
+    if(job?.ignore==null)SyncCount(parent,job?.count??count);
+    if(job==null&&count==1&&seat!=null&&batch==null){
+     try{TrackVolume(parent,group,Describe(group.HybridShapes.Item(1)),seat);}catch{correct=null;removeLast=null;}
     }
    }catch(Exception error){
     bool clean=true;
@@ -235,7 +245,8 @@ partial class Catia {
     try{if(group!=null){CheckDoc();Remove(doc,group);}}catch{clean=false;}
     try{
      CheckDoc();
-     if(newParent&&EmptySet(parent))Remove(doc,parent);
+     if(newSpec&&EmptySet(parent))Remove(doc,parent);
+     if(newParent&&EmptySet(mounted))Remove(doc,mounted);
      if(newRoot&&EmptySet(root))Remove(doc,root);
     }catch{clean=false;}
     try{if(body!=null){CheckDoc();Remove(doc,body);}}catch{clean=false;}

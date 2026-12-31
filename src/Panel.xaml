@@ -13,8 +13,18 @@
   <Border DockPanel.Dock="Top" Background="White" Padding="10,2,8,2" BorderThickness="0,0,0,1" BorderBrush="#D3DEE5">
    <DockPanel>
     <Button Name="Connect" DockPanel.Dock="Right" Content="@@Connect@@" ToolTip="@@ReadTheActiveDocumentAgainAnd@@" Background="Transparent" Padding="4,2" Foreground="#35556C"/>
+    <Button Name="QtyCheck" DockPanel.Dock="Right" Visibility="Collapsed" Content="@@QtyCheck@@" ToolTip="@@QtyTip@@" Margin="4,0" Padding="5,1" FontSize="11" FontWeight="SemiBold" Background="#DCF3EF" Foreground="#00695E"/>
+    <Button Name="AssemblyStorage" DockPanel.Dock="Right" Visibility="Collapsed" Margin="4,0,4,0" Padding="5,1" FontSize="11" FontWeight="SemiBold" Background="#DCF3EF" Foreground="#00695E"/>
     <TextBlock Name="DocKind" Foreground="#00796D" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,6,0" Visibility="Collapsed"/>
     <TextBlock Name="Doc" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+   </DockPanel>
+  </Border>
+  <Border DockPanel.Dock="Top" Name="QtyNotice" Visibility="Collapsed" Background="#FFF3DD" Padding="9,5,5,5">
+   <DockPanel>
+    <Button Name="QtyHide" DockPanel.Dock="Right" VerticalAlignment="Top" Content="×" ToolTip="@@Close@@" Padding="6,1" Background="Transparent"/>
+    <ScrollViewer Name="QtyScroll" MaxHeight="108" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <TextBlock Name="QtyText" TextWrapping="Wrap" Foreground="#754417" FontSize="11.5"/>
+    </ScrollViewer>
    </DockPanel>
   </Border>
   <Border DockPanel.Dock="Top" Name="UpdateStrip" Visibility="Collapsed" Padding="8,4" Background="#DCF3EF"><DockPanel>

@@ -48,7 +48,7 @@ partial class Desk {
    On("Return",w.Close);
    w.PreviewKeyDown+=(s,e)=>{if(e.Key==System.Windows.Input.Key.Escape){e.Handled=true;w.Close();}};
    On("Iso",()=>preview.Reset());On("Front",()=>preview.Reset(true));
-   On("Copy",()=>{Clipboard.SetText(DisplayName(active));Status(Ui.T("FilenameCopied"));});
+   On("Copy",async ()=>Status(Ui.T(await CopyText.Try(DisplayName(active))?"FilenameCopied":"CopyBusy")));
    On("Save",()=>{data.Save(active);ReloadMine();Status(Ui.T("SavedToMyLibraryReadyTo"));});
    On("Import",Import);On("Export",Export);
    On("New",()=>Editor(null,false));On("Edit",()=>Editor(active,false));On("Assistant",()=>Editor(active,true));

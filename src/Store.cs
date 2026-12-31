@@ -11,6 +11,16 @@ using System.IO.Compression;
 partial class Store {
  public static string User=>WindowsIdentity.GetCurrent().Name;
  public static string Hash(byte[] bytes){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(bytes)).Replace("-","");}
+ // SOLIDWORKS retains a write handle on referenced parts. Read only and
+ // share that handle. Existing checksum checks still guard every reuse.
+ internal static FileStream OpenModelRead(string path){
+   return new FileStream(path,FileMode.Open,FileAccess.Read,
+     path.EndsWith(".SLDPRT",StringComparison.OrdinalIgnoreCase)?FileShare.ReadWrite:FileShare.Read);
+ }
+ internal static string ModelHash(string path){
+   using(var input=OpenModelRead(path))
+   using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(input)).Replace("-","");
+ }
  public static string Json(object o)=>new JavaScriptSerializer{MaxJsonLength=4194304,RecursionLimit=24}.Serialize(o);
  public static T Parse<T>(string s){
    if(s.Contains("__type")||s.Contains(@"\u005f")||s.Contains(@"\u005F"))throw new InvalidDataException(Ui.T("TypeMetadataIsUnsupported"));
@@ -43,7 +53,7 @@ partial class Store {
      throw new IOException(Ui.T("ConflictingFolderOrLeftoverChecksumNo")+file);
  }
  public static void Stamp(string file){
-   string hash=Hash(File.ReadAllBytes(file));
+   string hash=ModelHash(file);
    using(var stream=new FileStream(file+".sha256",FileMode.CreateNew,FileAccess.Write))
    using(var text=new StreamWriter(stream))text.Write(hash);
  }

@@ -1,4 +1,4 @@
-# SOLIDWORKS 连接与装配教程 · 走马 0.11
+# SOLIDWORKS 连接与装配教程 · 走马 0.12.0
 
 ## 紧凑面板与整组纠正
 
@@ -21,7 +21,7 @@
 
 ## 1. 准备一个空装配
 
-1. 在 Windows 上确认已安装 .NET Framework 4.8 和 SOLIDWORKS。取得正式包 `Zouma011.zip`，右键「全部解压」到长期可写的文件夹，例如 `D:\Tools`。打开 `Zouma011`，应同时看到 `Zouma.exe`、`CAD`、`manual` 等。请勿在压缩包内运行。
+1. 在 Windows 上确认已安装 .NET Framework 4.8 和 SOLIDWORKS。取得正式版免安装包 `Zouma0120.zip`，右键「全部解压」到长期可写的文件夹，例如 `D:\Tools`。打开 `Zouma0120`，应同时看到 `Zouma.exe`、`CAD`、`manual` 等。请勿在压缩包内运行。
 2. 单独启动一个 SOLIDWORKS 会话。先试一下「文件 → 新建 → 零件」，确认有可用的默认零件模板，然后关闭空零件。再用「文件 → 新建 → 装配体」，取消初始插入零部件提示。
 3. 在一个空的测试目录保存为 `ZoumaDemo.SLDASM`。保持它是活动文档。退出草图、装配内零件编辑和只读模式。以后默认把新增的装配引用件存到这个目录。
 
@@ -61,7 +61,7 @@
 | 选择图像 | 同一目录的 `Zouma.bmp` |
 | 工具提示 | 走马 · 快速装配 |
 
-关闭走马小窗口，再点一次新按钮。面板应打开并显示 SOLIDWORKS。再点一次应唤醒同一面板。请保留完整相对路径，移动后重新绑定。参见 [SOLIDWORKS 宏按钮帮助](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_assigning_macro_toolbar_button.htm)。
+关闭走马小窗口，再点一次新按钮。面板应打开并显示 SOLIDWORKS。再点一次应唤醒同一面板。从 0.12.0 起，使用「设置 → 版本更新 → 立即更新」保留原目录，无需重新绑定本目录的宏。手动移动目录或按钮仍指向其他副本时需重新指定宏。参见 [SOLIDWORKS 宏按钮帮助](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_assigning_macro_toolbar_button.htm)。
 
 ## 5. 在已有法兰上装一圈六颗
 

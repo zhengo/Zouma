@@ -111,7 +111,7 @@ partial class Solid {
   Directory.CreateDirectory(Path.GetDirectoryName(path));
   if(s.asset!=null&&!s.sw)throw Fail(Ui.T("CATPartFilesRequireCATIAUseA"));
   if(File.Exists(path)){
-   if(!File.Exists(path+".sha256")||File.ReadAllText(path+".sha256")!=Store.Hash(File.ReadAllBytes(path)))throw Fail(Ui.T("PartChangedOrChecksumMissingNo"));
+   if(!File.Exists(path+".sha256")||File.ReadAllText(path+".sha256")!=Store.ModelHash(path))throw Fail(Ui.T("PartChangedOrChecksumMissingNo"));
    return path;
   }
   Store.CheckVacant(path);

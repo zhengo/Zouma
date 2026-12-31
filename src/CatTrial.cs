@@ -48,7 +48,7 @@ static partial class ToolTrial {
    string second=c.Swap(seed,two,c.Destination(two));
    CheckBill(c,first,second);
    dynamic target=a.Documents.Add("Part");
-   try{c.Target();c.Batch(one,frames.Take(2).ToList(),null);Need(target.Part.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies.Item(1).HybridShapes.Count==2,"2 volumes");}
+   try{c.Target();c.Batch(one,frames.Take(2).ToList(),null);Need(target.Part.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies.Item(1).HybridBodies.Item(1).HybridShapes.Count==2,"2 volumes");}
    finally{target.Close();}
    Log("PASS CAT");
   }finally{

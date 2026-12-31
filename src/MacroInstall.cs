@@ -47,7 +47,7 @@ Sub CATMain()
   Loop
   On Error GoTo 0
 End Sub";
- public static string Profile {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Zouma","Library011");}}
+ public static string Profile {get{return UserLibrary.Root;}}
  static string Receipt(string profile){return Path.Combine(profile,"macro-stable.txt");}
  static string[] Record(string profile){
    string record=Receipt(profile);
@@ -68,9 +68,9 @@ End Sub";
  }
  static byte[] Encode(string path)=>Encoding.ASCII.GetBytes(Body.Replace("\r","").Replace("@PATH@",path).Replace("\n","\r\n")+"\r\n");
  static byte[] Legacy(string exe)=>Encode(Expression(exe));
- static byte[] Script(string profile){
+ static byte[] Script(string profile,bool preview=false){
    // This path is fixed for the lifetime of the stable channel. The EXE can move.
-   return Encode(Expression(Receipt(profile))+@"
+   return Encode(Expression(preview?Path.Combine(profile,"macro011.txt"):Receipt(profile))+@"
   Dim route
   Set fs = CreateObject(""Scripting.FileSystemObject"")
   If Not fs.FileExists(exe) Then Exit Sub
@@ -87,6 +87,20 @@ End Sub";
  }
  static bool EqualFile(string file,byte[] bytes)=>File.Exists(file)&&new FileInfo(file).Length==bytes.Length&&File.ReadAllBytes(file).SequenceEqual(bytes);
  static bool Owned(string profile,string file,string exe)=>EqualFile(file,Script(profile))||EqualFile(file,Legacy(exe));
+ internal static bool PreviewSafe(string profile){
+   string folder=Path.GetDirectoryName(DefaultFolder(profile));
+   string file=Path.Combine(folder,"Zouma011.CATScript"),receipt=Path.Combine(profile,"macro011.txt");
+   if(!File.Exists(receipt))return !File.Exists(file)||EqualFile(file,Script(profile,true));
+   var r=File.ReadAllLines(receipt);
+   if((r.Length!=2&&r.Length!=3)||!Same(r[0],folder)||!Path.IsPathRooted(r[1])||
+      !Same(Path.GetFileName(r[1]),"Zouma.exe")||(r.Length==3&&!r[2].StartsWith("0.11.0-preview.")))return false;
+   return !File.Exists(file)||EqualFile(file,Script(profile,true))||EqualFile(file,Legacy(r[1]));
+ }
+ internal static void RemovePreview(string profile){
+   if(!PreviewSafe(profile))throw new IOException(Ui.T("CatProtected"));
+   File.Delete(Path.Combine(Path.GetDirectoryName(DefaultFolder(profile)),"Zouma011.CATScript"));
+   File.Delete(Path.Combine(profile,"macro011.txt"));
+ }
  public static bool Matches(string profile,string file,string exe){
    var a=Record(profile);
    return Same(a[1],exe)&&Same(a[0],Path.GetDirectoryName(file))&&EqualFile(file,Script(profile));
@@ -112,7 +126,18 @@ End Sub";
     return true;
    }catch{return false;}
  }
- internal static void FollowInstalled(string profile)=>Follow(profile,System.Reflection.Assembly.GetExecutingAssembly().Location,Build);
+ internal static void FollowInstalled(string profile){
+   var exe=Assembly.GetExecutingAssembly().Location;
+   Follow(profile,exe,Build);
+   var old=UserLibrary.Prior(profile);
+   if(old!=profile)Follow(old,exe,Build); // Existing toolbar references still point here.
+ }
+ internal static string ManagedProfile(string root){
+   var old=UserLibrary.Prior(root);
+   if(old==root||File.Exists(Receipt(root)))return root;
+   // Preserve a user-selected shared directory, including its existing verified script.
+   return Same(TargetFolder(old),DefaultFolder(old))?root:old;
+ }
  public static string DefaultFolder(string profile)=>Path.Combine(profile,"CAD","CATIA","Stable");
  public static string TargetFolder(string profile){
    var old=Record(profile);
@@ -122,7 +147,7 @@ End Sub";
  public static bool CanUpdate(string profile,string folder,string exe){
    var old=Record(profile);
    string file=Path.Combine(folder,Name);
-   return EqualFile(file,Legacy(exe))||(Same(old[0],folder)&&Owned(profile,file,old[1]));
+   return EqualFile(file,Script(profile))||EqualFile(file,Legacy(exe))||(Same(old[0],folder)&&Owned(profile,file,old[1]));
  }
  public static string Suggest(string profile)=>TargetFolder(profile);
  public static void Install(string profile,string folder,string exe)=>Install(profile,folder,exe,Build);
@@ -197,7 +222,7 @@ End Sub";
    Install(profile,dir,exe);Install(profile,dir,exe);
    if(!Matches(profile,file,exe)||Suggest(profile)!=dir||!File.ReadAllText(file).Contains("OpenTextFile"))throw new Exception("macro generation");
    var bytes=File.ReadAllBytes(file);var time=File.GetLastWriteTimeUtc(file);
-   if(!Follow(profile,other,"0.11.1")||Follow(profile,exe,Build)||!Matches(profile,file,other)
+   if(!Follow(profile,other,"0.12.1")||Follow(profile,exe,Build)||!Matches(profile,file,other)
       ||File.GetLastWriteTimeUtc(file)!=time||!EqualFile(file,bytes))throw new Exception("stable macro / downgrade");
    if(Follow(profile,exe,"0.12.0-preview.i18n.fix1"))throw new Exception("stable channel isolation");
    if(Remove(profile,exe)||!Remove(profile,other)||File.Exists(file))throw new Exception("macro ownership");

@@ -32,7 +32,7 @@ partial class Store {
  }
  static string Verified(string path){
   if(!File.Exists(path+".sha256"))throw new IOException(Ui.T("MissingFileChecksum"));
-  string hash=Hash(File.ReadAllBytes(path));
+  string hash=ModelHash(path);
   if(File.ReadAllText(path+".sha256")!=hash)throw new IOException(Ui.T("FileChangedOriginalPreserved"));
   return hash;
  }
@@ -48,8 +48,11 @@ partial class Store {
      Directory.CreateDirectory(Path.GetDirectoryName(dest));CheckVacant(dest);
      string tmp=dest+"."+Guid.NewGuid().ToString("N")+".tmp";
      try{
-      File.Copy(source,tmp,false);
-      if(Hash(File.ReadAllBytes(tmp))!=hash)throw new IOException(Ui.T("SourceChangedDuringCopy"));
+      if(sw){
+       using(var input=OpenModelRead(source))
+       using(var output=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None))input.CopyTo(output);
+      }else File.Copy(source,tmp,false);
+      if(ModelHash(tmp)!=hash)throw new IOException(Ui.T("SourceChangedDuringCopy"));
       File.Move(tmp,dest);
       Stamp(dest);
      }finally{if(File.Exists(tmp))File.Delete(tmp);}
@@ -85,7 +88,18 @@ partial class Desk{
    var spec=specs[3];string path=paths[3];
    string src=Path.Combine(project,Path.GetFileName(path));
    File.WriteAllText(src,"isolated offline route fixture");Store.Stamp(src);
-   if(store.RecordResult(spec,sw,src)!=""||store.RecordResult(spec,sw,src)!=""||File.ReadAllText(src)!=File.ReadAllText(path))throw new Exception("publish");
+   using(var held=sw?File.Open(src,FileMode.Open,FileAccess.ReadWrite,FileShare.Read):null){
+    if(store.RecordResult(spec,sw,src)!=""||store.RecordResult(spec,sw,src)!=""||File.ReadAllText(path)!="isolated offline route fixture")throw new Exception("publish");
+   }
+   if(sw){
+    using(var held=File.Open(path,FileMode.Open,FileAccess.ReadWrite,FileShare.Read))
+     if(store.RecordResult(spec,true,src)!="")throw new Exception("open catalog target");
+    File.WriteAllText(src,"changed source");
+    using(var held=File.Open(src,FileMode.Open,FileAccess.ReadWrite,FileShare.Read))
+     if(store.RecordResult(spec,true,src)==""||File.ReadAllText(path)!="isolated offline route fixture")throw new Exception("changed source accepted");
+    File.WriteAllText(src,"isolated offline route fixture");
+    log("SOLIDWORKS shared reads, catalog copy and changed source guard OK");
+   }
    File.WriteAllText(path,"edited");
    if(store.RecordResult(spec,sw,src)==""||File.ReadAllText(path)!="edited")throw new Exception("conflict");
   }

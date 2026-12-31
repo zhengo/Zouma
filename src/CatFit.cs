@@ -77,7 +77,11 @@ partial class Catia {
  public int ArrayCopies(Seed seed,Datum3 axis,int n,bool flip)=>ArrayCopies(seed,new Layout(axis,n,flip));
  public int ArrayCopies(Seed seed,Layout layout){
    var plan=Plan(seed,layout);if(plan.Count==0)return 0;
-   if(kind=="PartDocument")return BodyCopies(seed,layout,plan);
+   if(kind=="PartDocument"){
+    object source=Locate(doc.Part.HybridBodies,seed,null);
+    int made=BodyCopies(seed,layout,plan);
+    SyncCount(source,made);return made;
+   }
    var added=new List<object>();
    try{
     foreach(var f in plan){

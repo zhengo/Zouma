@@ -83,7 +83,7 @@ partial class Desk {
   if(File.Exists(data))Need(values.ToString()==File.ReadAllText(data),"catalog or CAD property changes");
   else File.WriteAllText(data,values.ToString());
   Need(((ComboBox)w.FindName("Platform")).SelectedIndex==(test=="Chinese"?0:1),"existing platform preference");
-  Need(w.Title==(en?"ZOUMA · Quick assembly":"走马 · 快速装配"),"compact title");
+  Need(w.Title==(en?"ZOUMA · Quick assembly":"走马 · 快速装配")+" "+Updates.Current.ToString(3),"compact title");
   Log("Title "+w.Title+" width "+w.Width);
   Shot(w,"Start");
   var model=new ModelDouble{assembly=true,sample=data,swFile=test!="Chinese"};
@@ -112,6 +112,28 @@ partial class Desk {
    }));
    Click(parent,command);if(err!=null)throw err;
   }
+  Need(((Button)w.FindName("AssemblyStorage")).IsVisible&&ButtonAt("AssemblyStorage")==Ui.T("StorageCatalog"),"catalog label");
+  Shot(w,"StorageCatalog");
+  void SelectStorage(string option,bool save){
+   Dialog(w,"AssemblyStorage",owner=>{
+    Need(((FrameworkElement)owner.FindName("FilesView")).IsVisible,"direct files tab");
+    ((RadioButton)owner.FindName(option)).IsChecked=true;
+    if(save)Click(owner,"SavePaths");
+   });
+  }
+  SelectStorage("Beside",false);
+  Need(ButtonAt("AssemblyStorage")==Ui.T("StorageCatalog"),"dismiss storage");
+  SelectStorage("Beside",true);
+  Need(ButtonAt("AssemblyStorage")==Ui.T("StorageBeside")&&new Store(root).Beside,"beside label");
+  Shot(w,"StorageBeside");
+  Dialog(w,"Settings",owner=>{
+   Need(((FrameworkElement)owner.FindName("CadView")).IsVisible,"regular settings entry");
+   Click(owner,"Files");
+   ((RadioButton)owner.FindName("Fixed")).IsChecked=true;
+   Click(owner,"SavePaths");
+  });
+  Need(ButtonAt("AssemblyStorage")==Ui.T("StorageCatalog")&&!new Store(root).Beside,"settings route restored");
+  Log("Storage label, direct entry, cancel, save and regular settings OK");
   find.Text="M6x20";model.bore=3.4;Press("Hole");Press("Face");
   Need(TextAt("SizeText").Contains(en?"smaller":"小于")&&TextAt("SizeText").Contains("3.4"),"inline size");
   Shot(w,"Warning");
@@ -129,15 +151,42 @@ partial class Desk {
     Dialog(owner,"Assistant",x=>Shot(x,"AI"));
   });
   Dialog(w,"Settings",owner=>{
-    ((TextBlock)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma.CATScript";
-    ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma011\CAD\SOLIDWORKS\Zouma.swp";
-    ((TextBox)owner.FindName("Location")).Text=@"D:\Tools\Zouma011\标准件库";
+    ((TextBox)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma.CATScript";
+    ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma0120\CAD\SOLIDWORKS\Zouma.swp";
+    ((TextBox)owner.FindName("Location")).Text=@"D:\Tools\Zouma0120\标准件库";
     ((TextBlock)owner.FindName("Account")).Text="Windows · Demo";
-    ((TextBlock)owner.FindName("Profile")).Text=@"%LOCALAPPDATA%\Zouma\Library011";
+    ((TextBlock)owner.FindName("Profile")).Text=@"%LOCALAPPDATA%\Zouma\Library";
     var box=(ComboBox)owner.FindName("LanguageChoice");
     Need(box.Items.Count==3&&box.SelectedIndex==Array.IndexOf(Ui.Options,Ui.Preference(root)),"saved option");
     foreach(string key in new[]{"Cad","Color","Files","Updates","About"}){
      Click(owner,key);Shot(owner,key);
+     if(key=="Cad"){
+      TextBlock Label(string id)=>(TextBlock)owner.FindName(id);
+      Need(Label("CatRestartTitle").IsVisible&&Label("CatRestartTitle").Text==Ui.T("CatRestartBefore"),"first install hint");
+      Label("CatRestartTitle").Text=Ui.T("CatWaitStart");
+      Label("CatRestartBody").Text=Ui.T("CatStageReady");
+      Label("CatGuide").Text=Ui.T("CatWaitHelp");
+      Label("CatSteps").Visibility=Visibility.Collapsed;
+      Label("CatStatus").Text=Ui.T("CatFileReady");
+      Label("Footer").Text=Ui.T("CatWaitStart");
+      ((Button)owner.FindName("CatMake")).Content=Ui.T("CatWaitStop");
+      Shot(owner,"Waiting");
+      // Render the post-install layout with a simulated successful registration.
+      CatMacroCard.ShowIconGuide(owner,true,false,true,null);
+      Label("CatGuide").Text=Ui.T("InToolsCustomizeCommandsMacrosDrag");
+      Label("CatReg").Text=Ui.T("CatAdded");Label("CatStatus").Text=Ui.T("CatFileReady");
+      Label("Footer").Text=Ui.T("CatSuccess")+"  "+Ui.T("CatIconCopied");
+      ((Button)owner.FindName("CatMake")).Content=Ui.T("CatRepair");
+      Need(Label("CatRestartTitle").Text.Contains(en?"Save your work":"保存工作"),"post-install hint");
+      Shot(owner,"IconRestart");
+      var done=(Border)owner.FindName("CatFinished");
+      Need(!done.IsVisible,"no completion during restart");
+      CatMacroCard.ShowIconGuide(owner,true,false,false,null,true);
+      Need(done.IsVisible&&Label("CatFinishedTitle").Text.Contains(en?"close Settings":"关闭设置")&&!Label("CatGuide").IsVisible,"close Settings guidance");
+      Shot(owner,"CatFinished");
+      CatMacroCard.ShowIconGuide(owner,true,false,false,"CatIconBusy");
+      Need(!done.IsVisible&&Label("CatSteps").IsVisible,"no completion for clipboard error");
+     }
      if(key=="About"){
       string credit=en?"by duorb":"合璧 duorb 出品";
       int credits=0;

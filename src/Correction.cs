@@ -47,6 +47,7 @@ partial class Catia {
    if(!found)throw new Exception(Ui.T("FlipStale"));
    removeLast=null;correct=null;RemoveTracked(owner);p.Update();
    if(parent.HybridBodies.Count!=size-1)throw new Exception(Ui.T("InspectRemoval"));
+   SyncCount(container,-1);
   };
   correct=next=>{
    Guard();
@@ -86,7 +87,7 @@ partial class Catia {
     replacement.Verify(Describe(result));
     if(g.HybridShapes.Count!=1||!Same(g.HybridShapes.Item(1),result))throw new Exception(Ui.T("InspectSet"));
     Paint(result,originalColor);
-    last=replacement;start=next;before=snapshot();
+    SyncCount(container,0);last=replacement;start=next;before=snapshot();
    }catch(Exception e){
     correct=null;
     try{CheckDoc();p.InWorkObject=old;

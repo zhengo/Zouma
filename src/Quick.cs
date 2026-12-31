@@ -55,10 +55,16 @@ partial class Quick {
   }
   catch(OperationCanceledException ex){Hint(ex.Message);}
   catch(Exception ex){Hint(ex.Message,true);}
-  finally{busy=false;window.IsEnabled=true;}
+  finally{busy=false;window.IsEnabled=true;
+   if(Grouped&&host is Host live){
+    string note=live.TakeCountNotice();
+    if(note!=null||id=="Apply"||id=="DeleteLast"||id=="Correct")CountMessage(note);
+   }
+  }
  };
  public Quick(Store data,bool sw,string expected=null){
   db=data;this.sw=sw;this.expected=expected;
+  window.Title+=" "+Updates.Current.ToString(3);
   var bounds=SystemParameters.WorkArea;
   window.Left=Math.Max(bounds.Left,bounds.Right-window.Width-42);window.Top=bounds.Top+Math.Max(5,(bounds.Height-760)/2);
   window.MaxHeight=bounds.Bottom-window.Top-6;
@@ -78,10 +84,10 @@ partial class Quick {
   On("Clear",()=>{if(correct==null){Reset();return;}ForgetCorrection();hole=usedHole=null;correctedSide=null;seatMode=0;Refresh();});B("Close").Click+=(s,e)=>window.Close();
   foreach(string id in new[]{"Hole","Face","Axis","Seed"})On(id,()=>Pick(id));
   On("Correct",FlipLast);On("DeleteLast",DeleteLast);On("Apply",Apply);
-  InitBranch();InitCombined();InitMount();InitScene();Reset();Mode(false);
+  InitCount();InitBranch();InitCombined();InitMount();InitScene();Reset();Mode(false);
  }
  void ForgetTarget(){
-  host=null;ResetBranch();ClearReferences();
+  host=null;CountMessage(null);ResetBranch();ClearReferences();
   Input("Offset").Text="0";C<CheckBox>("Flip").IsChecked=false;
   Say("Doc",Ui.T("ConnectsOnReadOrInsert"));
   B("Connect").Content=Ui.T("Connect");
@@ -115,7 +121,9 @@ partial class Quick {
     try{h=Cad(()=>{var live=CreateHost();live.Target();live.Verify();return live;});}
     catch(System.Runtime.InteropServices.COMException ex){throw new Exception(Ui.T("OpenTheTargetIn")+(sw?"SOLIDWORKS":"CATIA")+Ui.T("AndDismissAnyDialogs")+ex.Message);}
     if(!sw&&!string.IsNullOrEmpty(expected)&&h.title!=expected)throw new Exception(Ui.T("ActiveDocumentDiffersFromTheMacro"));
-    host=h;BlockDocument(false);DescribeScene();Say("Doc",h.title);C<TextBlock>("Doc").ToolTip=h.full;B("Connect").Content=Ui.T("Reconnect");
+    host=h;BlockDocument(false);
+    if(Grouped&&h is Host live)CountMessage(Work(Ui.T("WorkingCheck"),()=>live.CountReview(false)));
+    DescribeScene();Say("Doc",h.title);C<TextBlock>("Doc").ToolTip=h.full;B("Connect").Content=Ui.T("Reconnect");
    }catch{BlockDocument(true);throw;}
  }
  void ReadDir(int i){

@@ -48,7 +48,7 @@
      </Grid>
      <Border Grid.Row="2" Margin="18" Background="#F9FFFFFF" BorderThickness="1" BorderBrush="#DBE5EC" CornerRadius="5" Padding="15,12">
       <StackPanel>
-       <WrapPanel Margin="0,0,0,7"><TextBlock Margin="0,0,12,0" Name="Weight" FontSize="15" FontWeight="SemiBold" Foreground="#00766B"/><TextBlock Name="AlloyHint" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/></WrapPanel>
+       <WrapPanel Margin="0,0,0,7"><TextBlock Margin="0,0,12,0" Name="Weight" TextWrapping="Wrap" FontSize="14" FontWeight="SemiBold" Foreground="#00766B"/><TextBlock Name="AlloyHint" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/></WrapPanel>
        <TextBlock Name="Summary" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,4"/>
        <TextBlock Name="Note" Style="{StaticResource Hint}" MaxHeight="90"/>
        <Separator Margin="0,9"/>

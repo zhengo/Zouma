@@ -11,7 +11,7 @@ partial class Desk {
    public IntPtr Handle{get;}
    public OwnerHandle(Window w){Handle=new WindowInteropHelper(w).Handle;}
  }
- public static void Settings(Window w,Store data,Action<string> Status){
+ public static void Settings(Window w,Store data,Action<string> Status,bool openFiles=false,ReleaseFeed.Release offer=null){
   Window form=Load("Settings");
   form.Owner=w;
   form.MaxWidth=SystemParameters.WorkArea.Width;
@@ -47,9 +47,15 @@ partial class Desk {
   }
   foreach(string n in new[]{"Cad","Color","Files","Updates","About"})On(n,()=>Tab(n));
   ColorSettings(form,data,Message);
-  CatMacroCard.Bind(form,profile,exe,path=>Pick(path,Ui.T("SelectARegisteredCATIAMacroFolder")+MacroInstall.Name),Message,CatLibrary.Register);
-  string icons=Path.Combine(Path.GetDirectoryName(exe),"CAD","CATIA","icons");
-  On("CatIcon",()=>{Open(icons);Message(Ui.T("IconHelp"));});
+  CatMacroCard.Bind(form,profile,exe,path=>Pick(path,Ui.T("SelectARegisteredCATIAMacroFolder")+MacroInstall.Name),Message);
+  B("CatIcon").Click+=async (sender,e)=>{
+   try{
+    var file=CatIconFiles.FindOrInstall(profile,CatLibrary.Connect(out _)!=null,out bool configured);
+    bool copied=await CopyText.Try(file,null,()=>form.IsVisible);
+    Message(Ui.T(copied?(configured?"CatIconPathHelp":"CatIconLocal"):"CatIconBusy"));
+    Process.Start("explorer.exe","/select,\""+file+"\"");
+   }catch(Exception ex){Message(Ui.T("CatIconUnavailable")+" "+ex.GetBaseException().Message);}
+  };
   void Info(string key,bool ready,bool conflict,string path){
    var t=Tt(key+"Status");t.Text=conflict?Ui.T("FileMismatch"):ready?Ui.T("Ready"):Ui.T("NotSetUp");
    t.Foreground=Ink(conflict?"#9C492B":ready?"#007B70":"#697F91");
@@ -86,6 +92,6 @@ partial class Desk {
     var msg=data.Beside?Ui.T("SavedPartsWillBeStoredBeside"):Ui.T("SavedAssembliesWillReferenceTheCatalog");
     Message(msg);Status(msg);
   });
-  Ui.Bind(form,profile);Updates.Bind(form,profile);Tab("Cad");Refresh();form.ShowDialog();
+  Ui.Bind(form,profile);Updates.Bind(form,profile,offer);Tab(offer!=null?"Updates":openFiles?"Files":"Cad");Refresh();form.ShowDialog();
  }
 }

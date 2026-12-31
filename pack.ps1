@@ -1,8 +1,8 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
-$bundle='release/Zouma011'
-$zip='release/Zouma011.zip'
-$source='archive/Zouma011Source.zip'
+$bundle='release/Zouma0120'
+$zip='release/Zouma0120.zip'
+$source='archive/Zouma0120Source.zip'
 foreach($f in @($bundle,$zip,$source)){if(Test-Path -LiteralPath $f){throw "Existing release: $f"}}
 & ./build.ps1
 & ./manuals.ps1
@@ -18,7 +18,7 @@ foreach($n in $images){Copy-Item "docs/$n.png" "$bundle/docs"}
 Copy-Item docs/index.html "$bundle/docs"
 Compress-Archive -LiteralPath $bundle -DestinationPath $zip
 $root=$PSScriptRoot
-$inputs=@('README.md','版本说明.md','LICENSE','build.ps1','manuals.ps1','pack.ps1','.gitignore','.gitattributes','manual/快速上手.txt','docs/index.html','docs/project-cover.png','brand/README.md','brand/build.py','brand/Cards.ps1','brand/flange.py','brand/CatiaIcons.cs','brand/icons/small/I_Zouma.bmp','brand/icons/normal/I_Zouma.bmp','brand/icons/large/I_Zouma.bmp','tests/Language.ps1','tests/Smoke.ps1')
+$inputs=@('README.md','版本说明.md','LICENSE','build.ps1','manuals.ps1','pack.ps1','.gitignore','.gitattributes','manual/快速上手.txt','docs/index.html','docs/project-cover.png','brand/README.md','brand/build.py','brand/Cards.ps1','brand/flange.py','brand/CatiaIcons.cs','brand/icons/small/I_Zouma.bmp','brand/icons/normal/I_Zouma.bmp','brand/icons/large/I_Zouma.bmp','tests/Language.ps1','tests/Smoke.ps1','tests/Upgrade.ps1')
 $inputs+=$guide|ForEach-Object {"manual/$_.md"}
 $inputs+=$images|ForEach-Object {"docs/$_.png"}
 $inputs+=Get-ChildItem src/*.cs,src/*.tsv,src/*.xaml,src/Zouma.ico,src/Zouma.swb,src/Zouma.swp,src/Zouma.bmp,brand/*.png,brand/*.svg -File|ForEach-Object {[IO.Path]::GetRelativePath($root,$_.FullName).Replace('\','/')}

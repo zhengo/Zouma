@@ -33,7 +33,7 @@ class Trials {
         dest.SaveAs(Path.Combine(store.Root,"Assembly.CATProduct"));
         log("OK "+f.id+" "+ps.Count+" "+ps.Item(ps.Count).PartNumber+" "+r);
        }else{
-        var p=dest.Part;var sets=p.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies;var g=sets.Item(sets.Count);
+        var p=dest.Part;var sets=p.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies;var g=sets.Item(sets.Count).HybridBodies.Item(1);
         dynamic item=g.HybridShapes.Item(g.HybridShapes.Count);
         log("OK "+f.id+" "+g.HybridShapes.Count+" "+Catia.TypeOf(item)+" "+r);
         try{var m=dest.GetWorkbench("SPAWorkbench").GetMeasurable(p.CreateReferenceFromObject(item));log("  volume mm3 "+m.Volume*1e9); if(j==0&&Math.Abs((double)m.Volume*1e9-971.774)>.01)log("FAIL volume");}catch(Exception err){log(err.Message);}

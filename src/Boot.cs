@@ -12,9 +12,9 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
-[assembly:System.Reflection.AssemblyVersion("0.11.0.0")]
-[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.11.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.11.0")]
+[assembly:System.Reflection.AssemblyVersion("0.12.0.0")]
+[assembly:System.Reflection.AssemblyTitle("走马 ZOUMA 0.12.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.12.0")]
 [assembly:System.Reflection.AssemblyCompany("合璧 duorb")]
 [assembly:System.Reflection.AssemblyProduct("走马 ZOUMA")]
 class Boot{
@@ -26,10 +26,12 @@ class Boot{
   return new Quick(db,sw,cat&&args.Length>1?args[1]:null);
  }
  [STAThread] public static int Main(string[] args){
+  if(args.Length==2&&args[0]=="--catia-icons")return CatIconFiles.InstallProtected(args[1]);
   bool check=false;
   try{
    #if CHECKS
    check=args.Length>0&&args[0]=="--check";
+   if(args.Length==1&&args[0]=="--quantity")return QuantityCheck.Run();
    if(args.Length>1&&args[0]=="--array")return ArrayCheck.Run(args);
    if(args.Length>0&&args[0]=="--fit")return FitCheck.Run(args);
    if(args.Length==2&&args[0]=="--handoff"){
@@ -44,12 +46,14 @@ class Boot{
    if(args.Length==1&&args[0]=="--sw")return SWCheck.Run();
    if(args.Length>0&&args[0]=="--live-tests")return Trials.Main(args.Skip(1).ToArray());
    #endif
-   string profileRoot=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Zouma","Library011");
+   if(args.Length>0&&args[0]=="--zouma-apply"){Ui.Start(MacroInstall.Profile);return Upgrade.Apply(args);}
+   string profileRoot=MacroInstall.Profile;
 #if CHECKS
    profileRoot=LanguageTests.Root??profileRoot;
 #endif
    // Small WPF viewports do not need a second hardware rendering context alongside CAD.
    RenderOptions.ProcessRenderMode=System.Windows.Interop.RenderMode.SoftwareOnly;
+   UserLibrary.Prepare(profileRoot);
    Ui.Start(profileRoot);
    if(args.Length==2&&args[0]=="--install-macro"){
     try{MacroInstall.Install(MacroInstall.Profile,args[1],System.Reflection.Assembly.GetExecutingAssembly().Location);return 0;}
@@ -61,6 +65,9 @@ class Boot{
    string mutex=@"Local\ZoumaDeskStable"+System.Security.Principal.WindowsIdentity.GetCurrent().User.Value;
 #if CHECKS
    if(LanguageTests.Root!=null){channel+="-"+System.Diagnostics.Process.GetCurrentProcess().Id;mutex=@"Local\"+channel;}
+#endif
+#if UPDATE_TRIAL
+   channel+="-trial-"+UpgradeTrial.Key;mutex+="-trial-"+UpgradeTrial.Key;
 #endif
    using(var m=new Mutex(false,mutex)){
     bool owns;try{owns=m.WaitOne(0);}catch(AbandonedMutexException){owns=true;}
@@ -76,11 +83,32 @@ class Boot{
     LanguageTests.Attach(q);
 #endif
     if(args.Length==0)MacroInstall.FollowInstalled(profileRoot);
+    if(Upgrade.Restart(args)){
+     bool notified=false;
+     q.window.ContentRendered+=(s,e)=>{
+      if(notified)return;
+      notified=true;
+      using(var ok=EventWaitHandle.OpenExisting(Upgrade.Signal(args[1],"started"))){
+       MacroInstall.FollowInstalled(profileRoot);
+       q.Updated();ok.Set();
+      }
+     };
+    }
+#if UPDATE_TRIAL
+    UpgradeTrial.Attach(q,args);
+#endif
     q.EnableReminder();app.Run(q.window);
     m.ReleaseMutex();
    }
    return 0;
-  }catch(Exception e){if(check)File.AppendAllText("checks.log",e.ToString());else MessageBox.Show(e.Message,Ui.T("ZOUMA151"));return 1;}
+  }catch(Exception e){
+#if UPDATE_TRIAL
+   UpgradeTrial.Log(e.ToString());return 1;
+#else
+   if(Upgrade.Restart(args))return 1;
+   if(check)File.AppendAllText("checks.log",e.ToString());else MessageBox.Show(e.Message,Ui.T("ZOUMA151"));return 1;
+#endif
+   }
  }
 }
 #if CHECKS
@@ -112,7 +140,7 @@ partial class Desk {
   var q=new Quick(db,false){TestHost=new ModelDouble{assembly=true}};
   void Connect(Quick panel)=>((Button)panel.window.FindName("Connect")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
   Connect(q);Snap(q.window,"quick.png");
-  ((Button)q.window.FindName("UpdateLink")).Content="走马 0.11.0 已发布  ·  查看与下载 ↗";
+  ((Button)q.window.FindName("UpdateLink")).Content="走马 0.12.0 已发布  ·  查看与下载 ↗";
   var strip=(Border)q.window.FindName("UpdateStrip");strip.Visibility=Visibility.Visible;
   Snap(q.window,"notice.png");strip.Visibility=Visibility.Collapsed;
   var swDoc=new Quick(db,true){TestHost=new ModelDouble{assembly=true,swFile=true}};Connect(swDoc);Snap(swDoc.window,"solidworks.png");swDoc.Mode(false,false,true);Snap(swDoc.window,"swxyz.png");swDoc.window.Close();q.Mode(false,false,true);Snap(q.window,"xyz.png");q.Mode(true);Snap(q.window,"array.png");
@@ -141,7 +169,7 @@ partial class Desk {
    var legacy=new Store(Path.Combine(root,"legacy04"));int imported=legacy.Import("Legacy04.v5lib",m=>true);
    if(imported<1)throw new Exception("0.4 legacy package");Log("0.4 package migrated: "+imported);
   }
-  MacroInstall.Check(Path.Combine(root,"macro"));
+  MacroInstall.Check(Path.Combine(root,"macro"));TestMacros(Path.Combine(root,"macro-card"),Log);
   SwFiles.Check(Path.Combine(root,"portable"));Log("SWP and toolbar icon / idempotent / conflict guard / removal OK");
   ToolChecks(db,Log);
   CheckScenes(new Store(Path.Combine(root,"scenes")),Log);
@@ -239,8 +267,8 @@ partial class Desk {
   d.w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>{
    var owner=d.w.OwnedWindows.Cast<Window>().Single();
    Snap(owner,"settings.png");
-   ((TextBlock)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma.CATScript";
-   ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma011\CAD\SOLIDWORKS\Zouma.swp";
+   ((TextBox)owner.FindName("CatPath")).Text=@"D:\CADMacros\Zouma.CATScript";
+   ((TextBlock)owner.FindName("SwPath")).Text=@"D:\Tools\Zouma0120\CAD\SOLIDWORKS\Zouma.swp";
    ((TextBlock)owner.FindName("SwStatus")).Text="宏已就绪";
    ((Button)owner.FindName("SwMake")).Content="定位宏文件";
    Snap(owner,"entry.png");

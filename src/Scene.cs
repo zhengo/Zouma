@@ -20,10 +20,11 @@ partial class Quick {
   On("Point",ReadPoint);
   C<CheckBox>("Linked").Click+=(s,e)=>Refresh();
   // No continuous COM polling. Recheck when the user returns from CAD.
-  window.Activated+=(s,e)=>Observe();
+  window.Activated+=(s,e)=>{Observe();UpdateStorage();};
   window.MouseEnter+=(s,e)=>{if(!window.IsActive)Observe();};
  }
  void Observe(){
+#if !UPDATE_TRIAL
   if(busy||changing||!window.IsVisible||!window.IsEnabled)return;
   #if CHECKS
   if(TestHost==null)return;
@@ -36,12 +37,29 @@ partial class Quick {
    ConnectHost();Refresh();
   }catch(Exception e){Hint(e.Message,true);}
   finally{busy=false;}
+#endif
  }
  void VerifyTarget(){
   try{CheckSession();Cad(()=>{host.Verify();return true;});}
   catch{BlockDocument(true);ForgetTarget();Refresh();throw;}
  }
+ void UpdateStorage(){
+  Show("QtyCheck",Grouped);
+  Show("AssemblyStorage",host?.assembly==true);
+  if(host?.assembly!=true)return;
+  var button=B("AssemblyStorage");
+  bool? beside;
+  try{beside=db.Beside;}
+  catch(System.IO.IOException){beside=null;}
+  catch(UnauthorizedAccessException){beside=null;}
+  string key=beside==true?"StorageBeside":beside==false?"StorageCatalog":"StorageUnknown";
+  button.Content=Ui.T(key);
+  button.ToolTip=Ui.T(beside.HasValue?key+"Tip":"Files");
+  button.Background=Ink(beside==true?"#DCF3EF":beside==false?"#E2EEFA":"#FFF1D9");
+  button.Foreground=Ink(beside==true?"#00695E":beside==false?"#245C89":"#813A04");
+ }
  void DescribeScene(){
+  UpdateStorage();
   UpdateBranch(passive:true);
   bool assembly=InAssembly;
   foreach(string key in new[]{"SwapTab","BillTab","BillRead","SwapRead"})B(key).IsEnabled=assembly;

@@ -37,7 +37,7 @@ partial class Desk {
    string Txt(string id)=>Find<TextBlock>(id).Text;
    void Need(bool ok,string msg){if(!ok)throw new Exception("scene "+sw+" "+msg+" "+Txt("Hint"));}
    string last=null;model.pick=k=>{last=k;return true;};
-   Need(!Visible("BranchRow")&&!Visible("SwapTab")&&!Visible("BillTab"),"offline");
+   Need(!Visible("QtyCheck")&&!Visible("AssemblyStorage")&&!Visible("BranchRow")&&!Visible("SwapTab")&&!Visible("BillTab"),"offline");
    Need(Btn("BatchTab").Parent==Btn("PlaceTab").Parent&&Btn("CoordTab").Parent==Find<FrameworkElement>("ToolRow"),"frequent actions");
    Click("Other");Need(Visible("OtherTools"),"tools open");
    Click("CoordTab");Need(Visible("OtherTools")&&Visible("CoordSection"),"XYZ via more");
@@ -47,7 +47,7 @@ partial class Desk {
    Click("MaterialButton");Need(Visible("More")&&Find<Expander>("More").IsExpanded,"material opens");
    Click("MaterialButton");Need(!Visible("More"),"material closes");
    Click("ToggleSearch");Click("Other");Need(!Visible("OtherTools")&&!Visible("Filters"),"tools close");
-   Click("Connect");Need(Txt("DocKind")==Ui.T("ScenePart")&&!Visible("SwapTab")&&!Visible("BillTab")&&!Btn("SwapRead").IsEnabled,"part");
+   Click("Connect");Need(Visible("QtyCheck")==!sw&&!Visible("AssemblyStorage")&&Txt("DocKind")==Ui.T("ScenePart")&&!Visible("SwapTab")&&!Visible("BillTab")&&!Btn("SwapRead").IsEnabled,"part");
    Click("SwapTab");Click("BillTab");Click("SwapRead");Click("BillRead");
    Need(!Visible("BillSection")&&!Visible("SwapSection")&&last==null,"hidden command guard");
    Need(Visible("BatchTab")&&Visible("Preselected")!=sw,"common");
@@ -97,14 +97,14 @@ partial class Desk {
    Click("LineTab");Click("Read1");Need(Btn("Apply").IsEnabled,"line");
    Click("BatchTab");Click("Scan");Need(Btn("Apply").IsEnabled,"batch");
    model.assembly=true;Click("Connect");
-   Need(Visible("SwapTab")&&Visible("BillTab")&&Txt("DocKind")==Ui.T("SceneAssembly")&&!Visible("Linked")&&!Btn("Apply").IsEnabled,"assembly");
+   Need(!Visible("QtyCheck")&&Visible("AssemblyStorage")&&Visible("SwapTab")&&Visible("BillTab")&&Txt("DocKind")==Ui.T("SceneAssembly")&&!Visible("Linked")&&!Btn("Apply").IsEnabled,"assembly");
    Need(Find<StackPanel>("Candidates").Children.Count==0&&(sw||Find<TextBox>("X").Text==""),"no stale references");
    Click("SwapTab");Click("SwapRead");Need(Btn("Apply").IsEnabled,"instance");
    model.current=false;Click("Apply");
    Need(!Visible("SwapTab")&&!Visible("SwapSection")&&model.writes==0,"stale swap");
    Click("CoordTab");Find<TextBox>("X").Text="2";Need(!Btn("Apply").IsEnabled&&!Btn("Point").IsEnabled,"disconnected editing disabled");
    model.current=true;Click("Connect");Need(Btn("Point").IsEnabled,"reconnected");Click("BillTab");Click("BillRead");Need(Btn("Apply").IsEnabled,"BOM");
-   model.assembly=false;Click("Connect");Need(!Visible("BillTab")&&!Visible("BillSection")&&Find<ListBox>("BillList").Items.Count==0,"clear bill");
+   model.assembly=false;Click("Connect");Need(!Visible("AssemblyStorage")&&!Visible("BillTab")&&!Visible("BillSection")&&Find<ListBox>("BillList").Items.Count==0,"clear bill");
    if(!sw){
     model.pick=k=>{model.current=false;return true;};Click("Hole");
     Need(!Btn("Apply").IsEnabled&&!Visible("DocKind")&&model.writes==0,"switch during selection");

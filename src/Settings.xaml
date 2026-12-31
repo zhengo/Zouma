@@ -22,7 +22,7 @@
    </StackPanel>
   </Border>
   <Border DockPanel.Dock="Bottom" Background="White" BorderThickness="0,1,0,0" BorderBrush="#DDE5EB" Padding="22,11">
-   <DockPanel><Button Name="Done" DockPanel.Dock="Right" Width="88" Content="@@Close@@" IsCancel="True"/><Button Name="SavePaths" DockPanel.Dock="Right" Style="{StaticResource Primary}" Margin="0,0,8,0" Content="@@SaveSettings@@" Padding="14,6"/><TextBlock Name="Footer" Margin="0,0,12,0" VerticalAlignment="Center" Style="{StaticResource Hint}"/></DockPanel>
+   <DockPanel><Button Name="Done" DockPanel.Dock="Right" Width="88" Content="@@Close@@" IsCancel="True"/><Button Name="SavePaths" DockPanel.Dock="Right" Style="{StaticResource Primary}" Margin="0,0,8,0" Content="@@SaveSettings@@" Padding="14,6"/><TextBlock Name="Footer" TextWrapping="Wrap" Margin="0,0,12,0" VerticalAlignment="Center" Style="{StaticResource Hint}"/></DockPanel>
   </Border>
   <Border DockPanel.Dock="Top" Background="White" Padding="22,9,22,12">
    <DockPanel>
@@ -40,22 +40,53 @@
  <StackPanel>
  <DockPanel>
   <Button Name="CatMake" DockPanel.Dock="Right" Style="{StaticResource Primary}" Padding="14,8" Content="@@InstallMacro@@" VerticalAlignment="Center"/>
-  <Button Name="CatIcon" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="@@IconFolder@@" ToolTip="@@IconHelp@@" Margin="0,0,9,0" VerticalAlignment="Center"/>
   <Border Width="40" Height="40" Background="#E7EFF8" CornerRadius="8">
    <Viewbox Margin="8"><Path Data="M4,23 L16,3 28,23 H21 L16,15 11,23 Z" Fill="#336690"/></Viewbox>
   </Border>
   <StackPanel Margin="12,0" VerticalAlignment="Center"><TextBlock FontSize="16" FontWeight="SemiBold" Text="CATIA V5"/>
-  <StackPanel Orientation="Horizontal" Margin="0,3,0,0"><TextBlock Text="CATScript" FontSize="11" Foreground="#587183"/><TextBlock Text="   /   " Foreground="#A9BAC4"/><TextBlock Name="CatStatus" FontSize="12"/></StackPanel></StackPanel>
+  <WrapPanel Margin="0,4,0,0"><TextBlock Name="CatStatus" FontSize="12"/><TextBlock Text="   /   " Foreground="#A9BAC4"/><TextBlock Name="CatReg" FontSize="12"/></WrapPanel></StackPanel>
  </DockPanel>
- <TextBlock Name="CatGuide" Style="{StaticResource Hint}" Text="@@CatAutoHelp@@" Margin="0,12,0,0"/>
- <TextBlock Name="CatSteps" Style="{StaticResource Hint}" Text="@@CatFirstHelp@@"/>
- <DockPanel Margin="0,10,0,0">
-  <Button Name="CatRemove" DockPanel.Dock="Right" Style="{StaticResource Link}" Foreground="#8E4936" Content="@@RemoveMacro@@" Margin="10,0,0,0"/>
-  <Button Name="CatChoose" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="@@CatChooseFolder@@"/>
-  <Button Name="CatCopy" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="@@CatCopyFolder@@"/>
-  <Button Name="CatOpen" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="@@OpenFolder@@"/>
-  <TextBlock Name="CatPath" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="11" Margin="0,0,10,0" Foreground="#537086"/>
- </DockPanel>
+ <Border Name="CatRestartNotice" Background="#FFF5E2" BorderBrush="#E69A29" BorderThickness="3,0,0,0" CornerRadius="5" Padding="10,7" Margin="0,9,0,0">
+  <DockPanel>
+   <Viewbox DockPanel.Dock="Left" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center">
+    <Path Stroke="#AD6009" StrokeThickness="2.2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M20,9 A8.5,8.5 0 1 0 20,15 M20,3 L20,9 14,9"/>
+   </Viewbox>
+   <StackPanel>
+    <TextBlock Name="CatRestartTitle" FontSize="13" FontWeight="SemiBold" Foreground="#803E09" Text="@@CatRestartBefore@@" TextWrapping="Wrap"/>
+    <TextBlock Name="CatRestartBody" FontSize="12" Margin="0,2,0,0" Foreground="#70451A" Text="@@CatRestartWhy@@" TextWrapping="Wrap"/>
+   </StackPanel>
+  </DockPanel>
+ </Border>
+ <Border Name="CatFinished" Visibility="Collapsed" Background="#E4F6F0" BorderBrush="#008177" BorderThickness="3,0,0,0" CornerRadius="5" Padding="10,8" Margin="0,9,0,0">
+  <DockPanel>
+   <Viewbox DockPanel.Dock="Left" Width="18" Height="18" Margin="0,1,10,0" VerticalAlignment="Top">
+    <Path Stroke="#00786A" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M11,1 A10,10 0 1 1 11,21 A10,10 0 1 1 11,1 M6,11 L10,15 16,7"/>
+   </Viewbox>
+   <StackPanel>
+    <TextBlock Name="CatFinishedTitle" FontSize="14" FontWeight="SemiBold" Foreground="#006456" Text="@@CatStageDone@@" TextWrapping="Wrap"/>
+    <TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#23524C" Text="@@CatStageDrag@@" TextWrapping="Wrap"/>
+    <TextBlock FontSize="12" Margin="0,2,0,0" Foreground="#23524C" Text="@@CatStageFinish@@" TextWrapping="Wrap"/>
+   </StackPanel>
+  </DockPanel>
+ </Border>
+ <TextBlock Name="CatGuide" Style="{StaticResource Hint}" Text="@@CatAutoHelp@@" Margin="0,9,0,0" TextWrapping="Wrap"/>
+ <TextBlock Name="CatSteps" Style="{StaticResource Hint}" Text="@@CatToolbar@@" TextWrapping="Wrap"/>
+ <WrapPanel Margin="0,5,0,0">
+  <Button Name="CatRefresh" Style="{StaticResource Link}" Content="@@CatRefreshLabel@@" />
+  <Button Name="CatRemove" Style="{StaticResource Link}" Foreground="#A94A36" Content="@@CatUninstall@@" Margin="9,0,0,0"/>
+  <Button Name="CatLegacy" Style="{StaticResource Link}" Foreground="#A94A36" Content="@@CatClean@@" Margin="9,0,0,0" Visibility="Collapsed"/>
+ </WrapPanel>
+ <Expander Name="CatAdvanced" Margin="0,6,0,0" Header="@@CatAdvancedLabel@@" Foreground="#36526A">
+   <StackPanel Margin="0,7,0,0">
+    <TextBox Name="CatPath" IsReadOnly="True" TextWrapping="NoWrap" HorizontalScrollBarVisibility="Hidden" FontSize="12" VerticalContentAlignment="Center" MinHeight="30"/>
+    <WrapPanel Margin="0,5,0,0">
+     <Button Name="CatCopy" Style="{StaticResource Link}" Content="@@CatCopyFolder@@"/>
+     <Button Name="CatOpen" Style="{StaticResource Link}" Content="@@OpenFolder@@" Margin="9,0"/>
+     <Button Name="CatChoose" Style="{StaticResource Link}" Content="@@CatChooseFolder@@" Margin="0,0,9,0"/>
+  <Button Name="CatIcon" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="@@IconFolder@@" ToolTip="@@IconHelp@@" Margin="0,0,9,0" VerticalAlignment="Center"/>
+    </WrapPanel>
+   </StackPanel>
+ </Expander>
  </StackPanel>
 </Border>
 <Border Style="{StaticResource Sheet}" Margin="0,0,0,12">
@@ -119,10 +150,11 @@
      <Border Style="{StaticResource Sheet}">
       <StackPanel>
        <DockPanel><Button Name="CheckUpdate" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="@@CheckNow@@" Padding="16,8"/>
-        <StackPanel><TextBlock Text="@@ZOUMA011@@" Style="{StaticResource Head}"/><TextBlock Style="{StaticResource Hint}" Text="@@WindowsPortableLocalPreview@@" Margin="0,5,0,0"/></StackPanel>
+        <StackPanel><TextBlock Name="CurrentBuild" Style="{StaticResource Head}"/><TextBlock Style="{StaticResource Hint}" Text="@@WindowsPortableLocalPreview@@" Margin="0,5,0,0"/></StackPanel>
        </DockPanel>
        <Border Background="#EAF6F4" CornerRadius="5" Padding="12,9" Margin="0,16,0,0">
-        <DockPanel><Button Name="ShowRelease" Content="@@Releases@@" Style="{StaticResource Link}" DockPanel.Dock="Right"/>
+        <DockPanel><Button Name="InstallUpdate" DockPanel.Dock="Right" Content="@@UpdateNow@@" Visibility="Collapsed" Style="{StaticResource Primary}" Padding="12,6"/>
+         <Button Name="ShowRelease" Content="@@Releases@@" Style="{StaticResource Link}" DockPanel.Dock="Right"/>
          <TextBlock Name="UpdateState" VerticalAlignment="Center" Foreground="#116A61" Text="@@SelectCheckNowToFindThe@@" TextWrapping="Wrap" Margin="0,0,10,0"/>
         </DockPanel>
        </Border>

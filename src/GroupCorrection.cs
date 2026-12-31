@@ -137,9 +137,10 @@ partial class Catia {
    if(parent.HybridBodies.Count!=size-1||p.Relations.Count!=relations-(job.formula==null?0:1))throw new Exception(Ui.T("InspectRemoval"));
   }
   Guard();
-  edit.Delete=()=>{Guard();Drop();};
+  edit.Delete=()=>{Guard();Drop();SyncCount(job.parent,-job.count);};
   edit.Flip=next=>{
    Guard();
+   int originalId=GroupId(job.group,ReadBucket(job.parent));
    var fresh=new HolePattern(job.layout){slots=job.slots,ignore=shapes};
    // Build and measure first. Never discard the original on a generation error.
    var previous=mount;
@@ -150,7 +151,10 @@ partial class Catia {
    try{
     GroupEdit.Require(fresh.count==job.count&&Same(fresh.parent,job.parent)&&!Same(fresh.group,job.group));
     Guard(true);Drop();
-    ((dynamic)fresh.group).Name=name;
+    Bucket bucket=ReadBucket(job.parent);
+    dynamic mark=Tag(fresh.group,BatchTag);
+    mark.Value=bucket.key+"|"+originalId.ToString(InvCount);
+    SyncCount(job.parent,0);
     TrackPattern(part,fresh,edit);
    }catch(Exception e){throw new Exception(e.Message+Ui.T("CleanupIncompleteCheckNewItems"),e);}
   };

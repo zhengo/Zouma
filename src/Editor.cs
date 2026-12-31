@@ -117,7 +117,7 @@ partial class Desk {
     Add(tools,Ui.T("ChooseApp"),()=>{if(busy)return;var dlg=new OpenFileDialog{Filter=Ui.T("OfficialCodexCodexExe")};if(dlg.ShowDialog(host)==true){Stop();cli=dlg.FileName;hint.Text=Ui.T("Selected319")+cli;}});
     Add(tools,Ui.T("AttachDrawing"),()=>{if(busy)return;var dlg=new OpenFileDialog{Filter=Ui.T("DrawingPngJpgJpeg")};if(dlg.ShowDialog(host)==true){picture=dlg.FileName;hint.Text=Ui.T("PendingDrawing")+dlg.SafeFileName;}});
     Add(tools,Ui.T("Remove"),()=>{picture=null;hint.Text=Ui.T("DrawingRemoved");});
-    Add(tools,Ui.T("CopyPrompt"),()=>{Clipboard.SetText(Codex.Rules+"\n"+ask.Text);hint.Text=Ui.T("PromptAndFormatCopiedPasteThe");});
+    Add(tools,Ui.T("CopyPrompt"),async ()=>{hint.Text=Ui.T(await CopyText.Try(Codex.Rules+"\n"+ask.Text)?"PromptAndFormatCopiedPasteThe":"CopyBusy");});
    }
    host.ShowDialog();
  }

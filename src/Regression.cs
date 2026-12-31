@@ -32,7 +32,7 @@ static partial class ToolTrial {
    a.RefreshDisplay=true;
    int bodies=p.Bodies.Count;
    int count=p.HybridBodies.Count;
-   dynamic Groups()=>p.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies;
+   dynamic Groups()=>p.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies.Item(1).HybridBodies;
    dynamic old=p.InWorkObject;
    for(int i=1;i<=3;i++){
     Note("batch "+i);
@@ -40,7 +40,7 @@ static partial class ToolTrial {
     Need(p.Bodies.Count==bodies&&p.MainBody.Shapes.Count==featureCount&&Math.Abs(BaseVolume()-baseVolume)<1e-6&&d.Product.PartNumber==oldName,"main body + number unchanged");
     Need(ReferenceEquals(V5.Unwrap(old),V5.Unwrap(p.InWorkObject)),"work object restored");
     Need(a.RefreshDisplay,"display restored");
-    Need(p.HybridBodies.Count==count+1&&Groups().Count==i,"single root and new specification");
+    Need(p.HybridBodies.Count==count+1&&Groups().Count==i,"single root and same specification, new group");
     dynamic g=Groups().Item(i);
     Need(g.HybridShapes.Count==2,"two explicit results");
     for(int j=1;j<=2;j++){
@@ -78,7 +78,7 @@ static partial class ToolTrial {
    File.WriteAllBytes(store.Asset(external.asset),data);
    Note("start local file");
    c.Batch(external,frames,null);
-    Need(p.Bodies.Count==bodies&&Groups().Item(5).HybridShapes.Count==2&&Math.Abs(BaseVolume()-baseVolume)<1e-6,"native asset, two positions");
+    Need(p.Bodies.Count==bodies&&p.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies.Item(2).HybridBodies.Item(1).HybridShapes.Count==2&&Math.Abs(BaseVolume()-baseVolume)<1e-6,"native asset, two positions");
 
    product=a.Documents.Add("Product");c.Target();
    Note("assembly");

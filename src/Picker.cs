@@ -42,9 +42,14 @@ partial class Quick {
   };
   foreach(var id in new[]{"Len","Rho","Custom"})Input(id).TextChanged+=(a,b)=>Changed();
   Input("FixedMass").TextChanged+=(a,b)=>Refresh();
-  On("Settings",()=>Desk.Settings(window,db,s=>Hint(s)));
+  void OpenSettings(bool files){
+   Desk.Settings(window,db,s=>{UpdateStorage();Hint(s);},files);
+   UpdateStorage();
+  }
+  On("Settings",()=>OpenSettings(false));
+  On("AssemblyStorage",()=>OpenSettings(true));
   On("Library",OpenLibrary);On("Generate",Generate);
-  On("Copy",()=>{Clipboard.SetText(FileName);Hint(Ui.T("Copied")+FileName);});
+  On("Copy",async ()=>{var file=FileName;Hint(await CopyText.Try(file)?Ui.T("Copied")+file:Ui.T("CopyBusy"));});
   On("Folder",()=>{Directory.CreateDirectory(db.Parts);Process.Start("explorer.exe","\""+db.Parts+"\"");});
   On("Connect",()=>{ForgetTarget();Refresh();ConnectHost();Refresh();});
   ReloadCatalog(false);

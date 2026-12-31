@@ -63,8 +63,7 @@ partial class Catia {
   }catch{}
   return null;
  }
- // Match only immediate children. Never reinterpret an existing specification
- // folder as owned by this insertion, even if its name matches exactly.
+ // Root and mount names only. The specification and batch levels have persistent tags.
  static object FindSet(dynamic list,string name){
   object found=null;
   for(int i=1;i<=list.Count;i++){

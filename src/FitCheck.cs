@@ -50,7 +50,7 @@ partial class FitCheck{
      dynamic target=a.Documents.Add("Part");
      try{
        var adapter=new Catia(store);adapter.Target();adapter.Insert(s,1,0,72,66,40,seat);
-       dynamic group=target.Part.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies.Item(1),v=group.HybridShapes.Item(1);
+       dynamic group=target.Part.HybridBodies.Item("走马标准件").HybridBodies.Item("未指定").HybridBodies.Item(1).HybridBodies.Item(1),v=group.HybridShapes.Item(1);
        var m=target.GetWorkbench("SPAWorkbench").GetMeasurable(target.Part.CreateReferenceFromObject(v));
        double[] cg=((V5)m).Values("GetCOG",3);Log("volume "+Catia.TypeOf(v)+" "+m.Volume*1e9+" COG "+string.Join(",",cg));
        if(Math.Abs(cg[2]-40)>.001||Math.Abs(cg[1]-66)>.001||cg[0]>=72)throw new Exception("wrong volume origin");

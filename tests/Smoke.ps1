@@ -13,6 +13,8 @@ foreach($mode in 'default','/panel','/swpanel'){
  if($mode -eq 'default'){$inputArgs[1]=[string[]]@()}
  $quick=$method.Invoke($null,$inputArgs)
  $win=$quick.window
+ if(!$win.Title.EndsWith(" "+$asm.GetName().Version.ToString(3)) -or $win.FindName("AssemblyStorage").Visibility -ne "Collapsed"){throw "release title / initial storage"}
+ "Release title: "+$win.Title
  $combo=$win.FindName("Platform")
  if($combo.SelectedIndex -ne [int]($mode -eq '/swpanel') -or $win.IsVisible -or $null -eq $win.FindName('Library')){throw $mode}
  $win.FindName('Search').Text='M8x35'
