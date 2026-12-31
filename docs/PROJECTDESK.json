@@ -21,18 +21,18 @@
         },
         {
           "id": "ZM-F-001",
-          "title": "CATPart 标准件分组清单与采购汇总",
-          "status": "已登记",
-          "priority": "后续候选",
+          "title": "CATPart 标准件按规格计数与核对",
+          "status": "待验收",
+          "priority": "",
           "platforms": [
             "Windows"
           ],
           "checks": {
-            "Windows": "待验"
+            "Windows": "部分通过"
           },
-          "planned": "",
-          "actual": "",
-          "updated": "2026-12-30"
+          "planned": "0.12",
+          "actual": "0.12.0",
+          "updated": "2026-12-31"
         },
         {
           "id": "ZM-F-002",
@@ -46,8 +46,68 @@
             "Windows": "待验"
           },
           "planned": "",
-          "actual": "",
-          "updated": "2026-12-30"
+          "actual": "0.12.0",
+          "updated": "2026-12-31"
+        },
+        {
+          "id": "ZM-F-003",
+          "title": "固定正式版个人库位置",
+          "status": "待验收",
+          "priority": "本轮优先",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "",
+          "actual": "0.12.0",
+          "updated": "2026-12-31"
+        },
+        {
+          "id": "ZM-F-004",
+          "title": "添加 CATIA 宏时安装图标并复制路径",
+          "status": "待验收",
+          "priority": "本轮优先",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "",
+          "actual": "0.12.0",
+          "updated": "2026-12-31"
+        },
+        {
+          "id": "ZM-F-005",
+          "title": "显示总成保存方式与面板版本",
+          "status": "待验收",
+          "priority": "本轮优先",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "",
+          "actual": "0.12.0",
+          "updated": "2026-12-31"
+        },
+        {
+          "id": "ZM-F-006",
+          "title": "确认后原位更新与失败回退",
+          "status": "待验收",
+          "priority": "本轮优先",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "部分通过"
+          },
+          "planned": "",
+          "actual": "0.12.0",
+          "updated": "2026-12-31"
         }
       ]
     },
@@ -66,8 +126,8 @@
             "Windows": "待验"
           },
           "planned": "",
-          "actual": "",
-          "updated": "2026-12-30"
+          "actual": "0.12.0",
+          "updated": "2026-12-31"
         },
         {
           "id": "ZM-B-001",
@@ -81,8 +141,38 @@
             "Windows": "待验"
           },
           "planned": "",
+          "actual": "0.12.0",
+          "updated": "2026-12-31"
+        },
+        {
+          "id": "ZM-B-002",
+          "title": "CATIA 宏命令列表为空",
+          "status": "待验收",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "",
+          "actual": "0.12.0",
+          "updated": "2026-12-31"
+        },
+        {
+          "id": "ZM-B-003",
+          "title": "CATIA 宏启动旧版程序",
+          "status": "待验收",
+          "priority": "优先核对",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "",
           "actual": "",
-          "updated": "2026-12-30"
+          "updated": "2026-12-31"
         }
       ]
     },
@@ -117,8 +207,8 @@
         },
         {
           "id": "ZM-F-001",
-          "title": "零件清单按实际有效数量统计",
-          "status": "候选方案",
+          "title": "按规格保存批次，重连只读核对，按需刷新数量",
+          "status": "",
           "priority": "",
           "platforms": [
             "Windows"
@@ -126,7 +216,7 @@
           "checks": {},
           "planned": "",
           "actual": "",
-          "updated": "2026-12-30"
+          "updated": "2026-12-31"
         },
         {
           "id": "ZM-F-002、ZM-B-001",
@@ -140,12 +230,79 @@
           "planned": "",
           "actual": "",
           "updated": "2026-12-30"
+        },
+        {
+          "id": "ZM-B-002、ZM-F-003、ZM-F-004",
+          "title": "按完整路径识别宏库并定位图标目录",
+          "status": "",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {},
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-31"
+        },
+        {
+          "id": "ZM-F-004",
+          "title": "先准备图标，启动 CATIA 后完成登记并提示关闭设置",
+          "status": "",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {},
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-31"
+        },
+        {
+          "id": "ZM-F-005",
+          "title": "总成保存方式标签只导航到设置",
+          "status": "",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {},
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-31"
+        },
+        {
+          "id": "ZM-F-006",
+          "title": "在原目录校验和更新，保留回退副本",
+          "status": "",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {},
+          "planned": "",
+          "actual": "",
+          "updated": "2026-12-31"
         }
       ]
     },
     "releases": {
       "path": "README.md",
       "rows": [
+        {
+          "id": "v0.12.0",
+          "title": "走马 ZOUMA 0.12.0 Windows 免安装正式版",
+          "status": "已发布",
+          "priority": "",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "部分通过"
+          },
+          "planned": "",
+          "actual": "0.12.0",
+          "updated": "2026-12-31"
+        },
         {
           "id": "v0.11.0",
           "title": "走马 ZOUMA 0.11.0 Windows 免安装正式版",
