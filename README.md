@@ -1,8 +1,8 @@
-![走马 ZOUMA · 一推即合，万件随行。合璧 duorb 出品](brand/banner.png)
+![走马 ZOUMA · 走马成序，万件有据。合璧 duorb 出品](brand/banner.png)
 
 # 走马 ZOUMA · CAD 标准件库与快速装配
 
-**一推即合，万件随行。**
+**走马成序，万件有据。**
 
 走马把标准件选型、批量装配和 BOM 导出放进同一个小面板。在 CATIA V5 或 SOLIDWORKS 里，少翻几次模型目录，少做几遍重复装配，也少抄一遍零件清单。
 

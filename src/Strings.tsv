@@ -125,7 +125,7 @@ ChecksConnectToGitHub	检查时会连接 GitHub	Checks connect to GitHub
 OnlyTheLatestOfficialZhengoZouma	只查询 zhengo/Zouma 的 Windows 正式版，不发送模型、图纸、个人库或账号信息。离线时可继续使用走马。	Checks official Windows releases of zhengo/Zouma. No CAD models, drawings, personal libraries or account data are sent. ZOUMA works offline.
 ExtractTheNewZIPToA	点「立即更新」才会下载并重启走马。原目录内更新，保留标准件库和两种 CAD 按钮。旧程序备份在 .ZoumaUpdates。请先完成当前操作。	Update now downloads and restarts ZOUMA in place. The catalog and both CAD shortcuts for this folder stay in place. Backups are in .ZoumaUpdates. Finish your work first.
 ZOUMAByRUOHE	合璧 duorb 出品	by duorb
-OneClickPartsInPlace	一推即合，万件随行。	One click. Parts in place.
+OneClickPartsInPlace	走马成序，万件有据。	One click. Parts in place.
 WindowsPortable	Windows  ·  免安装版	Windows  ·  Portable
 CATIAV5SOLIDWORKSCommercialUseAllowed	CATIA V5   /   SOLIDWORKS     ·     允许商用，禁止售卖软件，详见 LICENSE	CATIA V5   /   SOLIDWORKS   ·   Commercial use allowed. Resale prohibited. See LICENSE.
 OpenAppFolder	打开发行目录	Open app folder

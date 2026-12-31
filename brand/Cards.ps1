@@ -25,7 +25,7 @@ figure{position:absolute;margin:0;right:4vw;top:10vh;width:47vw;height:88vh}figu
 @media(max-aspect-ratio:5/2){b{display:block}}
 @media(orientation:portrait){body{font-size:4vw}header img{height:5vw}header div+div{font-size:2.45vw}header div+div img{height:3.3vw}main{top:16vh}i{font-size:2.6vw}h1{font-size:8vw}b{display:inline}p{font-size:3.4vw}figure{width:96vw;height:61vh;top:37vh;right:2vw}}
 </style><header><div><img src="$horse">走马 ZOUMA</div><div><img src="$brand">合璧 duorb 出品</div></header>
-<main><i>CATIA V5　/　SOLIDWORKS</i><h1>一推即合，<b>万件随行。</b></h1><p>智能零件库与快速装配工具</p></main><figure><img src="$flange"></figure></html>
+<main><i>CATIA V5　/　SOLIDWORKS</i><h1>走马成序，<b>万件有据。</b></h1><p>智能零件库与快速装配工具</p></main><figure><img src="$flange"></figure></html>
 "@ |Set-Content -Encoding utf8 -LiteralPath $source
  $url=([uri]$source).AbsoluteUri
  $job=Start-Process -FilePath $edge -WindowStyle Hidden -PassThru -ArgumentList @('--headless','--disable-gpu','--disable-background-networking','--disable-sync','--no-first-run','--no-default-browser-check','--force-device-scale-factor=1',('--user-data-dir="'+$folder+'\edge"'),"--window-size=$w,$h",('--screenshot="'+$out+'"'),$url)
